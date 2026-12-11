@@ -687,6 +687,71 @@ body.xh-collapsed .xh-toggle{left:4px}
 }
 table.t td a[href*="/xem/"]{white-space:nowrap}
 
+/* ===== Rà theo DESIGN-SYSTEM.md (Data Dictionary FE) ===== */
+:root{--ink:#2f2f2f;--muted:#696969;--danger:#f5222d;--line:rgba(17,24,39,.11);--line-soft:rgba(17,24,39,.06);--line-strong:rgba(17,24,39,.18);--bd-input:rgba(17,24,39,.18);
+  --shadow-card:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);--shadow-card-hover:0 4px 8px -2px rgba(16,24,40,.08),0 2px 4px -2px rgba(16,24,40,.05);--shadow-sidebar:1px 0 2px rgba(16,24,40,.03),4px 0 12px rgba(16,24,40,.03)}
+body{color:#2f2f2f;font-size:13px}
+.muted,.field .hint{color:#696969}
+/* §3 tiêu đề trang 22px đậm gray-800 */
+.ph h1{font-size:22px;font-weight:700;line-height:1.35;color:#1f2937}
+.ph.banner h1{font-size:22px;font-weight:700;color:#fff;letter-spacing:0}
+/* §4.1 control: mặc định 40 · small 30 · large 44; icon trong nút 14px; chữ 13px */
+.btn{height:40px;padding:0 16px;border-radius:8px;font-size:13px}
+.btn svg{width:14px;height:14px}
+.btn.sm{height:30px;padding:0 12px;font-size:13px;border-radius:8px}
+.ph.banner .btn{height:40px;font-size:13px}
+.btn.pri:hover{background:#a50700;border-color:#a50700}
+.btn.pri:active{background:#880600;border-color:#880600}
+.btn.dan{color:#f5222d;border-color:#ffa39e}
+.btn.dan:hover{background:#f5222d;border-color:#f5222d;color:#fff}
+input[type=text],input[type=password],input[type=number],input[type=date],input[type=time],input[type=email],select{height:40px;font-size:13px;padding:0 12px;border-color:rgba(17,24,39,.18)}
+select{padding-right:32px}
+textarea{font-size:13px;padding:8px 12px;border-color:rgba(17,24,39,.18)}
+.sfx{height:40px;border-color:rgba(17,24,39,.18)}
+.radio{min-height:40px}
+.field>label .req,.req{color:#f5222d}
+.field .err{color:#f5222d}
+.field.bad input,.field.bad select,.field.bad textarea,.field.bad .affix,.field.bad .sfx{border-color:#f5222d}
+/* §4.2–4.3 bo góc, viền alpha, bóng trung tính 2 lớp */
+.card,.lcard,.ph:not(.banner),.tbl-wrap{border-radius:12px;border:1px solid rgba(17,24,39,.11);box-shadow:var(--shadow-card)}
+.lcard .tbl-wrap{border:0;border-top:1px solid rgba(17,24,39,.06);border-radius:0;box-shadow:none}
+.card>.hd{border-bottom:1px solid rgba(17,24,39,.06)}
+table.t th{border-bottom:1px solid rgba(17,24,39,.06)}
+table.t td{border-bottom:1px solid rgba(17,24,39,.06);color:#2f2f2f}
+.modal{border-radius:14px}
+.modal .mh{border-bottom-color:rgba(17,24,39,.06)}.modal .mf{border-top-color:rgba(17,24,39,.06)}
+.pill{border-radius:9999px;font-size:12px;font-weight:500}
+.code-chip{border-radius:6px}
+.notice{border-radius:12px}
+.notice.info{background:#e2edfd;border-color:#b9d1f8;color:#0d59cf}
+.notice.ok{background:#e1fae8;border-color:#a7e3b9;color:#178237}
+.side{box-shadow:var(--shadow-sidebar)}
+/* §4.4 chuyển động, §4.5 thanh cuộn mảnh */
+.page{animation:xhFadeIn .4s ease-out}
+@keyframes xhFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scroll,.sd-scroll,.tbl-wrap,.modal .mb{scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
+.scroll::-webkit-scrollbar,.sd-scroll::-webkit-scrollbar,.tbl-wrap::-webkit-scrollbar{width:6px;height:6px}
+.scroll::-webkit-scrollbar-thumb,.sd-scroll::-webkit-scrollbar-thumb,.tbl-wrap::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+/* §6.4 ListPagination: Tổng số · số bản ghi/trang (10/20/50) · Đến trang */
+.lp{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid rgba(17,24,39,.06);font-size:13px;color:#696969;background:#fff;position:sticky;left:0}
+.lp-l,.lp-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lp b{color:#2f2f2f}
+.lp select{height:30px;width:auto;padding:0 28px 0 10px}
+.lp input{height:30px;width:56px;text-align:center;padding:0 6px}
+.lp .pg{min-width:30px;height:30px;padding:0 8px;border-radius:8px;border:1px solid rgba(17,24,39,.11);background:#fff;cursor:pointer;font-size:13px;color:#2f2f2f;display:inline-grid;place-items:center}
+.lp .pg:hover{border-color:#c10800;color:#c10800}
+.lp .pg.on{border-color:#c10800;color:#c10800;font-weight:600}
+.lp .pg[disabled]{opacity:.4;pointer-events:none}
+.lp .gap{padding:0 2px}
+.lc-hd h1{font-size:22px;font-weight:700;line-height:1.35;color:#1f2937}
+.lc-hd .sub{color:#696969}
+.btn{border-color:rgba(17,24,39,.18)}
+.btn.pri{border-color:#c10800}
+.qbox{height:40px;border-color:rgba(17,24,39,.18)}
+.qbox button{border-left-color:rgba(17,24,39,.18)}
+.qbox input{height:100%!important}
+.pager{display:none}
+
 </style>
 </head>
 <body>
@@ -5522,6 +5587,18 @@ function tcActClick(k, id, a) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
+/* ListPagination (DESIGN-SYSTEM §6.4): Tổng số · số bản ghi/trang 10/20/50 · Đến trang — thay chữ «Hiển thị a đến b» của paged() */
+if (typeof paged === 'function') {
+  const paged0 = paged;
+  paged = function (key, rows) {
+    const r = paged0(key, rows); const u = U['pg_' + key]; const total = rows.length; const pages = Math.max(1, Math.ceil(total / u.size));
+    const go = p => `U['pg_${key}'].page=${p};render()`;
+    const nums = []; for (let p = 1; p <= pages; p++) if (p === 1 || p === pages || Math.abs(p - u.page) <= 1) nums.push(p); else if (nums[nums.length - 1] !== '…') nums.push('…');
+    r.html = `<div class="lp"><div class="lp-l">Tổng số <b>${total}</b> bản ghi<span>·</span><select onchange="U['pg_${key}'].size=+this.value;U['pg_${key}'].page=1;render()">${[10, 20, 50].map(s => `<option value="${s}" ${s === u.size ? 'selected' : ''}>${s}</option>`).join('')}</select> bản ghi/trang</div><div class="lp-r"><button class="pg" ${u.page <= 1 ? 'disabled' : ''} onclick="${go(u.page - 1)}" title="Trang trước">${ic('chevLeft', 14)}</button>${nums.map(p => p === '…' ? '<span class="gap">…</span>' : `<button class="pg ${p === u.page ? 'on' : ''}" onclick="${go(p)}">${p}</button>`).join('')}<button class="pg" ${u.page >= pages ? 'disabled' : ''} onclick="${go(u.page + 1)}" title="Trang sau">${ic('chevRight', 14)}</button><span>Đến trang</span><input type="number" min="1" max="${pages}" value="${u.page}" onkeydown="if(event.key==='Enter'){U['pg_${key}'].page=Math.min(${pages},Math.max(1,+this.value||1));render()}" onchange="U['pg_${key}'].page=Math.min(${pages},Math.max(1,+this.value||1));render()"></div></div>`;
+    return r;
+  };
+}
+
 
 /* =====================================================================
    Màn dùng chung cho các thực thể: Danh sách · Thêm/sửa · Chi tiết · Theo dõi theo cơ quan
@@ -6615,7 +6692,7 @@ function renderSide() {
     const kids = m.nav.length ? navItems(m.nav, cur, 1) : `<div class="muted" style="padding:6px 12px;font-size:12.5px">Chưa có chức năng</div>`;
     return `<div class="nv-grp ${open ? 'open' : ''}"><a class="nv-it sd-mod-h ${act ? 'parent-on' : ''}" onclick="navToggle('${k}')" title="${esc((m.code ? m.code + ' · ' : '') + m.t)}">${ic(m.i, 18, 'nv-ic')}<span class="nv-t">${esc(m.t)}</span>${ic('chevDown', 15, 'nv-arr')}</a>${open ? `<div class="nv-sub">${kids}</div>` : ''}</div>`; }).join('\u0001');
   const secOf = m => m.k === 'qtht' ? 'Hệ thống' : 'Nghiệp vụ'; let lastSec = '';
-  const tree2 = mods.map((m, i) => { const s = secOf(m); const lab = s !== lastSec ? `<div class="xh-section">${s}</div>` : ''; lastSec = s; return lab + tree.split('\u0001')[i]; }).join('');
+  const tree2 = mods.map((m, i) => { const s = secOf(m); const lab = s !== lastSec && s === 'Hệ thống' ? `<div class="xh-section">${s}</div>` : ''; lastSec = s; return lab + tree.split('\u0001')[i]; }).join('');
   $('side').innerHTML = `<div class="xh-brand" onclick="go('#/trang-chu')" title="Trang giới thiệu"><img src="${XH_EMBLEM}" alt="Quốc huy"><div><div class="xh-brand-org">Bộ Công an</div><div class="xh-brand-sub">Trung tâm Dữ liệu Quốc gia</div></div></div><div class="sd-scroll"><a class="nv-it ${home ? 'on' : ''}" href="#/trang-chu">${ic('home', 18, 'nv-ic')}<span class="nv-t">Trang chủ</span></a>${tree2}</div><div class="sd-foot">Phiên bản 1.0.0 • © 2026 NDC</div>`;
 }
 
