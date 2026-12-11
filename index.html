@@ -791,6 +791,29 @@ td>div,td div:not(.pill){font-size:inherit}
 #main div.sub{font-size:13px!important}
 #main .tg,#main .code-chip{font-size:12px!important}
 #main span.off,#main .rv b,#main .kv b{font-size:13px}
+/* ===== Bảng danh sách = AppDataTable (§6.4, §8): card rounded-xl, cuộn ngang bên trong, không cuộn dọc, không tràn viền ===== */
+.tbl-wrap,.lcard .tbl-wrap,.lcard>.tbl-wrap,.card .tbl-wrap{position:relative;background:#fff;border:1px solid rgba(17,24,39,.11);border-radius:12px;box-shadow:none;overflow-x:auto;overflow-y:visible;max-width:100%}
+.lcard>.tbl-wrap{margin:0 24px 24px}
+.lcard>.lc-tool+.tbl-wrap,.lcard>.notice+.tbl-wrap{margin-top:0}
+.lcard>.notice{margin:0 24px 16px}
+.lcard>.tbl-wrap:has(+.lp),.tbl-wrap:has(+.lp){border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0}
+.tbl-wrap+.lp{border:1px solid rgba(17,24,39,.11);border-top:1px solid rgba(17,24,39,.06);border-radius:0 0 12px 12px;position:static}
+.lcard>.tbl-wrap+.lp{margin:0 24px 24px}
+.card .bd>.tbl-wrap+.lp{margin:0}
+table.t{width:100%;min-width:100%;border-collapse:separate;border-spacing:0}
+table.t th{background:#f8fafc;text-transform:uppercase;white-space:nowrap}
+table.t tr:last-child td{border-bottom:0}
+table.t td{vertical-align:top}
+table.t td.acts-cell{vertical-align:middle}
+/* cột thao tác ghim phải */
+table.t td.stk-r, table.t:has(td.stk-r) thead th:last-child{position:sticky;right:0;z-index:2}
+table.t td.stk-r{background:#fff}
+table.t:has(td.stk-r) thead th:last-child{background:#f8fafc;z-index:3}
+table.t tbody tr:hover td.stk-r{background:#f8fafc}
+.tbl-wrap.is-scroll:not(.at-end) td.stk-r,.tbl-wrap.is-scroll:not(.at-end) table.t:has(td.stk-r) thead th:last-child{box-shadow:inset 1px 0 0 rgba(17,24,39,.06),-8px 0 12px -6px rgba(16,24,40,.12)}
+/* cột chữ hẹp không bị bẻ từng chữ */
+table.t td{min-width:112px}
+table.t td:first-child,table.t td.stk-r,table.t td:has(>input[type=checkbox]){min-width:0}
 
 </style>
 </head>
@@ -5637,6 +5660,23 @@ if (typeof paged === 'function') {
     r.html = `<div class="lp"><div class="lp-l">Tổng số <b>${total}</b> bản ghi<span>·</span><select onchange="U['pg_${key}'].size=+this.value;U['pg_${key}'].page=1;render()">${[10, 20, 50].map(s => `<option value="${s}" ${s === u.size ? 'selected' : ''}>${s}</option>`).join('')}</select> bản ghi/trang</div><div class="lp-r"><button class="pg" ${u.page <= 1 ? 'disabled' : ''} onclick="${go(u.page - 1)}" title="Trang trước">${ic('chevLeft', 14)}</button>${nums.map(p => p === '…' ? '<span class="gap">…</span>' : `<button class="pg ${p === u.page ? 'on' : ''}" onclick="${go(p)}">${p}</button>`).join('')}<button class="pg" ${u.page >= pages ? 'disabled' : ''} onclick="${go(u.page + 1)}" title="Trang sau">${ic('chevRight', 14)}</button><span>Đến trang</span><input type="number" min="1" max="${pages}" value="${u.page}" onkeydown="if(event.key==='Enter'){U['pg_${key}'].page=Math.min(${pages},Math.max(1,+this.value||1));render()}" onchange="U['pg_${key}'].page=Math.min(${pages},Math.max(1,+this.value||1));render()"></div></div>`;
     return r;
   };
+}
+
+/* AppDataTable (DESIGN-SYSTEM §6.4): cột «Thao tác» ghim bên phải khi bảng cuộn ngang */
+if (typeof table === 'function') {
+  const table1 = table;
+  table = function (cols, rows, empty, o) {
+    const last = cols[cols.length - 1];
+    if (last && (last.h === 'Thao tác' || /acts-cell/.test(last.cls || ''))) {
+      cols = cols.slice(0, -1).concat([Object.assign({}, last, { cls: ((last.cls || '') + ' acts-cell stk-r').trim() })]);
+    }
+    return table1(cols, rows, empty, o);
+  };
+  const tblShadow = w => { if (!w || !w.classList) return; const sc = w.scrollWidth > w.clientWidth + 1; w.classList.toggle('is-scroll', sc); w.classList.toggle('at-end', !sc || w.scrollLeft + w.clientWidth >= w.scrollWidth - 1); };
+  document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('tbl-wrap')) tblShadow(e.target); }, true);
+  const tblAll = () => document.querySelectorAll('.tbl-wrap').forEach(tblShadow);
+  let tblT; new MutationObserver(() => { clearTimeout(tblT); tblT = setTimeout(tblAll, 30); }).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('resize', tblAll);
 }
 
 
