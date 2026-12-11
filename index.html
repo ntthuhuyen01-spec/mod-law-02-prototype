@@ -6757,7 +6757,8 @@ PAGES['gioi-thieu'] = (p) => {
 /* =====================================================================
    Trang chủ — lời chào, số liệu nhanh, quyền của tôi trên dữ liệu nghiệp vụ, truy cập nhanh (không chia theo phân hệ)
    ===================================================================== */
-PAGES['trang-chu'] = () => {
+PAGES['trang-chu'] = () => '';
+PAGES['trang-chu-cu'] = () => {
   const m = me(); const vr = validRoles(m); const t = nowD();
   const last = D.accessLogs.filter(l => l.user === m.username && /^Đăng nhập/.test(l.act) && l.ok)[1];
   const tiles = [['bell', 'Thông báo chưa đọc', myNotis().filter(n => !n.read).length, 'green', '#/thong-bao']];
