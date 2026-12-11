@@ -751,6 +751,46 @@ table.t td{border-bottom:1px solid rgba(17,24,39,.06);color:#2f2f2f}
 .qbox button{border-left-color:rgba(17,24,39,.18)}
 .qbox input{height:100%!important}
 .pager{display:none}
+/* ===== Rà lần 2 theo DESIGN-SYSTEM.md ===== */
+/* §3 cỡ chữ: gốc 13px, nhãn/pill/tiêu đề bảng text-xs 12px */
+table.t th{font-size:12px}
+.muted.sm,td .muted,td .sm,td .mono,td .code-chip,.field .hint,.field>label+.muted,a.sm,.sm{font-size:12px}
+div.muted,span.muted{font-size:12px}
+.field>label{font-size:13px}
+.pill,.cnt-pill,.method,.tag,.n{font-size:12px}
+.stabs a,.tabs a{font-size:13px}
+.sfx span,.lc-hd .sub,.ph .sub,.hm-stat span{font-size:13px}
+/* §4.2 bo góc: control 8 · thẻ 12 · khối lớn 14 · pill full · tag 6 */
+.ia,span.ia,.node{border-radius:8px}
+.n,.cnt-pill{border-radius:9999px}
+.method,.tag{border-radius:6px}
+.ph-ic,.opt-card,.hm-stat,.field>div[style*="border-radius"]{border-radius:12px}
+/* §4.3 bóng trung tính rgba(16,24,40,…), không ám màu thương hiệu */
+.sec{box-shadow:var(--shadow-card);border-radius:12px}
+.ph.banner{box-shadow:0 4px 8px -2px rgba(16,24,40,.10),0 2px 4px -2px rgba(16,24,40,.06)}
+.ph.banner .btn{box-shadow:none}
+/* §2.1 cam / ngọc / lá không làm chữ nhỏ trên nền trắng */
+.pill[style*="f2a007"],.tag[style*="f2a007"]{color:#b45309!important}
+.pill[style*="00bce2"],.tag[style*="00bce2"]{color:#0e7490!important}
+.ia.t-ok,.c-green{color:#15803d}
+/* chữ đặt cứng inline → về thang 12 / 13 */
+#main [style*="font-size:11px"],#main [style*="font-size:11.5px"],#main [style*="font-size: 11px"],#main [style*="font-size: 11.5px"],#modal [style*="font-size:11px"],#modal [style*="font-size:11.5px"]{font-size:12px!important}
+#main [style*="font-size:12.5px"],#main [style*="font-size:14px"],#main [style*="font-size: 12.5px"],#main [style*="font-size: 14px"],#modal [style*="font-size:12.5px"],#modal [style*="font-size:14px"]{font-size:13px!important}
+#main small{font-size:12px}
+.tabs a .cnt-pill,.stabs a .n,td .pill,div .pill,.pill{font-size:12px!important}
+.ucase label,.grid4 label,.field>label.sm{font-size:12px!important}
+td .mono,span.mono{font-size:12px}
+td>div,td div:not(.pill){font-size:inherit}
+.ph-l .ph-ic,span.ph-ic{border-radius:12px!important}
+.stabs a .n,.n{border-radius:9999px!important}
+.node,div.node{border-radius:8px!important}
+.ph-row .btn,.ph .btn,.acts .btn{box-shadow:none!important}
+[style*="--green,#178237"],[style*="#16a34a"]{color:#15803d!important}
+#main .sub b,#main td b{font-size:inherit}
+.hm-stat b{font-size:22px}
+#main div.sub{font-size:13px!important}
+#main .tg,#main .code-chip{font-size:12px!important}
+#main span.off,#main .rv b,#main .kv b{font-size:13px}
 
 </style>
 </head>
