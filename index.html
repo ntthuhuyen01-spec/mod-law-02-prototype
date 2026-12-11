@@ -6616,7 +6616,7 @@ function renderSide() {
     return `<div class="nv-grp ${open ? 'open' : ''}"><a class="nv-it sd-mod-h ${act ? 'parent-on' : ''}" onclick="navToggle('${k}')" title="${esc((m.code ? m.code + ' · ' : '') + m.t)}">${ic(m.i, 18, 'nv-ic')}<span class="nv-t">${esc(m.t)}</span>${ic('chevDown', 15, 'nv-arr')}</a>${open ? `<div class="nv-sub">${kids}</div>` : ''}</div>`; }).join('\u0001');
   const secOf = m => m.k === 'qtht' ? 'Hệ thống' : 'Nghiệp vụ'; let lastSec = '';
   const tree2 = mods.map((m, i) => { const s = secOf(m); const lab = s !== lastSec ? `<div class="xh-section">${s}</div>` : ''; lastSec = s; return lab + tree.split('\u0001')[i]; }).join('');
-  $('side').innerHTML = `<div class="xh-brand" onclick="go('#/trang-chu')" title="Trang giới thiệu"><img src="${XH_EMBLEM}" alt="Quốc huy"><div><div class="xh-brand-org">Bộ Công an</div><div class="xh-brand-sub">Trung tâm Dữ liệu Quốc gia</div></div></div><div class="sd-scroll"><div class="xh-section">Chức năng chung</div><a class="nv-it ${home ? 'on' : ''}" href="#/trang-chu">${ic('home', 18, 'nv-ic')}<span class="nv-t">Trang chủ</span></a>${tree2}</div><div class="sd-foot">Phiên bản 1.0.0 • © 2026 NDC</div>`;
+  $('side').innerHTML = `<div class="xh-brand" onclick="go('#/trang-chu')" title="Trang giới thiệu"><img src="${XH_EMBLEM}" alt="Quốc huy"><div><div class="xh-brand-org">Bộ Công an</div><div class="xh-brand-sub">Trung tâm Dữ liệu Quốc gia</div></div></div><div class="sd-scroll"><a class="nv-it ${home ? 'on' : ''}" href="#/trang-chu">${ic('home', 18, 'nv-ic')}<span class="nv-t">Trang chủ</span></a>${tree2}</div><div class="sd-foot">Phiên bản 1.0.0 • © 2026 NDC</div>`;
 }
 
 /* ---------- đường dẫn dạng chip + tiêu đề trang ---------- */
