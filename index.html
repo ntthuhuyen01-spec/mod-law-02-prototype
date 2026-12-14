@@ -613,6 +613,7 @@ table.t tbody tr:hover td{background:#fff8f6}
 /* ===== bố cục như trang Xếp hạng: sidebar cao hết màn, header nằm trong cột nội dung ===== */
 .body{position:relative}
 .xh-main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.xh-main>.mainwrap{min-height:0} /* fix: cho phép vùng .scroll cuộn thay vì giãn theo nội dung */
 .side{transition:width .2s ease-out;overflow:hidden}
 .side>*{min-width:256px}
 body.xh-collapsed .side{width:0;border-right:0}
