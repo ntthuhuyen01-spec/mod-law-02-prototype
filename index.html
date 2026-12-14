@@ -911,6 +911,7 @@ const GROUPS = [ // chỉ khai báo nhóm chức năng đã xây dựng; bổ su
   { g: 'VB', n: 'Danh mục văn bản pháp luật', sm: 'SM-02.1', ops: ['Xem', 'Thêm', 'Sửa', 'Xóa', 'Nhập từ tệp', 'Xuất', 'Báo cáo thống kê'], obj: 'Văn bản pháp luật' },
   { g: 'UQ', n: 'Trạng thái phủ của các khoản được ủy quyền', sm: 'SM-02.1', ops: ['Xem', 'Thêm', 'Sửa', 'Xóa', 'Gắn văn bản quy định chi tiết', 'Cập nhật tiến độ', 'Tổng hợp', 'Xuất', 'Báo cáo thống kê'], obj: 'Khoản được ủy quyền' },
   { g: 'KX', n: 'Danh mục khoảng trống và xung đột pháp lý', sm: 'SM-02.1', ops: ['Xem', 'Thêm', 'Sửa', 'Xóa', 'Đối chiếu', 'Kết luận', 'Phân công', 'Cập nhật tiến độ', 'Xuất', 'Báo cáo thống kê'], obj: 'Khoảng trống, xung đột pháp lý' },
+  { g: 'PA', n: 'Pháp luật áp dụng khi luật khác có quy định', sm: 'SM-02.1', ops: ['Xem', 'Thêm', 'Sửa', 'Xóa', 'Gửi phê duyệt', 'Phê duyệt', 'Xuất', 'Báo cáo thống kê'], obj: 'Kết luận pháp luật áp dụng' },
   { g: 'DX', n: 'Đề xuất sửa đổi, bổ sung văn bản', sm: 'SM-02.1', ops: ['Xem', 'Thêm', 'Sửa', 'Xóa', 'Gửi phê duyệt', 'Phê duyệt', 'Phân công', 'Cập nhật tiến độ', 'Ý kiến phối hợp', 'Chỉ đạo', 'Xuất', 'Báo cáo thống kê'], obj: 'Đề xuất sửa đổi, bổ sung' },
   { g: 'NV', n: 'Nhiệm vụ xây dựng định mức', sm: 'SM-02.2', ops: ['Xem', 'Thêm', 'Sửa', 'Xóa', 'Phân công', 'Cập nhật tiến độ', 'Kết luận', 'Chỉ đạo', 'Xuất', 'Báo cáo thống kê'], obj: 'Nhiệm vụ xây dựng định mức' },
   { g: 'DM', n: 'Định mức và phạm vi dữ liệu áp dụng', sm: 'SM-02.2', ops: ['Xem', 'Thêm', 'Sửa', 'Xóa', 'Nhập từ tệp', 'Gửi phê duyệt', 'Phê duyệt', 'Xuất', 'Báo cáo thống kê'], obj: 'Định mức kinh tế – kỹ thuật' },
@@ -935,6 +936,7 @@ const SCREENS = [
   ['SCR-20', 'Danh mục văn bản pháp luật'], ['SCR-21', 'Thêm / sửa văn bản'], ['SCR-22', 'Chi tiết văn bản'], ['SCR-23', 'Nhập từ tệp'], ['SCR-27', 'Cấu trúc điều khoản'], ['SCR-28', 'Báo cáo thống kê văn bản pháp luật'], ['SCR-19', 'Cấu hình tham số'],
   ['SCR-29', 'Danh sách khoản được ủy quyền'], ['SCR-30', 'Thêm / sửa khoản được ủy quyền'], ['SCR-31', 'Chi tiết khoản được ủy quyền'], ['SCR-34', 'Theo dõi tiến độ theo cơ quan'], ['SCR-35', 'Tổng hợp tình trạng phủ'], ['SCR-36', 'Kết quả lần tổng hợp'], ['SCR-37', 'Báo cáo thống kê trạng thái phủ'],
   ['SCR-38', 'Danh sách khoảng trống, xung đột pháp lý'], ['SCR-39', 'Thêm / sửa khoảng trống, xung đột pháp lý'], ['SCR-40', 'Chi tiết khoảng trống, xung đột pháp lý'], ['SCR-41', 'Đối chiếu'], ['SCR-45', 'Xử lý khoảng trống và xung đột pháp lý'], ['SCR-46', 'Báo cáo thống kê khoảng trống, xung đột pháp lý'],
+  ['SCR-75', 'Danh mục kết luận pháp luật áp dụng'], ['SCR-76', 'Thêm / sửa kết luận pháp luật áp dụng'], ['SCR-77', 'Chi tiết kết luận pháp luật áp dụng'], ['SCR-78', 'Nhật ký cung cấp kết luận cho MOD-CMP-05'],
   ['SCR-47', 'Danh mục đề xuất sửa đổi, bổ sung'], ['SCR-48', 'Thêm / sửa đề xuất'], ['SCR-49', 'Chi tiết đề xuất'], ['SCR-50', 'Theo dõi tiến độ đề xuất'],
   ['SCR-51', 'Danh sách nhiệm vụ xây dựng định mức'], ['SCR-52', 'Thêm / sửa nhiệm vụ'], ['SCR-53', 'Chi tiết nhiệm vụ'], ['SCR-54', 'Theo dõi tiến độ nhiệm vụ'],
   ['SCR-55', 'Danh mục định mức'], ['SCR-56', 'Thêm / sửa định mức'], ['SCR-57', 'Chi tiết định mức'], ['SCR-58', 'Phạm vi dữ liệu áp dụng định mức'], ['SCR-59', 'Nhập định mức từ tệp'],
@@ -971,6 +973,9 @@ const EVENTS = [
   ['KX-04', 'KX', 'Ghi kết luận, ý kiến xử lý, ý kiến chỉ đạo', 1, 1, 'Thông tin', 1],
   ['KX-05', 'KX', 'Giao, sửa, xóa nhiệm vụ xử lý; điều chỉnh thời hạn', 1, 1, 'Thông tin', 1],
   ['KX-06', 'KX', 'Cập nhật tiến độ, ghi kết quả xử lý từng nội dung', 0, 1, 'Thông tin', 1],
+  ['PA-01', 'PA', 'Thêm mới, sửa kết luận pháp luật áp dụng', 0, 1, 'Thông tin', 1],
+  ['PA-02', 'PA', 'Xóa kết luận pháp luật áp dụng', 1, 1, 'Cảnh báo', 1],
+  ['PA-03', 'PA', 'Trình, phê duyệt, cung cấp cho MOD-CMP-05, chuyển trạng thái kết luận (gồm hệ thống tự chuyển)', 1, 1, 'Thông tin', 1],
   ['DX-01', 'DX', 'Thêm mới, sửa đề xuất sửa đổi, bổ sung', 0, 1, 'Thông tin', 1],
   ['DX-02', 'DX', 'Xóa đề xuất', 1, 1, 'Cảnh báo', 1],
   ['DX-03', 'DX', 'Trình, phê duyệt, phân công, cập nhật tiến độ đề xuất', 1, 1, 'Thông tin', 1],
@@ -1021,6 +1026,9 @@ const SEED_ROLES = [ // quyền chức năng nghiệp vụ chỉ gồm nhóm đ�
   Object.assign(SR('R05').s, { DX: ['CT_PH', 'KHONG'], KT: ['CT_PH', 'KHONG'], BT: ['TOAN_HT', 'KHONG'] });
   Object.assign(SR('R06').p, { NV: ['Xem', 'Xuất'], DM: ['Xem', 'Xuất'], NT: ['Xem'], BT: ['Xem'], KT: ['Xem'] });
   Object.assign(SR('R06').s, { NV: ['CT_PH', 'KHONG'], DM: ['TOAN_HT', 'KHONG'], NT: ['CT_PH', 'KHONG'], BT: ['TOAN_HT', 'KHONG'], KT: ['CT_PH', 'KHONG'] });
+  SR('R03').p.PA = ['Xem', 'Thêm', 'Sửa', 'Xóa', 'Gửi phê duyệt', 'Xuất', 'Báo cáo thống kê']; SR('R03').s.PA = ['TOAN_HT', 'TOAN_HT'];
+  SR('R04').p.PA = ['Xem', 'Phê duyệt', 'Xuất', 'Báo cáo thống kê']; SR('R04').s.PA = ['TOAN_HT', 'TOAN_HT'];
+  SR('R05').p.PA = ['Xem', 'Xuất']; SR('R05').s.PA = ['CT_PH', 'KHONG'];
   SR('R03').desc += '; đề xuất sửa đổi; định mức; nghĩa vụ treo; ba tầng; khoảng trống thể chế';
   SR('R04').desc = 'Tra cứu, kết xuất; phê duyệt, ký số đề xuất, định mức, khoảng trống thể chế; kết luận, chỉ đạo xử lý (ACT-02.01)';
 })();
@@ -5542,12 +5550,12 @@ function kxBcOut(k, fmt) { if (fmt === 'Lệnh in') { uqPrintPreview(KX_BC[k].t,
    SM-02.2  NV Nhiệm vụ xây dựng định mức (UC-TC-045 – 051) · DM Định mức và phạm vi dữ liệu áp dụng (UC-TC-052 – 058)
             NT Nghĩa vụ tuân thủ đang treo (UC-TC-059 – 065)
    SM-02.3  BT Bức tranh ba tầng công cụ thể chế (UC-TC-001 – 007) · KT Khoảng trống thể chế (UC-TC-008 – 014)
-   Không dựng: PROC-02.06 Xác định pháp luật áp dụng khi luật khác có quy định (WBS chưa có UC — vấn đề mở).
+   SM-02.1  PA Pháp luật áp dụng khi luật khác có quy định (PROC-02.06 · BR-02.1.4a, BR-02.1.4b · OUT-02.06 cung cấp cho MOD-CMP-05)
    Dữ liệu mẫu có tiền tố "MẪU-" là minh họa. Không gọi mạng; dữ liệu từ MOD-STD-03 là mock.
    ===================================================================== */
 const TC = () => D.tc;
-const TC_GROUPS = ['DX', 'NV', 'DM', 'NT', 'BT', 'KT'];
-const TC_HOME = { KX: '#/khoang-trong-xung-dot', DX: '#/de-xuat-sua-doi', NV: '#/nhiem-vu-dinh-muc', DM: '#/dinh-muc', NT: '#/nghia-vu-treo', BT: '#/bang-dieu-khien-the-che', KT: '#/khoang-trong-the-che' };
+const TC_GROUPS = ['PA', 'DX', 'NV', 'DM', 'NT', 'BT', 'KT'];
+const TC_HOME = { KX: '#/khoang-trong-xung-dot', PA: '#/phap-luat-ap-dung', DX: '#/de-xuat-sua-doi', NV: '#/nhiem-vu-dinh-muc', DM: '#/dinh-muc', NT: '#/nghia-vu-treo', BT: '#/bang-dieu-khien-the-che', KT: '#/khoang-trong-the-che' };
 const tcId = p => p + (++TC().seq);
 const tcTx = () => 'GD-' + String(Date.now()).slice(-5);
 const nowISO = () => nowD().toISOString();
@@ -6048,6 +6056,137 @@ TE.dx = {
 };
 
 /* =====================================================================
+   SM-02.1 · Pháp luật áp dụng khi luật khác có quy định (PA) — PROC-02.06 · BR-02.1.4a, BR-02.1.4b · OUT-02.06
+   Danh mục kết luận pháp luật áp dụng kèm căn cứ (Điều 4 Luật Dữ liệu), cung cấp cho MOD-CMP-05 khi kết luận được phê duyệt;
+   tự chuyển "Cần xem lại" khi văn bản liên quan thay đổi hiệu lực hoặc được cập nhật; nội dung liên quan dữ liệu cá nhân
+   phải thống nhất với kết quả phân định phạm vi áp dụng pháp luật của MOD-CMP-05 (SM-05.8).
+   ===================================================================== */
+const LDL_HL = '2025-07-01';
+const PA_AD = [['LUAT_KHAC', 'Áp dụng quy định của luật khác'], ['LUAT_DL', 'Áp dụng quy định của Luật Dữ liệu']];
+const PA_TH = [['K1', 'Khoản 1 Điều 4 – luật khác ban hành trước ngày 01/7/2025'], ['K2', 'Khoản 2 Điều 4 – luật khác ban hành từ ngày 01/7/2025']];
+/* Kết quả phân định phạm vi áp dụng pháp luật đối với dữ liệu cá nhân nhận từ MOD-CMP-05 (SM-05.8) – dữ liệu mẫu */
+const PA_PD058 = [['PD1', 'PĐ-05.8-2026-0012 – Dữ liệu sức khỏe là dữ liệu cá nhân nhạy cảm; áp dụng pháp luật về bảo vệ dữ liệu cá nhân (mẫu)'], ['PD2', 'PĐ-05.8-2026-0019 – Dữ liệu người học thuộc phạm vi bảo vệ dữ liệu cá nhân; không thuộc phạm vi loại trừ (mẫu)'], ['PD3', 'PĐ-05.8-2026-0024 – Chuyển dữ liệu cá nhân ra nước ngoài: thẩm quyền quản lý thuộc Bộ Công an (mẫu)']];
+const paLuatOpts = () => VB().docs.filter(d => d.loai === 'LUAT' && d.id !== 'v23').sort((a, b) => a.so.localeCompare(b.so)).map(d => [d.id, d.so + ' – ' + d.ten]);
+const paTh = docId => { const d = vbDoc(docId); return d && d.ngayBH ? (d.ngayBH < LDL_HL ? 'K1' : 'K2') : ''; };
+const paSnapOf = it => Object.fromEntries([it.vbDL, it.vbKhac].filter(Boolean).map(id => { const d = vbDoc(id) || {}; return [id, (d.hl || '') + '|' + (d.updated || '')]; }));
+const paOf = kxId => TC().pa ? TC().pa.filter(p => p.kx === kxId) : [];
+const paAdText = it => it.apDung === 'LUAT_KHAC' ? 'Quy định của ' + ((vbDoc(it.vbKhac) || {}).so || 'luật khác') : it.apDung === 'LUAT_DL' ? 'Quy định của Luật Dữ liệu' : '–';
+function paProvide(it, kind, by) {
+  it.cc = it.cc || []; const lan = it.cc.length + 1;
+  it.cc.push({ lan, at: nowISO(), by: by || me().username, kind, pb: kind === 'Thu hồi' ? '–' : 'Phiên bản ' + (it.cc.filter(c => c.kind !== 'Thu hồi').length + 1), kq: 'Thành công', gd: 'GD-' + String(Date.now()).slice(-6) + lan });
+  if (kind !== 'Thu hồi') it.snap = paSnapOf(it);
+  return [['Cung cấp cho MOD-CMP-05', '–', kind + ' – lần ' + lan]];
+}
+TE.pa = {
+  k: 'pa', g: 'PA', sm: 'SM-02.1', r: 'phap-luat-ap-dung', pre: 'PA', title: 'nd', name: 'kết luận pháp luật áp dụng', list: 'Danh mục kết luận pháp luật áp dụng khi luật khác có quy định',
+  sub: 'Kết luận pháp luật áp dụng cho nội dung quản lý dữ liệu mà luật khác cũng có quy định, xác định theo Điều 4 Luật Dữ liệu, kèm căn cứ; cung cấp cho Kiểm soát tuân thủ hoạt động dữ liệu (MOD-CMP-05) làm căn cứ xác định nghĩa vụ.',
+  scr: ['SCR-75', 'SCR-76', 'SCR-77'], uc: ['', '', ''], ev: ['PA-01', 'PA-02', 'PA-03'],
+  st0: 'DU_THAO', delSt: ['DU_THAO', 'TU_CHOI'], editSt: ['DU_THAO', 'TU_CHOI'], ctLabel: 'Đơn vị chủ trì', lvKey: 'linhVuc', tabsOff: ['xu-ly'],
+  warnKinds: [['xem-lai', 'Cần xem lại do văn bản thay đổi'], ['chua-tn', 'Chưa thống nhất với kết quả phân định']],
+  warns: it => [...(it.tt === 'CAN_XEM_LAI' ? [{ kind: 'xem-lai', n: 0, label: 'Văn bản liên quan thay đổi', tone: 'warning', note: it.xl || 'văn bản liên quan thay đổi' }] : []), ...(it.dlcn === 'CO' && it.thongNhat !== 'CO' && ['DU_THAO', 'TU_CHOI'].includes(it.tt) ? [{ kind: 'chua-tn', n: 0, label: 'Chưa thống nhất với MOD-CMP-05', tone: 'danger', note: 'nội dung liên quan dữ liệu cá nhân chưa thống nhất với kết quả phân định của MOD-CMP-05 – chưa trình được' }] : [])],
+  st: { DU_THAO: ['Dự thảo', 'neutral'], CHO_DUYET: ['Chờ phê duyệt', 'info'], TU_CHOI: ['Bị từ chối', 'danger'], DA_CC: ['Đã cung cấp cho MOD-CMP-05', 'success'], CAN_XEM_LAI: ['Cần xem lại', 'warning'], HET_AD: ['Không còn áp dụng', 'neutral'] },
+  fields: [
+    { k: 'nd', l: 'Nội dung quản lý dữ liệu', t: 'text', req: true, max: 500, key: true, ph: 'vd Chia sẻ thông tin sức khỏe giữa cơ sở khám bệnh, chữa bệnh' },
+    { k: 'linhVuc', l: 'Lĩnh vực', t: 'sel', req: true, opts: cvOpts('LINH_VUC') },
+    { k: 'kx', l: 'Khoảng trống, xung đột liên quan', t: 'sel', opts: kxOpts, show: v => { const o = kxIt(v); return o ? `<a href="#/khoang-trong-xung-dot/xem/${o.id}">${esc(o.ma)}</a> – ${esc(o.ten)}` : '–'; }, hint: 'Kết quả đối chiếu theo Điều 4 tại nhóm Khoảng trống, xung đột pháp lý' },
+    { k: 'vbDL', l: 'Văn bản pháp luật về dữ liệu', t: 'sel', req: true, opts: docOpts, show: docLink },
+    { k: 'dkDL', l: 'Điều khoản (pháp luật về dữ liệu)', t: 'text', max: 200, ph: 'vd Khoản 1 Điều 23' },
+    { k: 'vbKhac', l: 'Luật khác có quy định', t: 'sel', req: true, re: true, opts: paLuatOpts, show: v => docLink(v) + (vbDoc(v) ? ` <span class="muted sm">· ban hành ${fmtD(vbDoc(v).ngayBH)}</span>` : ''), key: true },
+    { k: 'dkKhac', l: 'Điều khoản (luật khác)', t: 'text', max: 200, ph: 'vd Khoản 1 Điều 20' },
+    { k: 'truongHop', l: 'Trường hợp theo Điều 4 Luật Dữ liệu', t: 'sel', req: true, opts: () => PA_TH, hint: 'Phân biệt theo ngày ban hành luật khác so với ngày Luật Dữ liệu có hiệu lực (01/7/2025)' },
+    { k: 'apDung', l: 'Kết luận pháp luật áp dụng', t: 'sel', req: true, opts: () => PA_AD, key: true, show: v => `<b>${esc((PA_AD.find(x => x[0] === v) || [v, v])[1])}</b>` },
+    { k: 'canCu', l: 'Căn cứ, lập luận', t: 'area', req: true, ph: 'Khoản 1: xét quy định của luật khác có trái nguyên tắc tại Điều 5 Luật Dữ liệu không. Khoản 2: xét luật khác đã xác định cụ thể nội dung thực hiện chưa.' },
+    { k: 'dlcn', l: 'Liên quan dữ liệu cá nhân', t: 'sel', req: true, re: true, opts: () => [['KHONG', 'Không'], ['CO', 'Có']] },
+    { k: 'pd058', l: 'Kết quả phân định phạm vi áp dụng pháp luật (MOD-CMP-05)', t: 'sel', req: d => d.dlcn === 'CO', when: d => d.dlcn === 'CO', opts: () => PA_PD058, full: true, hint: 'Nhận từ MOD-CMP-05 – phân định phạm vi áp dụng pháp luật đối với dữ liệu cá nhân, phạm vi loại trừ, thẩm quyền quản lý' },
+    { k: 'thongNhat', l: 'Đối chiếu với kết quả phân định', t: 'sel', req: d => d.dlcn === 'CO', when: d => d.dlcn === 'CO', opts: () => [['CO', 'Thống nhất'], ['KHONG', 'Chưa thống nhất – cần trao đổi với MOD-CMP-05']] },
+    { k: 'ct', l: 'Đơn vị chủ trì', t: 'unit', req: true },
+    { k: 'ph', l: 'Cơ quan phối hợp', t: 'units' },
+    { k: 'ghiChu', l: 'Ghi chú', t: 'area', rows: 2 },
+  ],
+  sections: [['Nội dung quản lý dữ liệu', ['nd', 'linhVuc', 'kx']], ['Văn bản, điều khoản đối chiếu', ['vbDL', 'dkDL', 'vbKhac', 'dkKhac']], ['Kết luận theo Điều 4 Luật Dữ liệu', ['truongHop', 'apDung', 'canCu']], ['Dữ liệu cá nhân', ['dlcn', 'pd058', 'thongNhat']], ['Đơn vị thực hiện', ['ct', 'ph', 'ghiChu']]],
+  blank: () => ({ nd: '', linhVuc: '', kx: '', vbDL: 'v23', dkDL: '', vbKhac: '', dkKhac: '', truongHop: '', apDung: '', canCu: '', dlcn: '', pd058: '', thongNhat: '', ct: 'u03', ph: [], ghiChu: '' }),
+  newNote: 'Kết luận mới ở trạng thái "Dự thảo". Sau khi được phê duyệt, hệ thống cung cấp ngay cho MOD-CMP-05.',
+  formNote: d => { const th = paTh(d.vbKhac); const v = vbDoc(d.vbKhac); return v ? `${esc(v.so)} ban hành ngày ${fmtD(v.ngayBH)} – thuộc <b>${th === 'K1' ? 'khoản 1' : 'khoản 2'} Điều 4</b> Luật Dữ liệu (Luật Dữ liệu có hiệu lực từ 01/7/2025).` : 'Chọn luật khác có quy định để hệ thống xác định trường hợp theo Điều 4 Luật Dữ liệu.'; },
+  check: d => { const th = paTh(d.vbKhac); return [...(th && d.truongHop && d.truongHop !== th ? [['truongHop', `Luật khác ban hành ngày ${fmtD(vbDoc(d.vbKhac).ngayBH)} thuộc ${th === 'K1' ? 'khoản 1' : 'khoản 2'} Điều 4`]] : []), ...((d.ph || []).includes(d.ct) ? [['ph', 'Cơ quan phối hợp không trùng đơn vị chủ trì']] : [])]; },
+  onEdit: (it, d) => { if (d.dlcn !== 'CO') { d.pd058 = ''; d.thongNhat = ''; } },
+  cols: [{ h: 'Nội dung quản lý dữ liệu', w: '24%', f: it => esc(it.nd) + `<div class="muted sm">${esc(cvn('LINH_VUC', it.linhVuc))}</div>` }, { h: 'Luật khác có quy định', f: it => docLink(it.vbKhac) + (it.dkKhac ? `<div class="muted sm">${esc(it.dkKhac)}</div>` : '') }, { h: 'Điều 4', f: it => it.truongHop === 'K1' ? 'Khoản 1' : it.truongHop === 'K2' ? 'Khoản 2' : '–' }, { h: 'Pháp luật áp dụng', f: it => esc(paAdText(it)) }, { h: 'Dữ liệu cá nhân', f: it => it.dlcn === 'CO' ? pill('Có', 'info') : '<span class="muted">Không</span>' }, { h: 'Lần cung cấp gần nhất', f: it => { const c = (it.cc || []).slice(-1)[0]; return c ? fmtDT(c.at) + `<div class="muted sm">${esc(c.kind)}</div>` : '<span class="muted">Chưa cung cấp</span>'; } }],
+  search: ['nd', 'canCu', 'dkKhac', 'dkDL'],
+  ph: 'Tìm theo mã, nội dung quản lý, điều khoản',
+  subLine: it => '· ' + esc(cvn('LINH_VUC', it.linhVuc)) + ' · ' + esc(paAdText(it)),
+  infoExtra: it => [...(it.xl && it.tt === 'CAN_XEM_LAI' ? [['Lý do cần xem lại', esc(it.xl)]] : []), ['Cung cấp cho MOD-CMP-05', (c => c ? `${esc(c.kind)} · lần ${c.lan} · ${fmtDT(c.at)} · ${pill(c.kq, 'success')}` : '<span class="muted">Chưa cung cấp</span>')((it.cc || []).slice(-1)[0])], ...(it.trinh ? [['Trình phê duyệt', esc(it.trinh.by) + ' → ' + esc(it.trinh.nguoi) + ' · ' + fmtDT(it.trinh.at)]] : [])],
+  detailNote: it => it.tt === 'DU_THAO' && (it.cc || []).length ? `<div class="notice info">${ic('info', 16)}<div>Kết luận đang được cập nhật. MOD-CMP-05 vẫn dùng phiên bản đã cung cấp lần ${it.cc.length} cho đến khi kết luận mới được phê duyệt.</div></div>` : '',
+  tabs: [['cung-cap', 'Cung cấp cho MOD-CMP-05', it => `<div class="card"><div class="hd">Các lần cung cấp kết luận cho MOD-CMP-05 <span class="muted" style="font-weight:400">– tự động khi kết luận được phê duyệt; thu hồi khi kết luận không còn áp dụng</span></div><div class="bd"><div class="tbl-wrap">${table([{ h: 'Lần', f: c => c.lan }, { h: 'Thời điểm', f: c => fmtDT(c.at) }, { h: 'Loại', f: c => esc(c.kind) }, { h: 'Phiên bản kết luận', f: c => esc(c.pb) }, { h: 'Mã giao dịch', f: c => `<span class="mono">${esc(c.gd)}</span>` }, { h: 'Kết quả', f: c => pill(c.kq, 'success') }, { h: 'Người thực hiện', f: c => esc(c.by) }], (it.cc || []).slice().reverse(), 'Chưa cung cấp cho MOD-CMP-05')}</div></div></div>`]],
+  acts: [
+    Object.assign(AC.trinh(['DU_THAO', 'TU_CHOI']), { check: it => it.dlcn === 'CO' && it.thongNhat !== 'CO' ? [['nguoi', 'Nội dung liên quan dữ liệu cá nhân chưa thống nhất với kết quả phân định của MOD-CMP-05']] : [] }),
+    { a: 'phe-duyet', l: 'Phê duyệt và cung cấp cho MOD-CMP-05', op: 'Phê duyệt', from: ['CHO_DUYET'], to: 'DA_CC', icon: 'checkCircle', pri: true,
+      info: () => 'Kết luận được phê duyệt sẽ được cung cấp ngay cho MOD-CMP-05 làm căn cứ xác định nghĩa vụ và đánh giá tuân thủ (mock – prototype không kết nối hệ thống thật).',
+      form: [{ k: 'nd', l: 'Ý kiến phê duyệt', t: 'area', rows: 2 }],
+      run: (it, d, k) => { tcAct(k, it, 'pd', { nd: (d.nd ? d.nd + ' · ' : '') + 'Phê duyệt kết luận' }); const n = (it.cc || []).filter(c => c.kind !== 'Thu hồi').length; const diff = paProvide(it, n ? 'Cập nhật kết luận' : 'Kết luận mới'); it.xl = ''; tcNoti(`${it.ma} đã được phê duyệt và cung cấp cho MOD-CMP-05`, 'PA|Xem', `#/phap-luat-ap-dung/xem/${it.id}/cung-cap`); return diff; },
+      cause: () => 'Phê duyệt; cung cấp cho MOD-CMP-05', msg: it => `Đã phê duyệt ${it.ma} và cung cấp cho MOD-CMP-05.` },
+    AC.tuChoi(),
+    { a: 'giu-nguyen', l: 'Giữ nguyên kết luận', op: 'Phê duyệt', from: ['CAN_XEM_LAI'], to: 'DA_CC', icon: 'checkCircle', pri: true,
+      info: it => 'Văn bản liên quan đã thay đổi nhưng kết luận vẫn đúng. Hệ thống cung cấp lại kết luận cho MOD-CMP-05 kèm trạng thái văn bản mới.',
+      form: [{ k: 'nd', l: 'Căn cứ giữ nguyên', t: 'area', req: true }],
+      run: (it, d, k) => { tcAct(k, it, 'kl', { nd: 'Giữ nguyên kết luận: ' + d.nd }); it.xl = ''; return paProvide(it, 'Xác nhận lại kết luận'); }, msg: it => `Đã giữ nguyên ${it.ma} và cung cấp lại cho MOD-CMP-05.` },
+    { a: 'cap-nhat', l: 'Cập nhật kết luận', op: 'Sửa', from: ['CAN_XEM_LAI', 'DA_CC'], to: 'DU_THAO', icon: 'pen',
+      info: () => 'Kết luận chuyển về "Dự thảo" để sửa, trình và phê duyệt lại. MOD-CMP-05 vẫn dùng phiên bản đã cung cấp cho đến khi kết luận mới được phê duyệt.',
+      form: [{ k: 'nd', l: 'Lý do cập nhật', t: 'area', req: true }] },
+    { a: 'het-ad', l: 'Không còn áp dụng', op: 'Phê duyệt', from: ['DA_CC', 'CAN_XEM_LAI'], to: 'HET_AD', icon: 'ban', danger: true,
+      info: () => 'Kết luận không còn áp dụng (vd luật khác đã bị bãi bỏ). Hệ thống thông báo thu hồi kết luận cho MOD-CMP-05.',
+      form: [{ k: 'nd', l: 'Lý do, căn cứ', t: 'area', req: true }], run: it => paProvide(it, 'Thu hồi') },
+  ],
+  pages: { 'cung-cap': () => paFeed() },
+};
+/* Nhật ký cung cấp toàn bộ kết luận cho MOD-CMP-05 */
+function paFeed() {
+  const rows = tcMine('pa').flatMap(it => (it.cc || []).map(c => Object.assign({ it }, c))).sort((a, b) => b.at.localeCompare(a.at)); const pg = paged('pafeed', rows);
+  return crumbBar(null, 'SCR-78', '') + listCard({
+    title: 'Nhật ký cung cấp kết luận cho MOD-CMP-05', sub: 'Các lần cung cấp, cung cấp lại và thu hồi kết luận pháp luật áp dụng gửi Kiểm soát tuân thủ hoạt động dữ liệu (MOD-CMP-05).',
+    actions: `<button class="btn" onclick="go('#/phap-luat-ap-dung')">${ic('list', 15)} Danh mục kết luận</button>`,
+    table: table([{ h: 'STT', w: '50px', f: (c, i) => pg.offset + i + 1 }, { h: 'Thời điểm', f: c => fmtDT(c.at) }, { h: 'Kết luận', f: c => `<a href="#/phap-luat-ap-dung/xem/${c.it.id}/cung-cap"><b class="mono">${esc(c.it.ma)}</b></a><div class="muted sm">${esc(c.it.nd)}</div>` }, { h: 'Loại', f: c => esc(c.kind) }, { h: 'Phiên bản', f: c => esc(c.pb) }, { h: 'Mã giao dịch', f: c => `<span class="mono">${esc(c.gd)}</span>` }, { h: 'Kết quả', f: c => pill(c.kq, 'success') }, { h: 'Người thực hiện', f: c => esc(c.by) }], pg.rows, 'Chưa có lần cung cấp nào'), pager: pg.html,
+  });
+}
+/* Văn bản liên quan thay đổi hiệu lực hoặc được cập nhật → "Cần xem lại" (BR-02.1.4a) */
+function paSync() {
+  const out = [];
+  TC().pa.forEach(it => {
+    if (it.tt !== 'DA_CC' || !it.snap) return; const cur = paSnapOf(it);
+    const ch = Object.keys(cur).filter(id => it.snap[id] !== cur[id]); if (!ch.length) return;
+    const why = ch.map(id => { const d = vbDoc(id) || {}; const [h0] = (it.snap[id] || '').split('|'); return `${d.so || id} ${h0 && h0 !== d.hl ? 'thay đổi hiệu lực: ' + cvn('TT_HIEU_LUC', h0) + ' → ' + cvn('TT_HIEU_LUC', d.hl) : 'được cập nhật'}`; }).join('; ');
+    it.xl = why; tcSetSt('pa', it, 'CAN_XEM_LAI', why + ' – hệ thống tự chuyển', 'Hệ thống'); it.snap = cur;
+    logBiz('PA-03', { obj: 'Kết luận pháp luật áp dụng', ref: it.ma, action: 'Tự chuyển trạng thái', diff: [['Trạng thái', 'Đã cung cấp cho MOD-CMP-05', 'Cần xem lại']], user: 'Hệ thống' }); out.push(it.ma);
+  });
+  if (out.length) tcNoti(`Văn bản liên quan thay đổi – ${out.length} kết luận pháp luật áp dụng cần xem lại: ${out.join(', ')}`, 'PA|Xem', '#/phap-luat-ap-dung');
+  return out.length;
+}
+/* Nối KX → PA: lập kết luận từ khoảng trống, xung đột đã đối chiếu theo Điều 4 */
+function paFromKx(id) {
+  const it = kxIt(id); const dc = kxDcsOf(id)[0] || {}; const kl = kxMainKl(id) || {};
+  const dl = it.dks.find(d => d.doc === 'v23') || it.dks.find(d => d.vt === 'DL') || {}; const cn = it.dks.find(d => d.vt === 'CN' && d.doc !== 'v23') || {};
+  const dk = d => d.unit && vbU(d.unit) ? uPath(vbU(d.unit)) : (d.text || '');
+  const ad = ['K1_KHONG_TRAI', 'K2_DA_XD'].includes(dc.kq) ? 'LUAT_KHAC' : ['K1_TRAI', 'K2_CHUA_XD'].includes(dc.kq) ? 'LUAT_DL' : '';
+  U.tcPre = { k: 'pa', d: { nd: it.ten.replace(/ \(mẫu\)$/, ''), kx: id, vbDL: dl.doc || 'v23', dkDL: dk(dl), vbKhac: cn.doc || '', dkKhac: dk(cn), truongHop: dc.kh === '1' ? 'K1' : dc.kh === '2' ? 'K2' : paTh(cn.doc), apDung: ad, canCu: [dc.nd ? 'Kết quả đối chiếu ' + fmtD(dc.ngay) + ': ' + strip(dc.nd) : '', kl.nd ? 'Kết luận ' + it.ma + ': ' + strip(kl.nd) : ''].filter(Boolean).join('\n'), ph: (it.ph || []).slice() } };
+  F = null; go('#/phap-luat-ap-dung/moi');
+}
+if (typeof kxActs === 'function') {
+  const kxActs1 = kxActs;
+  kxActs = function (it, ctx) {
+    const a = kxActs1(it, ctx); const dc = kxDcsOf(it.id)[0]; const ps = paOf(it.id);
+    if (dc && dc.d4 && !ps.length && ['DA_KL', 'DANG_XL', 'DA_XL'].includes(it.tt) && can('PA|Thêm')) a.push(['Lập kết luận pháp luật áp dụng', `paFromKx('${it.id}')`]);
+    ps.slice(0, 2).forEach(p => a.push(['Xem kết luận ' + p.ma, `go('#/phap-luat-ap-dung/xem/${p.id}')`]));
+    return a;
+  };
+}
+if (typeof kxTabKl === 'function') {
+  const kxTabKl1 = kxTabKl;
+  kxTabKl = function (it, ed, ctx) {
+    const dc = kxDcsOf(it.id)[0]; const ps = paOf(it.id); const canNew = dc && dc.d4 && !ps.length && ['DA_KL', 'DANG_XL', 'DA_XL'].includes(it.tt) && can('PA|Thêm');
+    if (!ps.length && !canNew) return kxTabKl1(it, ed, ctx);
+    return kxTabKl1(it, ed, ctx) + `<div class="card" style="margin-top:16px"><div class="hd">${ic('scale', 16, 'txt-pri')} Kết luận pháp luật áp dụng (cung cấp cho MOD-CMP-05)${canNew ? `<span class="r"><button class="btn sm pri" onclick="paFromKx('${it.id}')">${ic('plus', 14)} Lập kết luận pháp luật áp dụng</button></span>` : ''}</div><div class="bd">${ps.length ? table([{ h: 'Mã', f: p => `<a href="#/phap-luat-ap-dung/xem/${p.id}">${esc(p.ma)}</a>` }, { h: 'Nội dung quản lý dữ liệu', f: p => esc(p.nd) }, { h: 'Pháp luật áp dụng', f: p => esc(paAdText(p)) }, { h: 'Trạng thái', f: p => tcSt('pa', p.tt) }], ps, '') : '<span class="muted">Đã đối chiếu theo Điều 4 Luật Dữ liệu. Bấm «Lập kết luận pháp luật áp dụng» để ghi nhận kết luận và cung cấp cho MOD-CMP-05.</span>'}</div></div>`;
+  };
+}
+
+/* =====================================================================
    SM-02.2 · Nhiệm vụ xây dựng định mức (NV) — SCR-51 → SCR-54 · UC-TC-045 – 051 · QT-TC-05 · BR-02.2.1a
    ===================================================================== */
 TE.nv = {
@@ -6422,7 +6561,7 @@ function tcWarnJob() {
   const day = fmtISO(TODAY); if (D.cfg.tcWarnRun === day) return; D.cfg.tcWarnRun = day;
   ['dx', 'nv', 'kt'].forEach(k => { const ws = TC()[k].flatMap(it => tcWarns(k, it)); const q = ws.filter(w => w.kind === 'qua-han').length, s = ws.filter(w => w.kind === 'sap-han').length; if (q || s) tcNoti(`Nhắc việc ${TE[k].list.replace(/^Danh (mục|sách) /, '')} ngày ${fmtD(TODAY)}: ${[q ? q + ' quá hạn' : '', s ? s + ' sắp đến hạn' : ''].filter(Boolean).join(', ')}`, TE[k].g + '|Cập nhật tiến độ', '#/' + TE[k].r + '/theo-doi'); });
 }
-function tcSync() { if (!D.tc) D.tc = tcSeed(); if (ntSync()) save(); tcWarnJob(); }
+function tcSync() { if (!D.tc) D.tc = tcSeed(); if (!TC().pa) { paSeed(TC()); save(); } if (ntSync()) save(); if (paSync()) save(); tcWarnJob(); }
 function tcHomeTiles(tiles) {
   const late = ['dx', 'nv', 'kt'].filter(k => can(TE[k].g + '|Xem')).reduce((a, k) => a + tcMine(k).filter(i => tcWarns(k, i).some(w => w.kind === 'qua-han')).length, 0) + (can('KX|Xem') ? kxMine().filter(i => (kxWarn(i) || {}).kind === 'qua').length : 0);
   if (['KX', 'DX', 'NV', 'KT'].some(g => can(g + '|Xem'))) tiles.push(['alert', 'Việc thể chế quá hạn (khoảng trống, đề xuất, nhiệm vụ định mức)', late, 'red', can('BT|Xem') ? '#/bang-dieu-khien-the-che' : '#/trang-chu']);
@@ -6559,6 +6698,42 @@ const tcSeedPrev = tcSeed;
 tcSeed = function () { const T = tcSeedPrev(); const old = D.tc; D.tc = T; tcSeedRuns(); D.tc = old; return T; };
 if (D && !D.tc) { D.tc = tcSeed(); save(); }
 
+/* ---------- Kết luận pháp luật áp dụng (PA) – dữ liệu mẫu, nối với khoảng trống, xung đột của nhóm KX ---------- */
+function paSeed(T) {
+  T.pa = [];
+  const at = (n, h) => dISO(n) + 'T' + (h || '09:00') + ':00';
+  const snap = (ids, hl) => Object.fromEntries(ids.map(id => { const d = vbDoc(id) || {}; return [id, (hl && hl[id] ? hl[id] : d.hl || '') + '|' + (d.updated || '')]; }));
+  const mk = (o, path, cc) => {
+    const n = T.pa.length + 1; const it = Object.assign({ id: 'pa' + n, ma: 'PA-2026-' + String(n).padStart(3, '0'), vbDL: 'v23', dkDL: '', dkKhac: '', pd058: '', thongNhat: '', ct: 'u03', ph: [], ghiChu: '', cc: [] }, o);
+    let prev = ''; path.forEach(([st, d, by, nd]) => { T.act.push({ id: 'ac' + (++T.seq), ent: 'pa', item: it.id, type: 'tt', at: at(d), by: by || 'binhtt', unit: 'u03', from: prev, to: st, nd: nd || (prev ? '' : 'Khởi tạo') }); prev = st; });
+    it.tt = prev; it.created = at(path[0][1]); it.createdBy = path[0][2] || 'binhtt'; it.updated = at(path[path.length - 1][1], '10:30'); it.updatedBy = path[path.length - 1][2] || 'binhtt';
+    (cc || []).forEach(([d, kind], i) => it.cc.push({ lan: i + 1, at: at(d, '10:31'), by: 'chaulm', kind, pb: 'Phiên bản ' + (i + 1), kq: 'Thành công', gd: 'GD-' + String(240100 + n * 10 + i) }));
+    if (it.cc.length) it.snap = snap([it.vbDL, it.vbKhac], o._hl); delete it._hl;
+    if (path.some(p => p[0] === 'DA_CC')) T.act.push({ id: 'ac' + (++T.seq), ent: 'pa', item: it.id, type: 'pd', at: at(path.find(p => p[0] === 'DA_CC')[1]), by: 'chaulm', unit: 'u02', nd: 'Phê duyệt kết luận' });
+    T.pa.push(it); return it;
+  };
+  mk({ nd: 'Chia sẻ thông tin sức khỏe giữa cơ sở khám bệnh, chữa bệnh', linhVuc: 'Y_TE', kx: 'kx2', vbKhac: 'v14', dkDL: 'Điều 23', dkKhac: 'Điều 15', truongHop: 'K1', apDung: 'LUAT_DL',
+    canCu: 'Luật chuyên ngành A ban hành trước ngày Luật Dữ liệu có hiệu lực. Quy định cho phép chia sẻ thông tin sức khỏe không cần sự đồng ý của chủ thể trái nguyên tắc tại Điều 5 Luật Dữ liệu, nên áp dụng quy định của Luật Dữ liệu (nội dung mẫu).',
+    dlcn: 'CO', pd058: 'PD1', thongNhat: 'CO', ph: ['u05'] },
+    [['DU_THAO', -40], ['CHO_DUYET', -36, 'binhtt', 'Trình phê duyệt'], ['DA_CC', -34, 'chaulm', 'Phê duyệt; cung cấp cho MOD-CMP-05']], [[-34, 'Kết luận mới']]);
+  mk({ nd: 'Mã hóa thông tin khi lưu trữ, truyền dữ liệu chuyên ngành', linhVuc: 'TAI_CHINH', kx: 'kx12', vbKhac: 'v14', dkDL: 'Điều 27', dkKhac: 'Điều 31', truongHop: 'K1', apDung: 'LUAT_KHAC',
+    canCu: 'Luật chuyên ngành A ban hành trước ngày Luật Dữ liệu có hiệu lực; quy định về mã hóa không trái nguyên tắc tại Điều 5 Luật Dữ liệu, nên tiếp tục áp dụng quy định của Luật chuyên ngành A (nội dung mẫu).',
+    dlcn: 'KHONG' },
+    [['DU_THAO', -30], ['CHO_DUYET', -28, 'binhtt', 'Trình phê duyệt'], ['DA_CC', -27, 'chaulm', 'Phê duyệt; cung cấp cho MOD-CMP-05']], [[-27, 'Kết luận mới']]);
+  mk({ nd: 'Quyền truy cập dữ liệu của cơ quan quản lý chuyên ngành', linhVuc: 'DAN_CU', kx: 'kx8', vbKhac: 'v24', dkDL: 'Điều 18', dkKhac: 'Điều 9', truongHop: 'K1', apDung: 'LUAT_KHAC', _hl: { v24: 'CON_HL' },
+    canCu: 'Luật chuyên ngành C ban hành trước ngày Luật Dữ liệu có hiệu lực; quy định về quyền truy cập không trái nguyên tắc tại Điều 5 Luật Dữ liệu (nội dung mẫu).',
+    dlcn: 'KHONG', ph: ['u05'] },
+    [['DU_THAO', -60], ['CHO_DUYET', -58, 'binhtt', 'Trình phê duyệt'], ['DA_CC', -57, 'chaulm', 'Phê duyệt; cung cấp cho MOD-CMP-05']], [[-57, 'Kết luận mới']]);
+  mk({ nd: 'Chuyển dữ liệu người học ra nước ngoài', linhVuc: 'GIAO_DUC', kx: 'kx1', vbKhac: 'v15', dkDL: 'Điều 23', dkKhac: 'Khoản 1 Điều 20', truongHop: 'K2', apDung: 'LUAT_DL',
+    canCu: 'Luật chuyên ngành B ban hành sau ngày Luật Dữ liệu có hiệu lực nhưng chưa xác định cụ thể nội dung thực hiện theo Luật Dữ liệu, nên áp dụng quy định của Luật Dữ liệu (nội dung mẫu).',
+    dlcn: 'CO', pd058: 'PD3', thongNhat: 'CO', ph: ['u05', 'u08'] },
+    [['DU_THAO', -10], ['CHO_DUYET', -2, 'binhtt', 'Trình phê duyệt']]).trinh = { nguoi: 'chaulm', at: at(-2), by: 'binhtt', nd: '' };
+  mk({ nd: 'Công khai dữ liệu người học', linhVuc: 'GIAO_DUC', kx: 'kx6', vbKhac: 'v15', dkDL: 'Điều 18', dkKhac: 'Điều 12', truongHop: 'K2', apDung: 'LUAT_KHAC',
+    canCu: 'Luật chuyên ngành B ban hành sau ngày Luật Dữ liệu có hiệu lực và đã xác định cụ thể nội dung công khai dữ liệu người học, nên áp dụng quy định của Luật chuyên ngành B (nội dung mẫu).',
+    dlcn: 'CO', pd058: 'PD2', thongNhat: 'KHONG', ph: ['u05'], ghiChu: 'Chờ trao đổi với MOD-CMP-05 về phạm vi dữ liệu người học (nội dung mẫu).' },
+    [['DU_THAO', -3]]);
+}
+
 </script>
 <script>
 /* Khung giao diện MOD-LAW-02 (theo mẫu giao diện dùng chung của Hệ thống quản lý nhà nước về dữ liệu):
@@ -6679,6 +6854,12 @@ const MODULES = [
         k: 'kx-g', t: 'Khoảng trống và xung đột pháp lý', i: 'folder', children: [
           { r: 'khoang-trong-xung-dot', t: 'Danh mục khoảng trống và xung đột pháp lý', i: 'fileSearch', scr: 'SCR-38', perm: 'KX|Xem', d: 'Ghi nhận, đối chiếu, kết luận và ý kiến xử lý khoảng trống, xung đột pháp lý.' },
           { r: 'khoang-trong-xung-dot/xu-ly', t: 'Xử lý khoảng trống và xung đột pháp lý', i: 'activity', scr: 'SCR-45', perm: 'KX|Xem', d: 'Giao nhiệm vụ theo từng nội dung cần xử lý, cập nhật tiến độ, ghi kết quả xử lý; theo dõi theo cơ quan.' },
+        ]
+      },
+      {
+        k: 'pa-g', t: 'Pháp luật áp dụng khi luật khác có quy định', i: 'scale', children: [
+          { r: 'phap-luat-ap-dung', t: 'Danh mục kết luận pháp luật áp dụng', i: 'scale', scr: 'SCR-75', perm: 'PA|Xem', d: 'Kết luận pháp luật áp dụng theo Điều 4 Luật Dữ liệu kèm căn cứ; trình, phê duyệt, cung cấp cho MOD-CMP-05; tự đánh dấu cần xem lại khi văn bản liên quan thay đổi.' },
+          { r: 'phap-luat-ap-dung/cung-cap', t: 'Nhật ký cung cấp cho MOD-CMP-05', i: 'activity', scr: 'SCR-78', perm: 'PA|Xem', d: 'Các lần cung cấp, cung cấp lại và thu hồi kết luận gửi MOD-CMP-05.' },
         ]
       },
       {
