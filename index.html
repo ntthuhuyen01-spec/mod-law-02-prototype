@@ -1004,6 +1004,7 @@ table.t td{min-width:64px}
 table.t td.ux-cell{vertical-align:top}
 table.t th:first-child:has(>input[type=checkbox]),table.t td:first-child:has(>input[type=checkbox]){width:56px;min-width:56px;padding-right:8px!important;overflow:visible}
 .page.noanim,.page.noanim *{animation-delay:0s}.page.noanim{animation:none!important}
+table.t td .tag{white-space:normal;height:auto;line-height:1.4;padding-top:2px;padding-bottom:2px}
 
 </style>
 </head>
@@ -5481,10 +5482,10 @@ function kxList() {
     table: table([
       { h: 'STT', w: '50px', f: (it, i) => pg.offset + i + 1 },
       { h: 'Mã · Loại', f: it => `<a href="#/khoang-trong-xung-dot/xem/${it.id}"><b style="white-space:nowrap">${esc(it.ma)}</b></a><div style="margin-top:4px">${loaiPill(it.loai)}</div>` },
-      { h: 'Tên ngắn · Điều khoản liên quan', w: '30%', f: it => `<div style="font-weight:500">${esc(it.ten)}</div>${it.dks.slice(0, 2).map(d => `<div class="muted sm">${d.vt === 'CN' ? '↔ ' : ''}${kxDkText(d)}</div>`).join('')}${it.dks.length > 2 ? `<div class="muted sm">+${it.dks.length - 2} điều khoản</div>` : ''}` },
-      { h: 'Cơ quan phối hợp', f: it => esc(it.ph.map(unitName).join('; ') || '–') },
+      { h: 'Tên ngắn · Điều khoản liên quan', w: '24%', f: it => `<div style="font-weight:500">${esc(it.ten)}</div>${it.dks.slice(0, 2).map(d => `<div class="muted sm">${d.vt === 'CN' ? '↔ ' : ''}${kxDkText(d)}</div>`).join('')}${it.dks.length > 2 ? `<div class="muted sm">+${it.dks.length - 2} điều khoản</div>` : ''}` },
+      { h: 'Cơ quan phối hợp', w: '150px', f: it => esc(it.ph.map(unitName).join('; ') || '–') },
       { h: 'Kết quả đối chiếu', f: it => { const d = kxDcsOf(it.id)[0]; return d ? kqPill(d.kq) + `<div class="muted sm">${d.d4 ? 'Điều 4 khoản ' + d.kh : 'Không theo Điều 4'} · ${fmtD(d.ngay)}</div>` : '<span class="muted">Chưa đối chiếu</span>'; } },
-      { h: 'Kết luận', f: it => { const k = kxMainKl(it.id); return k ? esc(cvn('HUONG_XL_KX', k.huong)) + (kxNds(it.id).length > 1 ? `<div class="muted sm">+${kxNds(it.id).length - 1} ý kiến xử lý</div>` : '') : '–'; } },
+      { h: 'Kết luận', w: '130px', f: it => { const k = kxMainKl(it.id); return k ? esc(cvn('HUONG_XL_KX', k.huong)) + (kxNds(it.id).length > 1 ? `<div class="muted sm">+${kxNds(it.id).length - 1} ý kiến xử lý</div>` : '') : '–'; } },
       { h: 'Trạng thái xử lý', f: it => ttxPill(it.tt) },
       { h: 'Thao tác', hc: 1, cls: 'acts-cell', w: '72px', f: it => iBtn('eye', 'Xem chi tiết', `go('#/khoang-trong-xung-dot/xem/${it.id}')`, 'view') + (kxCan('Sửa') && kxEd(it) && ['MOI', 'DA_DC'].includes(it.tt) ? iBtn('pen', 'Sửa', `F=null;go('#/khoang-trong-xung-dot/sua/${it.id}')`, 'edit') : '') + kxMenu(it, 'dm') },
     ], pg.rows, all.length ? 'Không tìm thấy kết quả phù hợp' : 'Chưa có khoảng trống, xung đột pháp lý'),
@@ -8396,7 +8397,19 @@ function uxTicker(root) {
     if (crumbs) crumbs.after(t); else page.prepend(t);
   });
 }
-function uxEnhance(root) { try { uxTicker(root); uxHeadExport(root); uxActCells(root); } catch (e) { console.error(e); } }
+/* Độ rộng tối thiểu theo loại cột để không cột nào bị bóp quá hẹp (bảng tự co giãn) */
+const UX_MINW = [[/^(cơ quan|đơn vị|cá nhân)/i, 150], [/^(lĩnh vực)/i, 130], [/^(nội dung|tên )/i, 170], [/^(tiến độ|kết luận|văn bản ban hành|loại kỳ|tiêu chí)/i, 120], [/^(đối tượng|hành động)/i, 110], [/^loại$/i, 120], [/^người /i, 120]];
+function uxColWidths(root) {
+  root.querySelectorAll('table.t').forEach(t => { if (getComputedStyle(t).tableLayout === 'fixed') return;
+    const ths = [...t.querySelectorAll(':scope > thead > tr > th')]; const set = [];
+    ths.forEach(th => { const h = th.innerText.replace(/\s+/g, ' ').trim(); const m = UX_MINW.find(x => x[0].test(h)); if (m && !th.style.minWidth) { th.style.minWidth = m[1] + 'px'; set.push([th, m[1]]); } });
+    const w = t.parentElement; const over = () => w && w.scrollWidth > w.clientWidth + 2;
+    if (!set.length || !over()) return;
+    ths.forEach(th => { if (/%$/.test(th.style.width)) th.style.width = ''; });
+    for (let k = 0.9; k >= 0.6 && over(); k -= 0.1) set.forEach(([th, v]) => { th.style.minWidth = Math.round(v * k) + 'px'; });
+    if (over()) set.forEach(([th]) => { th.style.minWidth = ''; }); });
+}
+function uxEnhance(root) { try { uxTicker(root); uxHeadExport(root); uxActCells(root); uxColWidths(root); } catch (e) { console.error(e); } }
 function render() {
   if (!SESSION) { renderLogin(); return; }
   vbWarnJob(); uqSync(); uqWarnJob(); if (typeof tcSync === 'function') tcSync();
