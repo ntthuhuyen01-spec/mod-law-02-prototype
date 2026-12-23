@@ -974,6 +974,7 @@ table.t td:first-child,table.t td.stk-r,table.t td:has(>input[type=checkbox]){mi
 .lcard.vbl table.t td,.lcard.vbl table.t th{padding-left:10px;padding-right:10px}
 .lcard.vbl table.t{min-width:0}
 .lcard.vbl table.t td:first-child,.lcard.vbl table.t th:first-child{padding-left:8px;padding-right:4px}
+.lcard.vbl table.t{min-width:1080px}
 
 </style>
 </head>
@@ -2711,12 +2712,12 @@ function vbList() {
     table: table([
       ...(canX ? [{ h: `<input type="checkbox" ${pg.rows.length && pg.rows.every(d => sel.includes(d.id)) ? 'checked' : ''} onclick="vbSelPage(this.checked)">`, w: '34px', f: d => `<input type="checkbox" ${sel.includes(d.id) ? 'checked' : ''} onclick="vbSelOne('${d.id}',this.checked)">` }] : []),
       { h: 'STT', w: '40px', cls: 'num', f: (d, i) => pg.offset + i + 1 },
-      { h: 'Số ký hiệu / Loại', w: '138px', f: d => `<a class="vb-so" href="#/van-ban/xem/${d.id}" onclick="event.stopPropagation()">${d.so.split('/').map(x => `<span>${esc(x)}</span>`).join('/<wbr>')}</a><div class="muted sm">${esc(cvn('LOAI_VB', d.loai))}</div>` },
+      { h: 'Số ký hiệu / Loại', w: '192px', f: d => `<a class="vb-so" href="#/van-ban/xem/${d.id}" onclick="event.stopPropagation()">${d.so.split('/').map(x => `<span>${esc(x)}</span>`).join('/<wbr>')}</a><div class="muted sm">${esc(cvn('LOAI_VB', d.loai))}</div>` },
       { h: 'Tên văn bản / trích yếu', w: '', f: d => `<div class="vb-ten">${esc(d.ten)}</div>` },
       { h: 'Cơ quan ban hành', w: '100px', f: d => `<span title="${esc(cqText(d, true))}">${esc(cqText(d))}</span>` },
       { h: 'Ngày ban hành', w: '96px', f: d => isoToVN(d.ngayBH) },
       { h: 'Ngày có hiệu lực', w: '96px', f: d => isoToVN(d.ngayHL) },
-      { h: 'Trạng thái hiệu lực', w: '138px', f: d => { const ws = vbDocWarn(d.id); const nu = ws.filter(w => w.obj === 'unit').length; return `<div class="vb-st">${hlPill(d.hl)}${ws.filter(w => w.obj === 'doc').map(w => cbChip(w)).join('')}${nu ? `<a class="sm" href="#/van-ban/xem/${d.id}/cau-truc" onclick="event.stopPropagation()" style="color:var(--amber)">${ic('clock', 11)} ${nu} điều khoản có cảnh báo</a>` : ''}</div>`; } },
+      { h: 'Trạng thái hiệu lực', w: '218px', f: d => { const ws = vbDocWarn(d.id); const nu = ws.filter(w => w.obj === 'unit').length; return `<div class="vb-st">${hlPill(d.hl)}${ws.filter(w => w.obj === 'doc').map(w => cbChip(w)).join('')}${nu ? `<a class="sm" href="#/van-ban/xem/${d.id}/cau-truc" onclick="event.stopPropagation()" style="color:var(--amber)">${ic('clock', 11)} ${nu} điều khoản có cảnh báo</a>` : ''}</div>`; } },
       { h: 'Số điều', w: '50px', hc: 1, cls: 'num-c', f: d => { const n = vbUnitsOf(d.id).filter(u => u.cap === 'DIEU').length; return n ? `<a href="#/van-ban/xem/${d.id}/cau-truc" onclick="event.stopPropagation()">${n}</a>` : '<span class="muted">0</span>'; } },
       { h: 'Số quan hệ', w: '60px', hc: 1, cls: 'num-c', f: d => { const q = relsOf(d.id).length; return q ? `<a href="#/van-ban/xem/${d.id}/quan-he" onclick="event.stopPropagation()">${q}</a>` : '<span class="muted">0</span>'; } },
       { h: 'Thao tác', hc: 1, cls: 'acts-cell', w: '56px', f: d => menu(d) },
