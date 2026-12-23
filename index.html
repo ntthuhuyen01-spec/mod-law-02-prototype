@@ -975,6 +975,16 @@ table.t td:first-child,table.t td.stk-r,table.t td:has(>input[type=checkbox]){mi
 .lcard.vbl table.t{min-width:0}
 .lcard.vbl table.t td:first-child,.lcard.vbl table.t th:first-child{padding-left:8px;padding-right:4px}
 .lcard.vbl table.t{min-width:1080px}
+/* Dòng cảnh báo chạy trên đầu trang (danh mục văn bản) */
+.ticker{display:flex;align-items:stretch;height:38px;margin:0 0 14px;border:1px solid #fde3a7;background:#fffaf0;border-radius:10px;overflow:hidden;font-size:13.5px}
+.ticker .tk-lbl{flex:none;display:flex;align-items:center;gap:6px;padding:0 14px;background:#fdeccc;color:#9a5b00;font-weight:600;white-space:nowrap}
+.ticker .tk-view{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.ticker .tk-run{display:inline-flex;white-space:nowrap;animation:tkRun 38s linear infinite;padding-left:24px}
+.ticker:hover .tk-run{animation-play-state:paused}
+.ticker .tk-item{padding-right:64px;color:#5f4300}
+.ticker .tk-item a{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+@keyframes tkRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .tk-run{animation:none}}
 
 </style>
 </head>
@@ -2701,14 +2711,14 @@ function vbList() {
   const menu = d => { const open = U.menu === 'vb' + d.id; const blk = vbDelBlock(d); return `<div class="dd"><button class="vb-ab t-more" title="Thao tác" onclick="event.stopPropagation();U.menu=U.menu==='vb${d.id}'?null:'vb${d.id}';render()">${ic('more', 18)}</button>${open ? `<div class="dd-menu"><a onclick="go('#/van-ban/xem/${d.id}')">${ic('eye', 14)} Xem chi tiết</a>${vbCan('Sửa') ? `<a onclick="vbEditOpen('${d.id}')">${ic('pen', 14)} Sửa</a><a onclick="go('#/van-ban/cau-truc/${d.id}')">${ic('list', 14)} Cấu trúc điều khoản</a><a onclick="U.menu=null;vbHL('${d.id}')">${ic('clock', 14)} Cập nhật hiệu lực</a><a onclick="U.after=()=>vbRelOpen('${d.id}',null);go('#/van-ban/xem/${d.id}/quan-he')">${ic('link', 14)} Thêm quan hệ</a>` : ''}${d.files.length ? `<a onclick="vbFileView('${d.id}',0)">${ic('fileText', 14)} Xem trước tệp văn bản</a><a onclick="vbFileGet('${d.id}',0)">${ic('download', 14)} Tải tệp văn bản</a>` : ''}${vbCan('Xóa') && !blk ? `<a class="dan" onclick="U.menu=null;vbDel('${d.id}')">${ic('trash', 14)} Xóa</a>` : ''}</div>` : ''}</div>`; };
   const fsel = (k, label, code, extra) => field('vf' + k, label, Array.isArray(extra) || !extra ? fms('U.vb', k, extra || catVals(code).map(v => [v.code, v.name]), f[k], 'U.pg_vb&&(U.pg_vb.page=1);') : `<select onchange="U.vb.${k}=this.value;U.pg_vb&&(U.pg_vb.page=1);render()"><option value="">Tất cả</option>${extra}</select>`);
   const fdate = (k1, k2, label) => field('vf' + k1, label, `<div class="row" style="flex-wrap:nowrap"><input type="date" value="${f[k1]}" onchange="U.vb.${k1}=this.value;render()"><span>–</span><input type="date" value="${f[k2]}" onchange="U.vb.${k2}=this.value;render()"></div>`);
-  return crumbBar(null, 'SCR-20', 'UC-TC-019') + listCard({
+  return crumbBar(null, 'SCR-20', 'UC-TC-019') + vbWarnNotice() + listCard({
     cls: 'vbl', title: 'Danh mục văn bản pháp luật về dữ liệu',
     sub: 'Hệ thống hóa văn bản quy phạm pháp luật, văn bản quy định chi tiết, hướng dẫn thi hành về dữ liệu (BR-02.1.2a). Mỗi văn bản có một trạng thái hiệu lực tại một thời điểm (BR-02.1.2b).',
     actions: `${guideBtn('SCR-20')}${vbCan('Nhập từ tệp') ? `<button class="btn" onclick="U.imp=null;go('#/van-ban/nhap-tep')">${ic('upload', 15)} Nhập từ tệp</button>` : ''}${canX ? `<div class="dd"><button class="btn t-more" onclick="event.stopPropagation();U.menu=U.menu==='vbx'?null:'vbx';render()">${ic('download', 15)} Kết xuất ${ic('chevDown', 14)}</button>${U.menu === 'vbx' ? `<div class="dd-menu"><a onclick="vbExport()">${ic('download', 14)} Kết xuất Excel${sel.length ? ' (' + sel.length + ' văn bản đã chọn)' : ''}</a><a onclick="vbPrint(${rows.length})">${ic('printer', 14)} In danh sách</a></div>` : ''}</div>` : ''}${vbCan('Thêm') ? `<button class="btn pri" onclick="F=null;go('#/van-ban/moi')">${ic('plus', 15)} Thêm văn bản</button>` : ''}`,
     tabs: stabs([['', 'Tổng hợp', all.length], ...stVals.map(v => [v.code, v.name, all.filter(d => d.hl === v.code).length])], f.stat, 'U.pg_vb&&(U.pg_vb.page=1);U.vb.stat='),
     tool: toolbar('vbQ', f.q, 'Tìm theo số ký hiệu, tên văn bản / trích yếu...', "U.vb.q=val('vbQ');U.pg_vb&&(U.pg_vb.page=1);render()", 'vbFlt', U.vbFlt),
     filter: U.vbFlt ? fpanel(fsel('loai', 'Loại văn bản', 'LOAI_VB') + fsel('cq', 'Cơ quan ban hành', 'CO_QUAN_BH') + fsel('nhom', 'Nhóm nội dung QLNN', 'NHOM_ND_QLNN') + fsel('lv', 'Lĩnh vực', 'LINH_VUC') + fdate('bhF', 'bhT', 'Ngày ban hành từ – đến') + fdate('hlF', 'hlT', 'Ngày có hiệu lực từ – đến') + fdate('hetF', 'hetT', 'Ngày hết hiệu lực từ – đến') + fsel('qh', 'Có quan hệ loại', 'LOAI_QUAN_HE') + fsel('nguon', 'Nguồn dữ liệu', '', [['tay', 'Nhập tay'], ['tep', 'Nhập từ tệp'], ['api', 'Tiếp nhận qua API']]) + (cbSee() ? fsel('cb', 'Cảnh báo thời hạn', '', opts([['sap-co', 'Sắp có hiệu lực'], ['sap-het', 'Sắp hết hiệu lực'], ['qua-han', 'Quá hạn (trạng thái không phù hợp với ngày hiệu lực)']], f.cb)) : ''), "U.vb=Object.assign(vbFDefault(),{stat:U.vb.stat,q:U.vb.q});U.vbSel=[];render()") : '',
-    notice: vbWarnNotice() + (canX && sel.length ? `<div class="notice info">Đã chọn <b>${sel.length}</b> văn bản để kết xuất · <a onclick="U.vbSel=[];render()">Bỏ chọn</a></div>` : ''),
+    notice: (canX && sel.length ? `<div class="notice info">Đã chọn <b>${sel.length}</b> văn bản để kết xuất · <a onclick="U.vbSel=[];render()">Bỏ chọn</a></div>` : ''),
     table: table([
       ...(canX ? [{ h: `<input type="checkbox" ${pg.rows.length && pg.rows.every(d => sel.includes(d.id)) ? 'checked' : ''} onclick="vbSelPage(this.checked)">`, w: '34px', f: d => `<input type="checkbox" ${sel.includes(d.id) ? 'checked' : ''} onclick="vbSelOne('${d.id}',this.checked)">` }] : []),
       { h: 'STT', w: '40px', cls: 'num', f: (d, i) => pg.offset + i + 1 },
@@ -4576,7 +4586,8 @@ function vbWarnNotice() {
   const a = (k, label, n, red) => n ? `<a onclick="U.vb=Object.assign(vbFDefault(),{cb:'${k}'});U.vbFlt=true;U.pg_vb&&(U.pg_vb.page=1);render()" style="${red ? 'color:var(--danger);font-weight:600' : ''}">${n} ${label}</a>` : '';
   const parts = [a('sap-co', 'sắp có hiệu lực', c('sap-co')), a('sap-het', 'sắp hết hiệu lực', c('sap-het')), a('qua-han', 'quá hạn (trạng thái không phù hợp với ngày hiệu lực)', c('qua-han'), true)].filter(Boolean);
   const pv = code => P(prm(code) + ' ngày', 'Cấu hình tham số › SM-02.1');
-  return `<div class="notice warn">${ic('alert', 16)}<div><b>Cảnh báo mốc thời hạn (ngày ${fmtD(TODAY)}):</b> ${parts.join(' · ')}${nU ? ` <span class="muted">(gồm ${nU} điều khoản)</span>` : ''}. Thời hạn cảnh báo: sắp có hiệu lực ${pv('VB_CB_SAP_CO_HL')}, sắp hết hiệu lực ${pv('VB_CB_SAP_HET_HL')}; cảnh báo quá hạn ${P(prm('VB_CB_QUA_HAN') ? 'Bật' : 'Tắt', 'Cấu hình tham số › SM-02.1')}.</div></div>`;
+  const txt = `<span class="tk-item"><b>Ngày ${fmtD(TODAY)}:</b> ${parts.join(' · ')}${nU ? ` <span class="muted">(gồm ${nU} điều khoản)</span>` : ''}</span><span class="tk-item">Thời hạn cảnh báo: sắp có hiệu lực ${pv('VB_CB_SAP_CO_HL')}, sắp hết hiệu lực ${pv('VB_CB_SAP_HET_HL')}; cảnh báo quá hạn ${P(prm('VB_CB_QUA_HAN') ? 'Bật' : 'Tắt', 'Cấu hình tham số › SM-02.1')}</span>`;
+  return `<div class="ticker" title="Rê chuột để dừng, bấm vào số lượng để lọc danh sách"><div class="tk-lbl">${ic('alert', 15)} Cảnh báo mốc thời hạn</div><div class="tk-view"><div class="tk-run">${txt}${txt}</div></div></div>`;
 }
 const vbDocWarn = id => cbSee() ? vbWarnings().filter(w => w.doc === id) : [];
 function vbCbMatch(d, k) { const ws = vbDocWarn(d.id); return k === 'qua-han' ? ws.some(w => cbIsQua(w.kind)) : ws.some(w => w.kind === k); }
