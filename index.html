@@ -6404,7 +6404,7 @@ function tcList(k) {
   const set = x => `onchange="U.tf_${k}.${x}=this.value;U['pg_tc${k}']&&(U['pg_tc${k}'].page=1);render()"`;
   const sel = (x, label, list) => field('tfl' + x, label, x === 'cb' ? `<select ${set(x)}><option value="">Tất cả</option>${opts(list, f[x])}</select>` : fms('U.tf_' + k, x, list, f[x], `U['pg_tc${k}']&&(U['pg_tc${k}'].page=1);`));
   const cols = [{ h: 'STT', w: '50px', f: (it, i) => pg.offset + i + 1 }, { h: 'Mã', w: '120px', f: it => `<a href="#/${E.r}/xem/${it.id}"><b class="mono">${esc(it.ma)}</b></a>` }, ...E.cols,
-    { h: 'Trạng thái', f: it => tcSt(k, it.tt) }, ...(E.han || E.warns ? [{ h: 'Cảnh báo', f: it => tcWarns(k, it).map(tcWChip).join(' ') || '<span class="muted">–</span>' }] : []),
+    { h: 'Trạng thái', f: it => tcSt(k, it.tt) }, ...(E.han || E.warns ? [{ h: 'Cảnh báo', w: '120px', f: it => tcWarns(k, it).map(tcWChip).join(' ') || '<span class="muted">–</span>' }] : []),
     { h: 'Thao tác', hc: 1, w: '72px', f: it => { const ed = tcEd(k, it); const canEdit = ed && tcCan(k, 'Sửa') && (!E.editSt || E.editSt.includes(it.tt)); const canDel = ed && tcCan(k, 'Xóa') && tcDelOk(k, it); return `<div class="row" style="gap:2px;flex-wrap:nowrap">${iBtn('eye', 'Xem chi tiết', `go('#/${E.r}/xem/${it.id}')`)}${canEdit ? iBtn('pen', 'Sửa', `tcEditGo('${k}','${it.id}')`, 'edit') : ''}${canDel ? iBtn('trash', 'Xóa', `tcDel('${k}','${it.id}')`, 'del') : ''}</div>`; } }];
   return crumbBar(null, E.scr[0], E.uc[0]) + listCard({
     title: esc(E.list), sub: E.sub,
@@ -7150,7 +7150,7 @@ TE.kt = {
   },
   newNote: 'Chọn lần tổng hợp và ô có khoảng trống; hệ thống hiển thị tình trạng từng loại công cụ trong ô. Khoảng trống mới ở trạng thái "Mới xác định"; trình phê duyệt sau khi lưu.',
   check: (d, it0) => [...(d.ph.includes(d.ct) ? [['ph', 'Cơ quan phối hợp không trùng cơ quan chủ trì']] : []), ...(d.han && d.han < todayISO() && (!it0 || it0.han !== d.han) ? [['han', 'Thời hạn dự kiến không được trước ngày hiện tại']] : [])],
-  cols: [{ h: 'Lĩnh vực · Nhóm dữ liệu', f: it => esc(cvn('LINH_VUC', it.lv)) + `<div class="muted sm">${esc(cvn('NHOM_DL', it.nhom))}</div>` }, { h: 'Loại công cụ thiếu', f: it => `<span class="tag">${esc(KT_CC[it.loai] || '–')}</span>` }, { h: 'Nội dung', w: '26%', f: it => esc(it.nd) }, { h: 'Công cụ đã gắn', f: it => { const t = ktTool(it); return t ? esc(t.ma) + `<div class="muted sm">${esc(t.st)}</div>` : '<span class="muted">–</span>'; } }, { h: 'Cơ quan chủ trì', f: it => esc(unitName(it.ct)) }, { h: 'Thời hạn dự kiến', f: it => fmtD(it.han) }],
+  cols: [{ h: 'Lĩnh vực · Nhóm dữ liệu', f: it => esc(cvn('LINH_VUC', it.lv)) + `<div class="muted sm">${esc(cvn('NHOM_DL', it.nhom))}</div>` }, { h: 'Loại công cụ thiếu', w: '160px', f: it => `<span class="tag">${esc(KT_CC[it.loai] || '–')}</span>` }, { h: 'Nội dung', w: '26%', f: it => esc(it.nd) }, { h: 'Công cụ đã gắn', f: it => { const t = ktTool(it); return t ? esc(t.ma) + `<div class="muted sm">${esc(t.st)}</div>` : '<span class="muted">–</span>'; } }, { h: 'Cơ quan chủ trì', f: it => esc(unitName(it.ct)) }, { h: 'Thời hạn dự kiến', f: it => fmtD(it.han) }],
   search: ['nd'],
   flt: (it, f) => !f.loai || !f.loai.length || f.loai.includes(it.loai),
   fltFields: (f, set, k) => field('tflloai', 'Loại công cụ thiếu', fms('U.tf_kt', 'loai', Object.entries(KT_CC), f.loai, "U['pg_tckt']&&(U['pg_tckt'].page=1);")),
@@ -8100,13 +8100,13 @@ function aiRun() {
 }
 const aiGet = (t, id) => AI()[t].find(x => x.id === id);
 function aiView(t, id) {
-  const r = aiGet(t, id); const kv = rows => `<table class="kv">${rows.map(([k, v]) => `<tr><th style="width:190px">${k}</th><td>${v}</td></tr>`).join('')}</table>`;
+  const r = aiGet(t, id); const kv = rows => `<div class="dinfo" style="grid-template-columns:170px minmax(0,1fr);gap:12px 20px">${rows.map(([k, v]) => `<div class="dl-k">${k}</div><div class="dl-v">${v}</div>`).join('')}</div>`;
   const dks = t === 'vb' ? r.dks : [{ doc: r.doc, unit: r.unit }];
   const ex = dks.map(x => { const u = x.unit && vbU(x.unit); const d = vbDoc(x.doc); return `<div class="card" style="margin-top:10px;box-shadow:none"><div class="bd"><div><b>${d ? esc(d.so) : ''}</b>${u ? ' · ' + esc(uPath(u)) : ''}${x.vt ? ' ' + pill(VT_NAME[x.vt], x.vt === 'DL' ? 'info' : 'neutral') : ''}</div><div class="muted" style="margin-top:6px">${esc((u && (u.nd || u.title)) || (d && d.ten) || '')}</div></div></div>`; }).join('');
   showModal('Kết quả phân tích của công cụ', kv([
     ['Nội dung phát hiện', `<b>${esc(r.ten)}</b>`], ...(t === 'vb' ? [['Loại', kxPillC('LOAI_KX', r.loai, 1)], ['Mô tả', esc(r.mota)]] : [['Lĩnh vực', esc(cvn('LINH_VUC', r.lv))]]),
     ['Căn cứ phân tích', esc(r.canCu)], ['Độ tin cậy', aiTin(r.tin)], ['Thời điểm phát hiện', fmtDT(r.ngay)], ['Trạng thái', aiPill(t, r.tt)], ...(r.bb ? [['Lý do bác bỏ', esc(r.bb.ly)]] : []), ...(r.gn ? [['Nội dung ghi nhận', esc(r.gn.nd)]] : []),
-  ]) + `<div style="margin-top:14px;font-weight:600">Đoạn nội dung được bóc tách</div>${ex}`, `<button class="btn" onclick="closeModal()">Đóng</button>`, 'lg');
+  ]) + `<div class="dinfo-h">Đoạn nội dung được bóc tách</div>${ex}`, `<button class="btn" onclick="closeModal()">Đóng</button>`, 'lg');
 }
 function aiNo(t, id) {
   const r = aiGet(t, id);
