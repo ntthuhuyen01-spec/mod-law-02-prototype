@@ -2717,7 +2717,7 @@ function vbList() {
       { h: 'Cơ quan ban hành', w: '100px', f: d => `<span title="${esc(cqText(d, true))}">${esc(cqText(d))}</span>` },
       { h: 'Ngày ban hành', w: '96px', f: d => isoToVN(d.ngayBH) },
       { h: 'Ngày có hiệu lực', w: '96px', f: d => isoToVN(d.ngayHL) },
-      { h: 'Trạng thái hiệu lực', w: '218px', f: d => { const ws = vbDocWarn(d.id); const nu = ws.filter(w => w.obj === 'unit').length; return `<div class="vb-st">${hlPill(d.hl)}${ws.filter(w => w.obj === 'doc').map(w => cbChip(w)).join('')}${nu ? `<a class="sm" href="#/van-ban/xem/${d.id}/cau-truc" onclick="event.stopPropagation()" style="color:var(--amber)">${ic('clock', 11)} ${nu} điều khoản có cảnh báo</a>` : ''}</div>`; } },
+      { h: 'Trạng thái hiệu lực', w: '218px', f: d => { const ws = vbDocWarn(d.id); const nu = ws.filter(w => w.obj === 'unit').length; return `<div class="vb-st">${hlPill(d.hl)}${ws.filter(w => w.obj === 'doc').map(w => cbChip(w, 1)).join('')}${nu ? `<a class="sm" href="#/van-ban/xem/${d.id}/cau-truc" onclick="event.stopPropagation()" style="color:var(--amber)">${ic('clock', 11)} ${nu} điều khoản có cảnh báo</a>` : ''}</div>`; } },
       { h: 'Số điều', w: '50px', hc: 1, cls: 'num-c', f: d => { const n = vbUnitsOf(d.id).filter(u => u.cap === 'DIEU').length; return n ? `<a href="#/van-ban/xem/${d.id}/cau-truc" onclick="event.stopPropagation()">${n}</a>` : '<span class="muted">0</span>'; } },
       { h: 'Số quan hệ', w: '60px', hc: 1, cls: 'num-c', f: d => { const q = relsOf(d.id).length; return q ? `<a href="#/van-ban/xem/${d.id}/quan-he" onclick="event.stopPropagation()">${q}</a>` : '<span class="muted">0</span>'; } },
       { h: 'Thao tác', hc: 1, cls: 'acts-cell', w: '56px', f: d => menu(d) },
@@ -4514,7 +4514,7 @@ function vbWarnings() {
 }
 const cbIsQua = k => k === 'qua-han';
 const cbDays = w => w.n > 0 ? `còn ${w.n} ngày` : w.n === 0 ? 'từ hôm nay' : `${-w.n} ngày trước`;
-const cbChip = w => `<span class="pill p-${CB_T[w.kind][1]}" style="font-size:11px;white-space:nowrap" title="${esc(CB_T[w.kind][0])}">${ic(CB_T[w.kind][2], 11)} ${esc(CB_SHORT[w.kind])}${cbIsQua(w.kind) ? '' : ' · ' + cbDays(w)}</span>`;
+const cbChip = (w, short) => `<span class="pill p-${CB_T[w.kind][1]}" style="font-size:11px;white-space:nowrap" title="${esc(CB_T[w.kind][0])}${short && !cbIsQua(w.kind) ? ' · ' + esc(cbDays(w)) : ''}">${ic(CB_T[w.kind][2], 11)} ${esc(CB_SHORT[w.kind])}${cbIsQua(w.kind) || short ? '' : ' · ' + cbDays(w)}</span>`;
 function cbText(w) {
   const d = vbDoc(w.doc); const what = w.obj === 'doc' ? 'Văn bản ' + d.so : w.label + ' của văn bản ' + d.so; const by = w.obj === 'unit' ? ' theo ' + vbDoc(w.by).so : '';
   if (w.kind === 'sap-co') return `${what} sắp có hiệu lực ngày ${fmtD(w.date)}${by} (${cbDays(w)})`;
