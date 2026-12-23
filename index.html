@@ -1002,6 +1002,7 @@ table.t td div.muted[style*="nowrap"],table.t td .sm[style*="nowrap"]{white-spac
 table.t thead th{white-space:normal;line-height:1.35;vertical-align:middle}
 table.t td{min-width:64px}
 table.t td.ux-cell{vertical-align:top}
+table.t th:first-child:has(>input[type=checkbox]),table.t td:first-child:has(>input[type=checkbox]){width:56px;min-width:56px;padding-right:8px!important;overflow:visible}
 
 </style>
 </head>
@@ -2737,14 +2738,14 @@ function vbList() {
     filter: U.vbFlt ? fpanel(fsel('loai', 'Loại văn bản', 'LOAI_VB') + fsel('cq', 'Cơ quan ban hành', 'CO_QUAN_BH') + fsel('nhom', 'Nhóm nội dung QLNN', 'NHOM_ND_QLNN') + fsel('lv', 'Lĩnh vực', 'LINH_VUC') + fdate('bhF', 'bhT', 'Ngày ban hành từ – đến') + fdate('hlF', 'hlT', 'Ngày có hiệu lực từ – đến') + fdate('hetF', 'hetT', 'Ngày hết hiệu lực từ – đến') + fsel('qh', 'Có quan hệ loại', 'LOAI_QUAN_HE') + fsel('nguon', 'Nguồn dữ liệu', '', [['tay', 'Nhập tay'], ['tep', 'Nhập từ tệp'], ['api', 'Tiếp nhận qua API']]) + (cbSee() ? fsel('cb', 'Cảnh báo thời hạn', '', opts([['sap-co', 'Sắp có hiệu lực'], ['sap-het', 'Sắp hết hiệu lực'], ['qua-han', 'Quá hạn (trạng thái không phù hợp với ngày hiệu lực)']], f.cb)) : ''), "U.vb=Object.assign(vbFDefault(),{stat:U.vb.stat,q:U.vb.q});U.vbSel=[];render()") : '',
     notice: (canX && sel.length ? `<div class="notice info">Đã chọn <b>${sel.length}</b> văn bản để kết xuất · <a onclick="U.vbSel=[];render()">Bỏ chọn</a></div>` : ''),
     table: table([
-      ...(canX ? [{ h: `<input type="checkbox" ${pg.rows.length && pg.rows.every(d => sel.includes(d.id)) ? 'checked' : ''} onclick="vbSelPage(this.checked)">`, w: '34px', f: d => `<input type="checkbox" ${sel.includes(d.id) ? 'checked' : ''} onclick="vbSelOne('${d.id}',this.checked)">` }] : []),
+      ...(canX ? [{ h: `<input type="checkbox" ${pg.rows.length && pg.rows.every(d => sel.includes(d.id)) ? 'checked' : ''} onclick="vbSelPage(this.checked)">`, w: '56px', f: d => `<input type="checkbox" ${sel.includes(d.id) ? 'checked' : ''} onclick="vbSelOne('${d.id}',this.checked)">` }] : []),
       { h: 'STT', w: '40px', cls: 'num', f: (d, i) => pg.offset + i + 1 },
       { h: 'Số ký hiệu / Loại', w: '192px', f: d => `<a class="vb-so" href="#/van-ban/xem/${d.id}" onclick="event.stopPropagation()">${d.so.split('/').map(x => `<span>${esc(x)}</span>`).join('/<wbr>')}</a><div class="muted sm">${esc(cvn('LOAI_VB', d.loai))}</div>` },
       { h: 'Tên văn bản / trích yếu', w: '', f: d => `<div class="vb-ten">${esc(d.ten)}</div>` },
       { h: 'Cơ quan ban hành', w: '100px', f: d => `<span title="${esc(cqText(d, true))}">${esc(cqText(d))}</span>` },
       { h: 'Ngày ban hành', w: '96px', f: d => isoToVN(d.ngayBH) },
       { h: 'Ngày có hiệu lực', w: '96px', f: d => isoToVN(d.ngayHL) },
-      { h: 'Trạng thái hiệu lực', w: '218px', f: d => { const ws = vbDocWarn(d.id); const nu = ws.filter(w => w.obj === 'unit').length; const wd = ws.filter(w => w.obj === 'doc'); return `<div class="vb-st">${wd.some(w => w.kind === 'sap-co') ? '' : hlPill(d.hl)}${wd.map(w => cbChip(w, 1)).join('')}${nu ? `<a class="sm" href="#/van-ban/xem/${d.id}/cau-truc" onclick="event.stopPropagation()" style="color:var(--amber)">${ic('clock', 11)} ${nu} điều khoản có cảnh báo</a>` : ''}</div>`; } },
+      { h: 'Trạng thái hiệu lực', w: '170px', f: d => { const ws = vbDocWarn(d.id); const nu = ws.filter(w => w.obj === 'unit').length; const wd = ws.filter(w => w.obj === 'doc'); return `<div class="vb-st">${wd.some(w => w.kind === 'sap-co') ? '' : hlPill(d.hl)}${wd.map(w => cbChip(w, 1)).join('')}${nu ? `<a class="sm" href="#/van-ban/xem/${d.id}/cau-truc" onclick="event.stopPropagation()" style="color:var(--amber)">${ic('clock', 11)} ${nu} điều khoản có cảnh báo</a>` : ''}</div>`; } },
       { h: 'Số điều', w: '50px', hc: 1, cls: 'num-c', f: d => { const n = vbUnitsOf(d.id).filter(u => u.cap === 'DIEU').length; return n ? `<a href="#/van-ban/xem/${d.id}/cau-truc" onclick="event.stopPropagation()">${n}</a>` : '<span class="muted">0</span>'; } },
       { h: 'Số quan hệ', w: '60px', hc: 1, cls: 'num-c', f: d => { const q = relsOf(d.id).length; return q ? `<a href="#/van-ban/xem/${d.id}/quan-he" onclick="event.stopPropagation()">${q}</a>` : '<span class="muted">0</span>'; } },
       { h: 'Thao tác', hc: 1, cls: 'acts-cell', w: '56px', f: d => menu(d) },
@@ -3031,7 +3032,7 @@ function verTxt(k, v) { if (k === 'loai') return cvn('LOAI_VB', v); if (k === 'c
 function vbTabVer(d) {
   const vs = VB().vers.filter(v => v.kind === 'doc' && v.ref === d.id).sort((a, b) => b.ver - a.ver); const sel = U.vcmp || (U.vcmp = []);
   return `<div class="card"><div class="hd">Phiên bản thông tin văn bản<span class="r"><button class="btn sm" ${sel.length === 2 ? `onclick="vbVerCmp()"` : 'disabled title="Chọn 2 phiên bản"'}>So sánh 2 phiên bản đã chọn</button></span></div><div class="bd"><div class="tbl-wrap">${table([
-    { h: '', w: '34px', f: v => `<input type="checkbox" ${sel.includes(v.id) ? 'checked' : ''} onclick="vbVerPick('${v.id}',this.checked)">` },
+    { h: '', w: '56px', f: v => `<input type="checkbox" ${sel.includes(v.id) ? 'checked' : ''} onclick="vbVerPick('${v.id}',this.checked)">` },
     { h: 'Phiên bản', f: v => 'v' + v.ver + (v.ver === d.ver ? ' <span class="tag">Hiện hành</span>' : '') }, { h: 'Thời điểm tạo', f: v => fmtDT(v.at) }, { h: 'Người tạo', f: v => esc(v.by) }, { h: 'Lý do tạo phiên bản', f: v => esc(v.reason || '–') }, { h: 'Số đơn vị điều khoản', cls: 'num', f: v => vbStructOf(d.id, v.ver).length }, { h: 'Sửa lần cuối', f: v => v.upd ? fmtDT(v.upd) + '<div class="muted sm">' + esc(v.updBy || '') + '</div>' : '–' },
     { h: '', f: v => `<a onclick="vbVerView('${v.id}')">Xem</a>` },
   ], vs)}</div><div class="muted" style="font-size:12px;margin-top:6px">Mỗi phiên bản gồm thông tin văn bản và cấu trúc điều khoản. Tạo hoặc sửa phiên bản bằng nút Sửa (chọn phiên bản trong màn Sửa); không xóa phiên bản.</div></div></div>`;
