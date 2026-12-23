@@ -973,7 +973,6 @@ table.t td:first-child,table.t td.stk-r,table.t td:has(>input[type=checkbox]){mi
 .lcard.vbl .vb-st .pill{white-space:normal!important;font-size:11.5px!important}
 .lcard.vbl table.t td,.lcard.vbl table.t th{padding-left:10px;padding-right:10px}
 .lcard.vbl table.t{min-width:0}
-.lcard.vbl table.t td:first-child,.lcard.vbl table.t th:first-child{padding-left:8px;padding-right:4px}
 .lcard.vbl table.t{min-width:1080px}
 /* Dòng cảnh báo chạy trên đầu trang (danh mục văn bản) */
 .ticker{display:flex;align-items:stretch;height:38px;margin:0 0 14px;border:1px solid #fde3a7;background:#fffaf0;border-radius:10px;overflow:hidden;font-size:13.5px}
@@ -985,6 +984,24 @@ table.t td:first-child,table.t td.stk-r,table.t td:has(>input[type=checkbox]){mi
 .ticker .tk-item a{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 @keyframes tkRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ticker .tk-run{animation:none}}
+/* Quy tắc chung cho mọi bảng (23/12/2026) */
+table.t th:first-child,table.t td:first-child{padding-left:20px!important}
+table.t th:last-child,table.t td:last-child{padding-right:20px!important}
+table.t td{overflow-wrap:break-word}
+table.t td .mono,table.t td b.mono{white-space:nowrap}
+table.t td.ux-cell{text-align:center;white-space:nowrap}
+.vb-ab.ux-more,.ux-cell .t-more{width:34px;height:32px;padding:0;justify-content:center}
+.btn.ux-more{display:inline-flex;align-items:center;gap:6px}
+#uxLayer .dd-menu a{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ticker.tk-err{border-color:#f5c2c0;background:#fff6f5}
+.ticker.tk-err .tk-lbl{background:#fde0de;color:#b42318}
+.ticker.tk-err .tk-item{color:#7a271a}
+.ticker .tk-item .muted{color:inherit;opacity:.75}
+table.t td div.muted[style*="nowrap"],table.t td .sm[style*="nowrap"]{white-space:normal!important}
+.lc-hd .acts{flex-wrap:nowrap;white-space:nowrap}
+table.t thead th{white-space:normal;line-height:1.35;vertical-align:middle}
+table.t td{min-width:64px}
+table.t td.ux-cell{vertical-align:top}
 
 </style>
 </head>
@@ -4850,7 +4867,7 @@ function uqWarnNotice(list) {
   const ws = list.flatMap(it => uqWarns(it)); if (!ws.length) return '';
   const c = k => ws.filter(w => w.kind === k).length; const pv = code => P(prm(code) + ' ngày', 'Quản trị hệ thống → Cấu hình tham số → Quản lý hệ thống văn bản pháp luật về dữ liệu');
   const a = (k, label, n, red) => n ? `<a onclick="U.uq=Object.assign(uqFDefault(),{cb:'${k}'});U.uqFlt=true;U.pg_uq&&(U.pg_uq.page=1);render()" style="${red ? 'color:var(--danger);font-weight:600' : ''}">${n} ${label}</a>` : '';
-  return `<div class="notice warn">${ic('alert', 16)}<div><b>Cảnh báo mốc thời hạn (ngày ${fmtD(TODAY)}):</b> ${[a('qua-han', 'khoản quá hạn chưa có văn bản quy định chi tiết', c('qua-han'), true), a('sap-han', 'khoản sắp đến hạn ban hành', c('sap-han')), a('qua-trinh', 'khoản quá hạn trình', c('qua-trinh'), true), a('sap-trinh', 'khoản sắp đến hạn trình', c('sap-trinh'))].filter(Boolean).join(' · ')}. Thời hạn cảnh báo sắp đến hạn ${pv('UQ_CB_SAP_DEN_HAN')}${prm('UQ_CB_SAP_DEN_HAN_TRINH') ? ', hạn trình ' + pv('UQ_CB_SAP_DEN_HAN_TRINH') : ''}; cảnh báo quá hạn ${P(prm('UQ_CB_QUA_HAN') ? 'Bật' : 'Tắt', 'Quản trị hệ thống → Cấu hình tham số → Quản lý hệ thống văn bản pháp luật về dữ liệu')}.</div></div>`;
+  return `<div class="notice warn tk-src" data-tk="Cảnh báo mốc thời hạn">${ic('alert', 16)}<div><b>Ngày ${fmtD(TODAY)}:</b> ${[a('qua-han', 'khoản quá hạn chưa có văn bản quy định chi tiết', c('qua-han'), true), a('sap-han', 'khoản sắp đến hạn ban hành', c('sap-han')), a('qua-trinh', 'khoản quá hạn trình', c('qua-trinh'), true), a('sap-trinh', 'khoản sắp đến hạn trình', c('sap-trinh'))].filter(Boolean).join(' · ')}. Thời hạn cảnh báo sắp đến hạn ${pv('UQ_CB_SAP_DEN_HAN')}${prm('UQ_CB_SAP_DEN_HAN_TRINH') ? ', hạn trình ' + pv('UQ_CB_SAP_DEN_HAN_TRINH') : ''}; cảnh báo quá hạn ${P(prm('UQ_CB_QUA_HAN') ? 'Bật' : 'Tắt', 'Quản trị hệ thống → Cấu hình tham số → Quản lý hệ thống văn bản pháp luật về dữ liệu')}.</div></div>`;
 }
 
 /* =====================================================================
@@ -4884,7 +4901,7 @@ function uqMenu(it) {
   const open = U.menu === 'uq' + it.id; const ed = uqEd(it);
   const del = uqDelBlock(it);
   if (!(ed && (uqCan('Sửa') || (uqCan('Gắn văn bản quy định chi tiết') && it.theoDoi) || (uqCan('Cập nhật tiến độ') && it.theoDoi && it.tt !== 'DA_CO') || (uqCan('Xóa') && !del)))) return '';
-  return `<div class="dd"><button class="ia t-more" title="Thao tác khác" onclick="event.stopPropagation();U.menu=U.menu==='uq${it.id}'?null:'uq${it.id}';render()">⋮</button>${open ? `<div class="dd-menu">${ed && uqCan('Gắn văn bản quy định chi tiết') && it.theoDoi ? `<a onclick="U.menu=null;uqLinkOpen('${it.id}')">Gắn văn bản quy định chi tiết</a>` : ''}${ed && uqCan('Cập nhật tiến độ') && it.theoDoi && it.tt !== 'DA_CO' ? `<a onclick="U.menu=null;uqProgOpen('${it.id}')">Cập nhật tiến độ</a>` : ''}${ed && uqCan('Sửa') ? `<a onclick="U.menu=null;uqStopOpen('${it.id}')">${it.theoDoi ? 'Dừng theo dõi' : 'Tiếp tục theo dõi'}</a>` : ''}${ed && uqCan('Xóa') && !del ? `<a class="dan" onclick="U.menu=null;uqDel('${it.id}')">Xóa</a>` : ''}</div>` : ''}</div>`;
+  return `<div class="ux-extra" hidden>${1 ? `<div>${ed && uqCan('Gắn văn bản quy định chi tiết') && it.theoDoi ? `<a onclick="U.menu=null;uqLinkOpen('${it.id}')">Gắn văn bản quy định chi tiết</a>` : ''}${ed && uqCan('Cập nhật tiến độ') && it.theoDoi && it.tt !== 'DA_CO' ? `<a onclick="U.menu=null;uqProgOpen('${it.id}')">Cập nhật tiến độ</a>` : ''}${ed && uqCan('Sửa') ? `<a onclick="U.menu=null;uqStopOpen('${it.id}')">${it.theoDoi ? 'Dừng theo dõi' : 'Tiếp tục theo dõi'}</a>` : ''}${ed && uqCan('Xóa') && !del ? `<a class="dan" onclick="U.menu=null;uqDel('${it.id}')">Xóa</a>` : ''}</div>` : ''}</div>`;
 }
 function uqList() {
   const f = U.uq || (U.uq = uqFDefault()); const all = uqMine(); const rows = uqFiltered(); const pg = paged('uq', rows); const canX = uqCan('Xuất');
@@ -4906,7 +4923,7 @@ function uqList() {
       { h: 'Thời hạn ban hành', f: it => fmtD(it.hanBH) },
       { h: 'Tình trạng phủ · Cảnh báo', f: it => ttPill(it.tt) + tdPill(it) + uqWarns(it).map(w => '<div style="margin-top:4px">' + uqWChip(w) + '</div>').join('') + (uqGiaoEnd(it) ? `<div class="muted" style="font-size:11px;margin-top:4px" title="${esc(uqGiaoEnd(it))}">${ic('info', 11)} Điều khoản giao không còn hiệu lực</div>` : '') },
       { h: 'Tiến độ thực hiện', f: it => esc(it.tt === 'DA_CO' ? '–' : gdName(uqCurGdOf(it))) },
-      { h: 'Thao tác', hc: 1, cls: 'acts-cell', w: '120px', f: it => iBtn('eye', 'Xem chi tiết', `go('#/khoan-uy-quyen/xem/${it.id}')`, 'view') + (uqCan('Sửa') && uqEd(it) && it.theoDoi ? iBtn('pen', 'Sửa', `F=null;go('#/khoan-uy-quyen/sua/${it.id}')`, 'edit') : '') + uqMenu(it) },
+      { h: 'Thao tác', hc: 1, cls: 'acts-cell', w: '72px', f: it => iBtn('eye', 'Xem chi tiết', `go('#/khoan-uy-quyen/xem/${it.id}')`, 'view') + (uqCan('Sửa') && uqEd(it) && it.theoDoi ? iBtn('pen', 'Sửa', `F=null;go('#/khoan-uy-quyen/sua/${it.id}')`, 'edit') : '') + uqMenu(it) },
     ], pg.rows, all.length ? 'Không tìm thấy khoản phù hợp' : 'Chưa có khoản được ủy quyền'),
     pager: pg.html,
   });
@@ -5429,7 +5446,7 @@ function kxActs(it, ctx) {
 function kxMenu(it, ctx) {
   const k = 'kx' + ctx + it.id; const open = U.menu === k;
   if (!kxActs(it, ctx).some(x => !['Xem chi tiết', 'Sửa'].includes(x[0]) && x[2] !== 'off')) return '';
-  return `<div class="dd"><button class="ia t-more" title="Thao tác khác" onclick="event.stopPropagation();U.menu=U.menu==='${k}'?null:'${k}';render()">⋮</button>${open ? `<div class="dd-menu">${kxActs(it, ctx).filter(x => !['Xem chi tiết', 'Sửa'].includes(x[0]) && x[2] !== 'off').map(a => `<a class="${a[2] || ''}" onclick="U.menu=null;${a[1]}">${a[0]}</a>`).join('')}</div>` : ''}</div>`;
+  return `<div class="ux-extra" hidden>${1 ? `<div>${kxActs(it, ctx).filter(x => !['Xem chi tiết', 'Sửa'].includes(x[0]) && x[2] !== 'off').map(a => `<a class="${a[2] || ''}" onclick="U.menu=null;${a[1]}">${a[0]}</a>`).join('')}</div>` : ''}</div>`;
 }
 
 /* =====================================================================
@@ -5467,7 +5484,7 @@ function kxList() {
       { h: 'Kết quả đối chiếu', f: it => { const d = kxDcsOf(it.id)[0]; return d ? kqPill(d.kq) + `<div class="muted sm">${d.d4 ? 'Điều 4 khoản ' + d.kh : 'Không theo Điều 4'} · ${fmtD(d.ngay)}</div>` : '<span class="muted">Chưa đối chiếu</span>'; } },
       { h: 'Kết luận', f: it => { const k = kxMainKl(it.id); return k ? esc(cvn('HUONG_XL_KX', k.huong)) + (kxNds(it.id).length > 1 ? `<div class="muted sm">+${kxNds(it.id).length - 1} ý kiến xử lý</div>` : '') : '–'; } },
       { h: 'Trạng thái xử lý', f: it => ttxPill(it.tt) },
-      { h: 'Thao tác', hc: 1, cls: 'acts-cell', w: '120px', f: it => iBtn('eye', 'Xem chi tiết', `go('#/khoang-trong-xung-dot/xem/${it.id}')`, 'view') + (kxCan('Sửa') && kxEd(it) && ['MOI', 'DA_DC'].includes(it.tt) ? iBtn('pen', 'Sửa', `F=null;go('#/khoang-trong-xung-dot/sua/${it.id}')`, 'edit') : '') + kxMenu(it, 'dm') },
+      { h: 'Thao tác', hc: 1, cls: 'acts-cell', w: '72px', f: it => iBtn('eye', 'Xem chi tiết', `go('#/khoang-trong-xung-dot/xem/${it.id}')`, 'view') + (kxCan('Sửa') && kxEd(it) && ['MOI', 'DA_DC'].includes(it.tt) ? iBtn('pen', 'Sửa', `F=null;go('#/khoang-trong-xung-dot/sua/${it.id}')`, 'edit') : '') + kxMenu(it, 'dm') },
     ], pg.rows, all.length ? 'Không tìm thấy kết quả phù hợp' : 'Chưa có khoảng trống, xung đột pháp lý'),
     pager: pg.html,
   });
@@ -5873,7 +5890,7 @@ function kxProc() {
     tabs: stabs([['', 'Tất cả', all.length], ...KX_XL.map(c => [c, ttxName(c, 'xl'), all.filter(i => i.tt === c).length])], f.stat, 'U.pg_kxp&&(U.pg_kxp.page=1);U.kxP.stat='),
     tool: toolbar('kxPQ', f.q, 'Tìm theo mã, tên ngắn, mô tả, số ký hiệu văn bản liên quan...', "U.kxP.q=val('kxPQ');U.pg_kxp&&(U.pg_kxp.page=1);render()", 'kxPFlt', U.kxPFlt),
     filter: U.kxPFlt ? fpanel(fsel('loai', 'Loại', catVals('LOAI_KX').map(v => [v.code, v.name])) + fsel('nhom', 'Nhóm nội dung QLNN', catVals('NHOM_ND_QLNN').map(v => [v.code, v.name])) + fsel('dv', 'Đơn vị thực hiện', [...new Set(KX().tasks.map(t => t.dv))].map(c => [c, unitName(c)])) + fsel('cb', 'Hạn', [['qua', 'Quá hạn'], ['sap', 'Sắp đến hạn']]), "U.kxP=Object.assign({q:U.kxP.q,stat:U.kxP.stat},{loai:'',nhom:'',dv:'',cb:''});render()") : '',
-    notice: nq || ns ? `<div class="notice warn">${ic('alert', 16)}<div><b>Thời hạn xử lý (ngày ${fmtD(TODAY)}):</b> ${[nq ? `<a style="color:var(--danger);font-weight:600" onclick="U.kxP.cb='qua';U.kxPFlt=true;render()">${nq} bản ghi quá hạn</a>` : '', ns ? `<a onclick="U.kxP.cb='sap';U.kxPFlt=true;render()">${ns} bản ghi sắp đến hạn</a>` : ''].filter(Boolean).join(' · ')}. Thời hạn xử lý là thời hạn cuối cùng của các nhiệm vụ; ngưỡng sắp đến hạn ${P(prm('KX_CB_SAP_DEN_HAN') + ' ngày', 'Quản trị hệ thống → Cấu hình tham số → Quản lý hệ thống văn bản pháp luật về dữ liệu')}.</div></div>` : '',
+    notice: nq || ns ? `<div class="notice warn tk-src" data-tk="Thời hạn xử lý">${ic('alert', 16)}<div><b>Ngày ${fmtD(TODAY)}:</b> ${[nq ? `<a style="color:var(--danger);font-weight:600" onclick="U.kxP.cb='qua';U.kxPFlt=true;render()">${nq} bản ghi quá hạn</a>` : '', ns ? `<a onclick="U.kxP.cb='sap';U.kxPFlt=true;render()">${ns} bản ghi sắp đến hạn</a>` : ''].filter(Boolean).join(' · ')}. Thời hạn xử lý là thời hạn cuối cùng của các nhiệm vụ; ngưỡng sắp đến hạn ${P(prm('KX_CB_SAP_DEN_HAN') + ' ngày', 'Quản trị hệ thống → Cấu hình tham số → Quản lý hệ thống văn bản pháp luật về dữ liệu')}.</div></div>` : '',
     table: table([
       { h: 'STT', w: '50px', f: (it, i) => pg.offset + i + 1 },
       { h: 'Mã · Loại', f: it => `<a href="#/khoang-trong-xung-dot/xu-ly/${it.id}"><b style="white-space:nowrap">${esc(it.ma)}</b></a><div style="margin-top:4px">${loaiPill(it.loai)}</div>` },
@@ -6379,13 +6396,13 @@ function tcList(k) {
   const E = TE[k]; const f = U['tf_' + k] || (U['tf_' + k] = tcFDef()); const mine = tcMine(k); const rows = tcFiltered(k); const pg = paged('tc' + k, rows);
   const tabs = stabs([['all', 'Tất cả', mine.length], ...Object.entries(E.st).map(([c, s]) => [c, s[0], mine.filter(i => i.tt === c).length])], f.st, `U['pg_tc${k}']&&(U['pg_tc${k}'].page=1);U.tf_${k}.st=`);
   const ws = mine.flatMap(it => tcWarns(k, it)); const nQ = ws.filter(w => w.kind === 'qua-han').length, nS = ws.filter(w => w.kind === 'sap-han').length, nO = ws.length - nQ - nS;
-  const notice = ws.length ? `<div class="notice ${nQ ? 'err' : 'warn'}" style="margin:0 0 12px">${ic('alert', 16)}<div>${[nQ ? `<b>${nQ}</b> bản ghi quá hạn` : '', nS ? `<b>${nS}</b> bản ghi sắp đến hạn (ngưỡng ${P(prm(E.pSap) + ' ngày', TC_PRM_SCR[E.sm])})` : '', nO ? `<b>${nO}</b> bản ghi cần chú ý` : ''].filter(Boolean).join(' · ')}. <a onclick="U.tf_${k}.cb='any';U.tfo_${k}=true;render()">Lọc bản ghi cần chú ý</a></div></div>` : '';
+  const notice = ws.length ? `<div class="notice ${nQ ? 'err' : 'warn'} tk-src" data-tk="Cảnh báo thời hạn" style="margin:0 0 12px">${ic('alert', 16)}<div>${[nQ ? `<b>${nQ}</b> bản ghi quá hạn` : '', nS ? `<b>${nS}</b> bản ghi sắp đến hạn (ngưỡng ${P(prm(E.pSap) + ' ngày', TC_PRM_SCR[E.sm])})` : '', nO ? `<b>${nO}</b> bản ghi cần chú ý` : ''].filter(Boolean).join(' · ')}. <a onclick="U.tf_${k}.cb='any';U.tfo_${k}=true;render()">Lọc bản ghi cần chú ý</a></div></div>` : '';
   const cts = [...new Set(mine.map(i => tcRec(k, i).ct).filter(Boolean))];
   const set = x => `onchange="U.tf_${k}.${x}=this.value;U['pg_tc${k}']&&(U['pg_tc${k}'].page=1);render()"`;
   const sel = (x, label, list) => field('tfl' + x, label, x === 'cb' ? `<select ${set(x)}><option value="">Tất cả</option>${opts(list, f[x])}</select>` : fms('U.tf_' + k, x, list, f[x], `U['pg_tc${k}']&&(U['pg_tc${k}'].page=1);`));
   const cols = [{ h: 'STT', w: '50px', f: (it, i) => pg.offset + i + 1 }, { h: 'Mã', w: '120px', f: it => `<a href="#/${E.r}/xem/${it.id}"><b class="mono">${esc(it.ma)}</b></a>` }, ...E.cols,
     { h: 'Trạng thái', f: it => tcSt(k, it.tt) }, ...(E.han || E.warns ? [{ h: 'Cảnh báo', f: it => tcWarns(k, it).map(tcWChip).join(' ') || '<span class="muted">–</span>' }] : []),
-    { h: '', w: '110px', f: it => { const ed = tcEd(k, it); const canEdit = ed && tcCan(k, 'Sửa') && (!E.editSt || E.editSt.includes(it.tt)); const canDel = ed && tcCan(k, 'Xóa') && tcDelOk(k, it); return `<div class="row" style="gap:2px;flex-wrap:nowrap">${iBtn('eye', 'Xem chi tiết', `go('#/${E.r}/xem/${it.id}')`)}${canEdit ? iBtn('pen', 'Sửa', `tcEditGo('${k}','${it.id}')`, 'edit') : ''}${canDel ? iBtn('trash', 'Xóa', `tcDel('${k}','${it.id}')`, 'del') : ''}</div>`; } }];
+    { h: 'Thao tác', hc: 1, w: '72px', f: it => { const ed = tcEd(k, it); const canEdit = ed && tcCan(k, 'Sửa') && (!E.editSt || E.editSt.includes(it.tt)); const canDel = ed && tcCan(k, 'Xóa') && tcDelOk(k, it); return `<div class="row" style="gap:2px;flex-wrap:nowrap">${iBtn('eye', 'Xem chi tiết', `go('#/${E.r}/xem/${it.id}')`)}${canEdit ? iBtn('pen', 'Sửa', `tcEditGo('${k}','${it.id}')`, 'edit') : ''}${canDel ? iBtn('trash', 'Xóa', `tcDel('${k}','${it.id}')`, 'del') : ''}</div>`; } }];
   return crumbBar(null, E.scr[0], E.uc[0]) + listCard({
     title: esc(E.list), sub: E.sub,
     actions: `${guideBtn(E.scr[0])}${tcCan(k, 'Xuất') ? `<button class="btn" onclick="tcPrint('${k}','${esc(E.list)}')">${ic('fileText', 15)} In</button><button class="btn" onclick="tcExport('${esc(E.list)}',${rows.length})">${ic('download', 15)} Kết xuất</button>` : ''}${E.listActs ? E.listActs() : ''}${tcCan(k, 'Thêm') ? `<button class="btn pri" onclick="F=null;go('#/${E.r}/moi')">${ic('plus', 15)} Thêm mới</button>` : ''}`,
@@ -8309,6 +8326,74 @@ function banner(title, sub, icon, actions, back) {
 const deny = () => `<div class="card deny"><div class="bd"><div class="deny-ic">${ic('lock', 30)}</div><div class="deny-code">403</div><p><b>Bạn không có quyền thực hiện chức năng này</b></p><p class="muted" style="font-size:11px">CM002</p><p><a class="btn" href="${HOME_HASH()}">${ic('home', 15)} Về trang chủ</a></p></div></div>`;
 
 /* ---------- render ---------- */
+/* =====================================================================
+   Chuẩn hóa giao diện chung sau mỗi lần dựng màn hình (23/12/2026):
+   - Cột «Thao tác»: từ 2 thao tác trở lên thì gom hết vào một nút «⋯»
+   - Đầu trang danh sách: «Kết xuất» và «In» gom thành một nút «Kết xuất ▾»
+   - Khối cảnh báo của danh sách (đánh dấu tk-src) thành dòng chữ chạy trên đầu trang
+   ===================================================================== */
+const UX_IC = { 'xem': 'eye', 'sửa': 'pen', 'xóa': 'trash', 'gắn': 'link', 'cập nhật tiến độ': 'clock', 'cập nhật': 'clock', 'dừng': 'ban', 'tiếp tục': 'play', 'cấu hình': 'settings', 'kiểm tra': 'check', 'chạy': 'play', 'gửi': 'send', 'nhân bản': 'copy', 'đặt lại': 'key', 'khóa': 'lock', 'mở khóa': 'unlock', 'phân công': 'users', 'kết luận': 'check', 'tải': 'download', 'in': 'printer', 'kết xuất': 'download', 'xuất': 'download' };
+function uxIcon(label) { const l = label.toLowerCase(); const k = Object.keys(UX_IC).sort((a, b) => b.length - a.length).find(x => l.startsWith(x)); return k && ICON[UX_IC[k]] ? ic(UX_IC[k], 14) : '<span style="width:14px;display:inline-block"></span>'; }
+function uxClose() { const L = $('uxLayer'); if (L) L.remove(); }
+function uxOpen(btn, items) {
+  uxClose(); ddClose(); const L = document.createElement('div'); L.id = 'uxLayer'; L.className = 'dd dd-layer';
+  const m = document.createElement('div'); m.className = 'dd-menu';
+  items.forEach(it => { const a = document.createElement('a'); if (it.danger) a.className = 'dan'; a.innerHTML = (it.icon || uxIcon(it.label)) + ' ' + esc(it.label); a.onclick = e => { e.stopPropagation(); uxClose(); it.run(); }; m.appendChild(a); });
+  L.appendChild(m); document.body.appendChild(L); U.uxAt = Date.now();
+  const r = btn.getBoundingClientRect(); const h = m.offsetHeight; const below = innerHeight - r.bottom;
+  m.style.right = Math.max(8, innerWidth - r.right) + 'px';
+  m.style.top = (below < h + 12 && r.top > below ? Math.max(8, r.top - h - 4) : r.bottom + 4) + 'px';
+}
+document.addEventListener('click', e => { if ($('uxLayer') && !e.target.closest('#uxLayer') && !e.target.closest('.ux-more')) uxClose(); });
+document.addEventListener('scroll', e => { if ($('uxLayer') && Date.now() - (U.uxAt || 0) > 300 && !(e.target.closest && e.target.closest('#uxLayer'))) uxClose(); }, true);
+window.addEventListener('resize', uxClose);
+window.addEventListener('hashchange', uxClose);
+const uxLabel = el => (el.getAttribute('title') || el.getAttribute('aria-label') || el.innerText || '').replace(/\s+/g, ' ').trim();
+function uxActCells(root) {
+  root.querySelectorAll('table.t').forEach(t => {
+    const ths = [...t.querySelectorAll(':scope > thead > tr > th')]; const ci = ths.findIndex(h => /^thao tác$/i.test(h.innerText.trim()));
+    if (ci < 0) return;
+    const trs = [...t.querySelectorAll(':scope > tbody > tr')];
+    const acts = td => { const vis = [...td.querySelectorAll('button, a')].filter(el => !el.closest('.ux-extra') && !el.closest('.dd-menu') && !el.classList.contains('t-more') && !el.disabled && uxLabel(el)); return [...vis, ...td.querySelectorAll('.ux-extra a')]; };
+    const min = trs.some(tr => tr.children[ci] && acts(tr.children[ci]).length >= 2) ? 1 : 2;
+    trs.forEach(tr => {
+      const td = tr.children[ci]; if (!td || td.dataset.ux) return;
+      const all = acts(td); if (all.length < min) return;
+      td.dataset.ux = '1'; td.classList.add('acts-cell', 'ux-cell');
+      const hold = document.createElement('div'); hold.hidden = true; [...td.childNodes].forEach(n => hold.appendChild(n));
+      const b = document.createElement('button'); b.className = 'vb-ab t-more ux-more'; b.title = 'Thao tác'; b.innerHTML = ic('more', 18);
+      b.onclick = e => { e.stopPropagation(); if ($('uxLayer') && U.uxBtn === b) { uxClose(); return; } U.uxBtn = b; uxOpen(b, all.map(el => ({ label: uxLabel(el), icon: el.querySelector('svg') ? el.querySelector('svg').outerHTML.replace(/width="\d+"/, 'width="14"').replace(/height="\d+"/, 'height="14"') : '', danger: /dan|danger|t-del/.test(el.className) || /^xóa/i.test(uxLabel(el)), run: () => el.click() }))); };
+      td.appendChild(b); td.appendChild(hold); th0(ths[ci]);
+    });
+  });
+  function th0(th) { th.style.textAlign = 'center'; th.style.width = '72px'; }
+}
+function uxHeadExport(root) {
+  root.querySelectorAll('.lc-hd .acts, .ph .acts, .page-h .acts, .hd-acts').forEach(box => {
+    if (box.dataset.ux) return; const kids = [...box.children];
+    const isIn = el => el.tagName === 'BUTTON' && /^in( danh sách)?$/i.test(el.innerText.trim());
+    const isEx = el => el.tagName === 'BUTTON' && /^(kết xuất|xuất excel)$/i.test(el.innerText.trim());
+    const bIn = kids.find(isIn), bEx = kids.find(isEx); if (!bIn || !bEx) return;
+    box.dataset.ux = '1';
+    const hold = document.createElement('div'); hold.hidden = true; hold.append(bIn, bEx);
+    const b = document.createElement('button'); b.className = 'btn ux-more'; b.innerHTML = `${ic('download', 15)} Kết xuất ${ic('chevDown', 14)}`;
+    b.onclick = e => { e.stopPropagation(); uxOpen(b, [{ label: 'Kết xuất Excel', icon: ic('download', 14), run: () => bEx.click() }, { label: 'In danh sách', icon: ic('printer', 14), run: () => bIn.click() }]); };
+    const pri = [...box.children].find(el => el.classList && el.classList.contains('pri'));
+    box.insertBefore(b, pri || null); box.appendChild(hold);
+  });
+}
+function uxTicker(root) {
+  const page = root.querySelector('.page'); if (!page) return;
+  page.querySelectorAll('.notice.tk-src').forEach(n => {
+    const body = n.querySelector(':scope > div'); const html = body ? body.innerHTML : n.innerHTML;
+    const lbl = n.dataset.tk || 'Cảnh báo'; const red = n.classList.contains('err');
+    const t = document.createElement('div'); t.className = 'ticker' + (red ? ' tk-err' : ''); t.title = 'Rê chuột để dừng, bấm vào số lượng để lọc danh sách';
+    t.innerHTML = `<div class="tk-lbl">${ic('alert', 15)} ${esc(lbl)}</div><div class="tk-view"><div class="tk-run"><span class="tk-item">${html}</span><span class="tk-item">${html}</span></div></div>`;
+    n.remove(); const crumbs = page.querySelector(':scope > .crumbs, :scope > .crumb-bar, :scope > nav');
+    if (crumbs) crumbs.after(t); else page.prepend(t);
+  });
+}
+function uxEnhance(root) { try { uxTicker(root); uxHeadExport(root); uxActCells(root); } catch (e) { console.error(e); } }
 function render() {
   if (!SESSION) { renderLogin(); return; }
   vbWarnJob(); uqSync(); uqWarnJob(); if (typeof tcSync === 'function') tcSync();
@@ -8323,6 +8408,7 @@ function render() {
   if (!PAGES[r]) main.innerHTML = `<div class="page">${crumbBar('Không tìm thấy trang')}<div class="card"><div class="empty-state"><span class="es-ic">${ic('fileSearch', 32)}</span><h3>Không tìm thấy màn hình</h3><p class="muted">Đường dẫn này không có trong prototype.</p><p style="margin-top:14px"><a class="btn" href="${HOME_HASH()}">Về trang chủ</a></p></div></div></div>`;
   else if (!allowed(cur)) main.innerHTML = `<div class="page">${crumbBar()}${deny()}</div>`;
   else main.innerHTML = `<div class="page">${PAGES[r](cur.p)}</div>`;
+  uxEnhance(main);
   if (same) { if (sc) sc.scrollTop = top0; main.querySelectorAll('.tbl-wrap').forEach((w, i) => { if (lefts[i]) w.scrollLeft = lefts[i]; }); }
   ddPlace();
   if (U.after) { const f = U.after; U.after = null; f(); }
