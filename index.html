@@ -8106,6 +8106,13 @@ const MODULES = [
     ],
   },
   {
+    k: 'tieu-chuan', t: 'Dữ liệu tiêu chuẩn, quy chuẩn kỹ thuật', i: 'award', leaf: true,
+    desc: 'Tiêu chuẩn, quy chuẩn kỹ thuật; nhiệm vụ xây dựng; chuẩn còn thiếu; chuẩn chi tiết – hệ thống tự động lấy từ MOD-STD-03.',
+    nav: [
+      { r: 'ba-tang/tieu-chuan', t: 'Dữ liệu tiêu chuẩn, quy chuẩn kỹ thuật', i: 'award', scr: 'SCR-69', perm: 'BT|Xem', d: 'Tiêu chuẩn, quy chuẩn; nhiệm vụ xây dựng; chuẩn còn thiếu; chuẩn chi tiết – hệ thống tự động lấy từ MOD-STD-03.' },
+    ],
+  },
+  {
     k: 'sm022', code: 'SM-02.2', t: 'Quản lý định mức kinh tế – kỹ thuật về dữ liệu', i: 'calculator',
     desc: 'Theo dõi nhiệm vụ xây dựng định mức kinh tế – kỹ thuật về dữ liệu, phạm vi dữ liệu (lĩnh vực, nhóm dữ liệu) đã có định mức, nghĩa vụ tuân thủ định mức đang treo đến khi định mức được ban hành.',
     nav: [
@@ -8139,7 +8146,6 @@ const MODULES = [
         k: 'bt-g', t: 'Bức tranh ba tầng công cụ thể chế', i: 'layers', children: [
           { r: 'ba-tang', t: 'Tổng hợp bức tranh ba tầng theo kỳ', i: 'layers', scr: 'SCR-66', perm: 'BT|Xem', d: 'Tổng hợp theo tiêu chí, phân nhóm, điều kiện lọc tại ngày chốt; lưu kết quả từng lần; tổng hợp tự động theo kỳ.' },
           { r: 'ba-tang/so-sanh', t: 'So sánh giữa các kỳ', i: 'barChart', scr: 'SCR-68', perm: 'BT|Xem', d: 'Chênh lệch mức độ đầy đủ giữa hai lần tổng hợp cùng tiêu chí; xu hướng.' },
-          { r: 'ba-tang/tieu-chuan', t: 'Dữ liệu tiêu chuẩn, quy chuẩn kỹ thuật (MOD-STD-03)', i: 'refresh', scr: 'SCR-69', perm: 'BT|Xem', d: 'Tiêu chuẩn, quy chuẩn; nhiệm vụ xây dựng; chuẩn còn thiếu; chuẩn chi tiết – hệ thống tự động lấy từ MOD-STD-03.' },
         ]
       },
       {
@@ -8398,7 +8404,7 @@ function uxTicker(root) {
   });
 }
 /* Độ rộng tối thiểu theo loại cột để không cột nào bị bóp quá hẹp (bảng tự co giãn) */
-const UX_MINW = [[/^(cơ quan|đơn vị|cá nhân)/i, 150], [/^(lĩnh vực)/i, 130], [/^(nội dung|tên )/i, 170], [/^(tiến độ|kết luận|văn bản ban hành|loại kỳ|tiêu chí)/i, 120], [/^(đối tượng|hành động)/i, 110], [/^loại$/i, 120], [/^người /i, 120]];
+const UX_MINW = [[/^(cơ quan|đơn vị|cá nhân)/i, 150], [/^(lĩnh vực)/i, 130], [/^(nội dung|tên )/i, 170], [/^(tiến độ|kết luận|văn bản ban hành|loại kỳ|tiêu chí)/i, 120], [/^(đối tượng|hành động)/i, 110], [/^loại$/i, 120], [/^người /i, 120], [/^lịch sử/i, 170]];
 function uxColWidths(root) {
   root.querySelectorAll('table.t').forEach(t => { if (getComputedStyle(t).tableLayout === 'fixed') return;
     const ths = [...t.querySelectorAll(':scope > thead > tr > th')]; const set = [];
