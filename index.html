@@ -8032,29 +8032,135 @@ function aiDup(p) {
   return best;
 }
 const aiCnt = t => AI()[t].filter(x => x.tt === 'CHO').length;
-const aiTabsHtml = tab => `<div class="tabs">${AI_TABS.map(([k, l]) => { const n = k === 'van-ban' ? aiCnt('vb') : k === 'tieu-chuan' ? aiCnt('tc') : k === 'dinh-muc' ? aiCnt('dm') : 0; return `<a class="${k === tab ? 'on' : ''}" href="#/bang-dieu-khien-the-che/${k}">${l}${n ? ` <span class="cnt-pill" title="Đề xuất chờ xử lý">${n}</span>` : ''}</a>`; }).join('')}</div>`;
-const aiChips = (t, sts) => { const f = aiF(); const all = AI()[t]; return `<div class="row" style="gap:6px;flex-wrap:wrap;margin:0 0 12px">${[['', 'Tất cả', all.length], ...Object.keys(sts).map(s => [s, sts[s][0], all.filter(x => x.tt === s).length])].map(([s, l, n]) => `<button class="btn sm ${f[t] === s ? 'pri' : ''}" onclick="aiF().${t}='${s}';render()">${esc(l)} <span class="cnt-pill">${n}</span></button>`).join('')}</div>`; };
+const AI_TONE = { blue: '#2f54eb', violet: '#7c3aed', teal: '#0d9488', amber: '#d97706', rose: '#e11d48', green: '#16a34a', red: '#dc2626', sky: '#0284c7' };
+const AI_TAB_IC = { 'tong-quan': 'pieChart', 'van-ban': 'fileText', 'tieu-chuan': 'award', 'dinh-muc': 'calculator' };
+const aiTabsHtml = tab => `<div class="aid-tabs">${AI_TABS.map(([k, l]) => { const n = k === 'van-ban' ? aiCnt('vb') : k === 'tieu-chuan' ? aiCnt('tc') : k === 'dinh-muc' ? aiCnt('dm') : 0; return `<a class="${k === tab ? 'on' : ''}" href="#/bang-dieu-khien-the-che/${k}">${ic(AI_TAB_IC[k], 15)} ${l}${n ? ` <span class="aid-badge" title="Đề xuất chờ xử lý">${n}</span>` : ''}</a>`; }).join('')}</div>`;
+const aiChips = (t, sts) => { const f = aiF(); const all = AI()[t]; return `<div class="aid-chips">${[['', 'Tất cả', all.length], ...Object.keys(sts).map(s => [s, sts[s][0], all.filter(x => x.tt === s).length])].map(([s, l, n]) => `<button class="${f[t] === s ? 'on' : ''}" onclick="aiF().${t}='${s}';render()">${esc(l)} <span>${n}</span></button>`).join('')}</div>`; };
 const aiRows = t => AI()[t].filter(x => !aiF()[t] || x.tt === aiF()[t]).sort((a, b) => (a.tt === 'CHO' ? 0 : 1) - (b.tt === 'CHO' ? 0 : 1) || b.ngay.localeCompare(a.ngay));
-const aiCard = (title, icon, body, right) => `<div class="card" style="margin-top:16px"><div class="hd">${ic(icon, 16, 'txt-pri')} ${title}${right ? `<span class="r muted" style="font-weight:400">${right}</span>` : ''}</div><div class="bd">${body}</div></div>`;
-const aiStat = (n, l, tone, note) => `<div class="hm-stat"><b class="c-${tone || 'blue'}">${n}</b><span>${esc(l)}</span>${note ? `<small class="muted" style="display:block;margin-top:2px">${note}</small>` : ''}</div>`;
-const aiStats = xs => `<div class="hm-stats" style="grid-template-columns:repeat(${xs.length},1fr)">${xs.join('')}</div>`;
+const aiCard = (title, icon, body, right, tone) => `<div class="card aid-card" style="--c:${AI_TONE[tone || 'red'] || tone}"><div class="hd"><span class="aid-hic">${ic(icon, 15)}</span> ${title}${right ? `<span class="r muted" style="font-weight:400">${right}</span>` : ''}</div><div class="bd">${body}</div></div>`;
+const AI_STAT_IC = { blue: 'fileText', violet: 'award', teal: 'calculator', amber: 'sparkles', rose: 'alert', green: 'checkCircle', red: 'alert', sky: 'layers' };
+const aiStat = (n, l, tone, note, icon, href) => `<${href ? `a href="${href}"` : 'div'} class="aid-kpi" style="--c:${AI_TONE[tone || 'blue']}"><span class="aid-kic">${ic(icon || AI_STAT_IC[tone || 'blue'] || 'info', 20)}</span><div class="aid-kv"><b>${n}</b><span>${esc(l)}</span>${note ? `<small>${note}</small>` : ''}</div></${href ? 'a' : 'div'}>`;
+const aiStats = xs => `<div class="aid-kpis" style="grid-template-columns:repeat(${xs.length},minmax(0,1fr))">${xs.join('')}</div>`;
+const aiDonut = (parts, size, label) => { const t = parts.reduce((a, x) => a + x[0], 0) || 1; const r = 15.915; let off = 25; return `<svg viewBox="0 0 42 42" width="${size}" height="${size}" class="aid-donut"><circle cx="21" cy="21" r="${r}" fill="none" stroke="#eef1f6" stroke-width="5.2"/>${parts.map(([v, c]) => { const pc = v * 100 / t; const el = `<circle cx="21" cy="21" r="${r}" fill="none" stroke="${c}" stroke-width="5.2" stroke-dasharray="${pc} ${100 - pc}" stroke-dashoffset="${off}" stroke-linecap="butt"/>`; off -= pc; return el; }).join('')}<text x="21" y="21.5" text-anchor="middle" class="aid-dn">${label[0]}</text><text x="21" y="27" text-anchor="middle" class="aid-dl">${label[1]}</text></svg>`; };
+if (!document.getElementById('aidCss')) document.head.insertAdjacentHTML('beforeend', `<style id="aidCss">
+.aid-hero{position:relative;overflow:hidden;border-radius:18px;padding:24px 28px;color:#fff;background:linear-gradient(118deg,#5c0400 0%,#a30700 38%,#c10800 62%,#e8590c 100%);box-shadow:0 14px 34px -12px rgba(163,7,0,.55);display:flex;gap:28px;align-items:center;margin:0 0 18px}
+.aid-hero:before{content:'';position:absolute;width:340px;height:340px;border-radius:50%;right:-90px;top:-170px;background:radial-gradient(circle,rgba(255,214,102,.35),rgba(255,214,102,0) 70%)}
+.aid-hero:after{content:'';position:absolute;width:260px;height:260px;border-radius:50%;left:30%;bottom:-200px;background:rgba(255,255,255,.07)}
+.aid-hero>*{position:relative;z-index:1}
+.aid-hero .aid-hl{flex:1;min-width:0}
+.aid-hero h1{color:#fff;font-size:22px;line-height:1.3;margin:0 0 6px;font-weight:700}
+.aid-hero .aid-sub{color:rgba(255,255,255,.86);font-size:13.5px;line-height:1.55;max-width:760px}
+.aid-live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(4px);padding:5px 12px;border-radius:999px;font-size:12.5px;margin-bottom:10px}
+.aid-live i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:aidPulse 1.8s infinite}
+@keyframes aidPulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.aid-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.9)}
+.aid-meta span{display:inline-flex;align-items:center;gap:6px}
+.aid-hbtn{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#a30700;border:0;border-radius:10px;padding:9px 16px;font-weight:600;font-size:13.5px;cursor:pointer;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);margin-top:14px}
+.aid-hbtn:hover{background:#fff4ec}
+.aid-ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(#4ade80 calc(var(--p)*1%),#fbbf24 0 calc((var(--p) + var(--q))*1%),rgba(255,255,255,.18) 0)}
+.aid-ring>div{width:100px;height:100px;border-radius:50%;background:rgba(92,4,0,.92);display:grid;place-content:center;text-align:center}
+.aid-ring b{font-size:28px;line-height:1;font-weight:800}
+.aid-ring small{font-size:11px;color:rgba(255,255,255,.8);margin-top:4px;line-height:1.3}
+.aid-kpis{display:grid;gap:14px;margin:0 0 16px}
+.aid-kpi{position:relative;overflow:hidden;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #edf0f5;border-radius:14px;padding:16px;box-shadow:0 4px 14px -8px rgba(15,23,42,.18);color:inherit;transition:transform .15s,box-shadow .15s}
+.aid-kpi:before{content:'';position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.aid-kpi:after{content:'';position:absolute;width:110px;height:110px;border-radius:50%;right:-40px;bottom:-50px;background:var(--c);opacity:.07}
+a.aid-kpi:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(15,23,42,.3);color:inherit}
+.aid-kic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff));box-shadow:0 6px 14px -6px var(--c)}
+.aid-kv{min-width:0}
+.aid-kv b{display:block;font-size:26px;line-height:1.1;font-weight:800;color:var(--c)}
+.aid-kv span{display:block;font-size:13px;color:#334155;margin-top:3px;line-height:1.4}
+.aid-kv small{display:block;font-size:11.5px;color:#64748b;margin-top:3px;line-height:1.4}
+.aid-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:#f4f5f8;border-radius:14px;margin:0 0 16px}
+.aid-tabs a{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;color:#475569;font-weight:600;font-size:13.5px}
+.aid-tabs a:hover{background:#fff;color:#a30700}
+.aid-tabs a.on{background:linear-gradient(135deg,#c10800,#e8590c);color:#fff;box-shadow:0 6px 14px -6px rgba(193,8,0,.6)}
+.aid-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#fde68a;color:#92400e;font-size:11.5px;font-weight:700;display:inline-grid;place-items:center}
+.aid-tabs a.on .aid-badge{background:#fff;color:#c10800}
+.aid-card{border-radius:14px;margin-top:16px}
+.aid-card>.hd{font-weight:700}
+.aid-hic{width:28px;height:28px;border-radius:8px;display:inline-grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff));margin-right:4px}
+.aid-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.aid-chips button{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;color:#334155;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.aid-chips button span{background:#f1f5f9;border-radius:999px;padding:0 7px;font-size:11.5px;font-weight:700}
+.aid-chips button.on{background:var(--c,#c10800);border-color:var(--c,#c10800);color:#fff}
+.aid-chips button.on span{background:rgba(255,255,255,.25);color:#fff}
+.aid-row{display:grid;gap:16px;margin-top:16px}
+.aid-tier{border-radius:16px;overflow:hidden;background:#fff;border:1px solid #edf0f5;box-shadow:0 4px 14px -8px rgba(15,23,42,.18);display:flex;flex-direction:column}
+.aid-th{padding:16px 18px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));position:relative;overflow:hidden}
+.aid-th:after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;right:-30px;top:-40px;background:rgba(255,255,255,.14)}
+.aid-th .t{font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.9;display:flex;align-items:center;gap:6px}
+.aid-th .n{font-size:30px;font-weight:800;line-height:1.1;margin-top:8px}
+.aid-th .l{font-size:12.5px;opacity:.9}
+.aid-tb{padding:6px 18px 12px}
+.aid-tb a,.aid-tb div.m{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #e8ebf0;color:#334155;font-size:13px}
+.aid-tb a:last-child,.aid-tb div.m:last-child{border-bottom:0}
+.aid-tb a:hover{color:#a30700}
+.aid-tb .v{margin-left:auto;font-weight:800;font-size:16px;color:var(--c1)}
+.aid-late{font-size:11px;font-weight:700;color:#b91c1c;background:#fee2e2;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.aid-ok{font-size:11px;font-weight:700;color:#15803d;background:#dcfce7;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.aid-donut .aid-dn{font-size:8px;font-weight:800;fill:#0f172a}
+.aid-donut .aid-dl{font-size:2.6px;fill:#64748b}
+.aid-leg{display:grid;gap:10px;flex:1}
+.aid-leg div{display:flex;align-items:center;gap:10px;font-size:13px;color:#334155}
+.aid-leg i{width:12px;height:12px;border-radius:4px;flex:none}
+.aid-leg b{margin-left:auto;font-size:15px}
+.aid-ai{position:relative;overflow:hidden;border-radius:14px;padding:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 12%,#fff),#fff 70%);border:1px solid color-mix(in srgb,var(--c) 22%,#fff);color:#1e293b;display:block}
+.aid-ai:hover{color:#1e293b;box-shadow:0 10px 22px -12px var(--c)}
+.aid-ai .top{display:flex;align-items:center;gap:10px}
+.aid-ai .top .aid-kic{width:36px;height:36px;border-radius:10px}
+.aid-ai .n{font-size:28px;font-weight:800;color:var(--c);margin-left:auto}
+.aid-ai .l{font-weight:600;font-size:13.5px;margin-top:10px}
+.aid-pb{height:8px;border-radius:99px;background:#eef1f6;overflow:hidden;margin-top:10px;display:flex}
+.aid-pb i{display:block;height:100%}
+.aid-ai small{display:block;color:#64748b;font-size:11.5px;margin-top:6px}
+.aid-hm{width:100%;border-collapse:separate;border-spacing:5px}
+.aid-hm th{font-size:11.5px;color:#64748b;font-weight:600;text-align:center;padding:2px 4px;line-height:1.3}
+.aid-hm th.rl{text-align:left;font-size:12.5px;color:#334155;line-height:1.35;padding-right:8px}
+.aid-hm td.c{height:48px;border-radius:10px;text-align:center;font-size:11.5px;font-weight:700;color:#fff;cursor:default;transition:transform .12s}
+.aid-hm td.c:hover{transform:scale(1.06)}
+.aid-hm td.c .d{display:flex;gap:3px;justify-content:center;margin-top:3px}
+.aid-hm td.c .d i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}
+.aid-hm td.c .d i.y{background:#fff}
+.aid-tl{position:relative;padding-left:22px}
+.aid-tl:before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(#c10800,#e8590c,#fbbf24)}
+.aid-tl>div{position:relative;padding:0 0 16px}
+.aid-tl>div:before{content:'';position:absolute;left:-20px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--c,#c10800)}
+.aid-tl .t{font-size:11.5px;color:#64748b}
+.aid-tl .e{font-size:13px;color:#1e293b;font-weight:600;margin-top:2px}
+.aid-tl .k{display:inline-block;font-size:11.5px;color:#9a3412;background:#ffedd5;border-radius:6px;padding:1px 8px;margin-top:4px}
+@media (max-width:1200px){.aid-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}.aid-row{grid-template-columns:1fr!important}}
+</style>`);
 
 PAGES['bang-dieu-khien-the-che'] = p => {
   const tab = AI_TABS.some(t => t[0] === p[0]) ? p[0] : 'tong-quan'; const A = AI();
   const docs = VB().docs; const nk = k => docs.filter(d => (d.nguon || {}).kind === k).length;
   const last = A.runs[0];
-  const strip = `<div class="notice info" style="margin:0 0 16px">${ic('sparkles' in ICON ? 'sparkles' : 'info', 16)}<div><b>Công cụ phân tích (AI)</b> bóc tách nội dung và so sánh liên tục mỗi khi có văn bản, định mức, nhiệm vụ hoặc tiêu chuẩn mới được nhập vào; kết quả là các đề xuất bên dưới để cán bộ xem và xác nhận. Lần phân tích gần nhất: <b>${fmtDT(last.at)}</b> – ${esc(last.ev)}.</div></div>`;
-  const src = aiStats([aiStat(docs.length, 'Văn bản pháp luật về dữ liệu', 'blue', `Nhập tay ${nk('tay')} · Nhập từ tệp ${nk('tep')} · Lấy từ nguồn ${nk('api')}`), aiStat(TC().std.length, 'Tiêu chuẩn, quy chuẩn kỹ thuật', 'blue', 'Lấy từ MOD-STD-03'), aiStat(TC().dm.length, 'Định mức kinh tế – kỹ thuật', 'blue', 'Nhập tay, nhập từ Excel'), aiStat(TC().nv.length, 'Nhiệm vụ xây dựng định mức', 'blue'), aiStat(aiCnt('vb') + aiCnt('tc') + aiCnt('dm'), 'Đề xuất chờ cán bộ xử lý', 'amber')]);
+  const ver = (() => { const c = btCalc(todayISO(), 'LV', 'NH', {}); return { c, s: btSum(c.cells) }; })();
+  const pend = aiCnt('vb') + aiCnt('tc') + aiCnt('dm'); const pDu = Math.round(ver.s.DU * 100 / (ver.s.n || 1)), pMp = Math.round(ver.s.MOT_PHAN * 100 / (ver.s.n || 1)), pCo = Math.round((ver.s.DU + ver.s.MOT_PHAN) * 100 / (ver.s.n || 1));
+  const hero = `<div class="aid-hero"><div class="aid-hl"><div class="aid-live"><i></i> Công cụ phân tích (AI) đang theo dõi liên tục</div><h1>Bảng điều khiển theo dõi bức tranh ba tầng công cụ thể chế</h1><div class="aid-sub">Công cụ phân tích bóc tách nội dung và so sánh liên tục mỗi khi có văn bản, tiêu chuẩn, định mức hoặc nhiệm vụ mới được nhập vào, đưa ra đề xuất để cán bộ xem và xác nhận.</div><div class="aid-meta"><span>${ic('history', 14)} Phân tích gần nhất: <b>${fmtDT(last.at)}</b></span><span>${ic('sparkles', 14)} <b>${pend}</b> đề xuất chờ xử lý</span><span>${ic('layers', 14)} ${ver.s.n} ô lĩnh vực × nhóm dữ liệu</span></div><button class="aid-hbtn" onclick="aiRun()">${ic('refresh', 15)} Phân tích lại</button></div><div class="aid-ring" style="--p:${pDu};--q:${pMp}" title="Đầy đủ ${pDu}% · Một phần ${pMp}% · Chưa có ${100 - pDu - pMp}%"><div><b>${pCo}%</b><small>ô đã có<br>công cụ thể chế</small></div></div></div>`;
+  const src = aiStats([aiStat(docs.length, 'Văn bản pháp luật về dữ liệu', 'blue', `Nhập tay ${nk('tay')} · Từ tệp ${nk('tep')} · Từ nguồn ${nk('api')}`, 'fileText', '#/van-ban'), aiStat(TC().std.length, 'Tiêu chuẩn, quy chuẩn kỹ thuật', 'violet', 'Lấy từ MOD-STD-03', 'award', '#/ba-tang/tieu-chuan'), aiStat(TC().dm.length, 'Định mức kinh tế – kỹ thuật', 'teal', 'Nhập tay, nhập từ Excel', 'calculator', '#/dinh-muc'), aiStat(TC().nv.length, 'Nhiệm vụ xây dựng định mức', 'sky', 'Danh sách nhiệm vụ', 'clipboardList' in ICON ? 'clipboardList' : 'layers', '#/nhiem-vu-dinh-muc'), aiStat(pend, 'Đề xuất chờ cán bộ xử lý', 'amber', 'Từ công cụ phân tích', 'sparkles')]);
   let body = '';
   if (tab === 'tong-quan') {
-    const h = btDashOld(); const i = h.indexOf('<div class="hm-stats"'); const old = i >= 0 ? h.slice(i) : '';
-    const sum = (t, k, l) => `<a class="hm-stat home-tile" href="#/bang-dieu-khien-the-che/${k}"><b class="c-amber">${aiCnt(t)}</b><span>${esc(l)}</span><small class="muted" style="display:block;margin-top:2px">${A[t].length} đề xuất · ${A[t].filter(x => x.tt === 'BAC_BO').length} bác bỏ</small></a>`;
-    body = aiCard('Đề xuất của công cụ phân tích chờ xử lý', 'sparkles' in ICON ? 'sparkles' : 'alert', aiStats([sum('vb', 'van-ban', 'Khoảng trống, xung đột pháp lý (tầng văn bản)'), sum('tc', 'tieu-chuan', 'Khoảng trống tiêu chuẩn, quy chuẩn kỹ thuật'), sum('dm', 'dinh-muc', 'Định mức kinh tế – kỹ thuật còn thiếu')])) +
-      aiCard('Nhật ký phân tích', 'history', table([{ h: 'Thời điểm', w: '150px', f: r => fmtDT(r.at) }, { h: 'Dữ liệu mới nhập', f: r => esc(r.ev) }, { h: 'Kết quả phân tích', f: r => esc(r.kq) }], A.runs.slice(0, 6), 'Chưa có lần phân tích')) +
-      `<div style="margin-top:16px">${old}</div>`;
+    const day = todayISO(); const W = (k, i) => tcWarns(k, i).some(w => w.kind === 'qua-han');
+    const dx = TC().dx.filter(i => ['DA_PH', 'DANG_TH'].includes(i.tt)); const uq = UQ().items.filter(i => i.theoDoi && i.tt !== 'DA_CO'); const kx = (D.kx ? D.kx.items : []).filter(i => !['DA_XL', 'KHONG_XL'].includes(i.tt));
+    const snv = TC().stdNv.filter(x => x.tt !== 'HOAN_THANH'); const sct = TC().stdCt.filter(x => x.cham); const sctCq = [...new Set(sct.map(x => x.ct))];
+    const nv = TC().nv.filter(i => i.tt !== 'HOAN_THANH' && !(i.kl && i.kl.loai === 'KHONG')); const dm = TC().dm.filter(m => !dmIss(m)); const nt = TC().nt.filter(n => n.tt !== 'DA_CO');
+    const m = (l, n, q, href) => `<a ${href ? `href="${href}"` : ''}><span>${esc(l)}</span><span class="v">${n}</span>${q ? `<span class="aid-late">${q} quá hạn</span>` : '<span class="aid-ok">Đúng hạn</span>'}</a>`;
+    const tier = (c1, c2, icon, t, n, l, rows) => `<div class="aid-tier" style="--c1:${c1};--c2:${c2}"><div class="aid-th"><div class="t">${ic(icon, 14)} ${t}</div><div class="n">${n}</div><div class="l">${l}</div></div><div class="aid-tb">${rows.join('')}</div></div>`;
+    const S = ver.s; const C = { DU: '#16a34a', MOT_PHAN: '#f59e0b', CHUA: '#ef4444' };
+    const donut = aiCard('Mức độ đầy đủ ba tầng', 'pieChart', `<div style="display:flex;gap:22px;align-items:center">${aiDonut([[S.DU, C.DU], [S.MOT_PHAN, C.MOT_PHAN], [S.CHUA, C.CHUA]], 150, [S.n, 'tổng số ô'])}<div class="aid-leg"><div><i style="background:${C.DU}"></i>Đầy đủ cả ba tầng<b style="color:${C.DU}">${S.DU}</b></div><div><i style="background:${C.MOT_PHAN}"></i>Có một phần<b style="color:#d97706">${S.MOT_PHAN}</b></div><div><i style="background:${C.CHUA}"></i>Chưa có công cụ<b style="color:${C.CHUA}">${S.CHUA}</b></div><div style="border-top:1px solid #eef0f4;padding-top:10px">Tổng số ô<b>${S.n}</b></div></div></div>`, '', 'green');
+    const tiers = `<div class="aid-row" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0">${tier('#2f54eb', '#6366f1', 'fileText', 'Tầng 1 · Văn bản pháp luật', btSrc(day).t1.length, 'văn bản còn hiệu lực có lĩnh vực', [m('Đề xuất sửa đổi, bổ sung đang thực hiện', dx.length, dx.filter(i => W('dx', i)).length, '#/de-xuat-sua-doi'), m('Khoản ủy quyền chưa có văn bản quy định chi tiết', uq.length, uq.filter(i => uqWarns(i, true).some(w => w.kind === 'qua-han')).length, '#/khoan-uy-quyen'), m('Khoảng trống, xung đột pháp lý đang xử lý', kx.length, kx.filter(i => (kxWarn(i) || {}).kind === 'qua').length, '#/khoang-trong-xung-dot')])}${tier('#7c3aed', '#c026d3', 'award', 'Tầng 2 · Tiêu chuẩn, quy chuẩn', TC().std.filter(x => x.tt === 'DA_BH').length, 'tiêu chuẩn, quy chuẩn đã ban hành', [m('Nhiệm vụ xây dựng tiêu chuẩn, quy chuẩn đang thực hiện', snv.length, snv.filter(stdLate).length, '#/ba-tang/tieu-chuan'), m('Cơ quan chậm xây dựng chuẩn chi tiết', sctCq.length, sctCq.filter(c => sct.some(x => x.ct === c && stdLate(x))).length, '#/ba-tang/tieu-chuan')])}${tier('#0d9488', '#10b981', 'calculator', 'Tầng 3 · Định mức kinh tế – kỹ thuật', TC().dm.filter(x => dmEff(x)).length, 'định mức đang áp dụng', [m('Nhiệm vụ xây dựng định mức đang thực hiện', nv.length, nv.filter(i => W('nv', i)).length, '#/nhiem-vu-dinh-muc'), m('Định mức đang xây dựng', dm.length, dm.filter(x => x.han && x.han < day).length, '#/dinh-muc'), m('Nghĩa vụ tuân thủ định mức đang treo', nt.length, nt.filter(n => W('nt', n)).length, '#/nghia-vu-treo')])}</div>`;
+    const aiT = (t, k, l, tone, icon) => { const all = A[t].length || 1; const done = A[t].filter(x => !['CHO', 'BAC_BO'].includes(x.tt)).length, bb = A[t].filter(x => x.tt === 'BAC_BO').length, cho = aiCnt(t); return `<a class="aid-ai" style="--c:${AI_TONE[tone]}" href="#/bang-dieu-khien-the-che/${k}"><div class="top"><span class="aid-kic">${ic(icon, 18)}</span><span class="n">${cho}</span></div><div class="l">${esc(l)}</div><div class="aid-pb"><i style="width:${done * 100 / all}%;background:#16a34a"></i><i style="width:${bb * 100 / all}%;background:#94a3b8"></i><i style="width:${cho * 100 / all}%;background:${AI_TONE[tone]}"></i></div><small>${cho} chờ xử lý · ${done} đã xử lý · ${bb} bác bỏ</small></a>`; };
+    const aiRow = aiCard('Đề xuất của công cụ phân tích chờ cán bộ xử lý', 'sparkles', `<div class="aid-row" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0">${aiT('vb', 'van-ban', 'Khoảng trống, xung đột pháp lý', 'blue', 'fileText')}${aiT('tc', 'tieu-chuan', 'Khoảng trống tiêu chuẩn, quy chuẩn kỹ thuật', 'violet', 'award')}${aiT('dm', 'dinh-muc', 'Định mức kinh tế – kỹ thuật còn thiếu', 'teal', 'calculator')}</div>`, '', 'amber');
+    const LV3 = { DU: ['#16a34a', 'Đầy đủ'], MOT_PHAN: ['#f59e0b', 'Một phần'], CHUA: ['#ef4444', 'Chưa có'] };
+    const cellOf = (a, b) => ver.c.cells.find(x => x.a === a && x.b === b);
+    const hm = aiCard('Bản đồ nhiệt lĩnh vực × nhóm dữ liệu', 'grid', `<div class="tbl-wrap" style="border:0"><table class="aid-hm" style="table-layout:fixed"><colgroup><col style="width:120px">${ver.c.cols.map(() => '<col>').join('')}</colgroup><thead><tr><th></th>${ver.c.cols.map(c => `<th>${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(cvn('NHOM_DL', c).replace(/^Dữ liệu /, '')))}</th>`).join('')}</tr></thead><tbody>${ver.c.rows.map(r => `<tr><th class="rl">${esc(cvn('LINH_VUC', r))}</th>${ver.c.cols.map(c => { const x = cellOf(r, c); if (!x) return '<td></td>'; const k = [x.t1, x.t2, x.t3].map(v => v.length > 0); const L = LV3[btLevel(x)] || LV3.CHUA; return `<td class="c" style="background:${L[0]}" title="${esc(cvn('LINH_VUC', r))} · ${esc(cvn('NHOM_DL', c))}: văn bản ${x.t1.length}, tiêu chuẩn ${x.t2.length}, định mức ${x.t3.length} · ${L[1]}">${L[1]}<div class="d">${k.map(y => `<i class="${y ? 'y' : ''}"></i>`).join('')}</div></td>`; }).join('')}</tr>`).join('')}</tbody></table></div><div class="aid-leg" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px">${Object.values(LV3).map(([c, l]) => `<div><i style="background:${c}"></i>${l}</div>`).join('')}<div class="muted sm" style="margin-left:auto">Chấm trắng: văn bản · tiêu chuẩn · định mức</div></div>`, '', 'rose');
+    const tl = aiCard('Nhật ký phân tích', 'history', `<div class="aid-tl">${A.runs.slice(0, 5).map((r, i) => `<div style="--c:${['#c10800', '#e8590c', '#f59e0b', '#7c3aed', '#2f54eb'][i % 5]}"><div class="t">${fmtDT(r.at)}</div><div class="e">${esc(r.ev)}</div><span class="k">${ic('sparkles', 11)} ${esc(r.kq)}</span></div>`).join('')}</div>`, '', 'violet');
+    body = tiers + `<div class="aid-row" style="grid-template-columns:380px minmax(0,1fr);margin-top:0"><div>${donut}</div><div>${aiRow}</div></div>` + `<div class="aid-row" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:0"><div>${hm}</div><div>${tl}</div></div>`;
   } else if (tab === 'van-ban') {
     const xs = aiRows('vb'); const ed = kxCan('Thêm');
-    body = aiStats([aiStat(KX().items.filter(x => x.loai === 'KHOANG_TRONG').length, 'Khoảng trống pháp lý đang quản lý', 'blue'), aiStat(KX().items.filter(x => x.loai === 'XUNG_DOT').length, 'Xung đột pháp lý đang quản lý', 'blue'), aiStat(aiCnt('vb'), 'Đề xuất chờ xác nhận', 'amber'), aiStat(A.vb.filter(x => x.tt === 'DA_XN').length, 'Đề xuất đã xác nhận', 'green')]) +
+    body = aiStats([aiStat(KX().items.filter(x => x.loai === 'KHOANG_TRONG').length, 'Khoảng trống pháp lý đang quản lý', 'blue', '', 'layers', '#/khoang-trong-xung-dot'), aiStat(KX().items.filter(x => x.loai === 'XUNG_DOT').length, 'Xung đột pháp lý đang quản lý', 'rose', '', 'alert', '#/khoang-trong-xung-dot'), aiStat(aiCnt('vb'), 'Đề xuất chờ xác nhận', 'amber', '', 'sparkles'), aiStat(A.vb.filter(x => x.tt === 'DA_XN').length, 'Đề xuất đã xác nhận', 'green', '', 'checkCircle')]) +
       aiCard('Đề xuất khoảng trống, xung đột pháp lý', 'fileText', aiChips('vb', AI_ST.vb) + `<div class="tbl-wrap">${table([
         { h: 'STT', w: '50px', f: (r, i) => i + 1 },
         { h: 'Loại', w: '130px', f: r => kxPillC('LOAI_KX', r.loai, 1) },
@@ -8064,10 +8170,10 @@ PAGES['bang-dieu-khien-the-che'] = p => {
         { h: 'Độ tin cậy', w: '84px', hc: 1, cls: 'num-c', f: r => aiTin(r.tin) },
         { h: 'Trạng thái', w: '150px', f: r => aiPill('vb', r.tt) + (r.tt === 'DA_XN' && r.kx ? `<div class="sm" style="margin-top:4px">→ <a href="#/khoang-trong-xung-dot/xem/${r.kx}" onclick="event.stopPropagation()">${esc((KX().items.find(k => k.id === r.kx) || {}).ma || '')}</a></div>` : '') + aiWho(r.xn || r.bb) },
         { h: 'Thao tác', hc: 1, cls: 'acts-cell', w: '72px', f: r => iBtn('eye', 'Xem phân tích', `aiView('vb','${r.id}')`, 'view') + (r.tt === 'CHO' && ed ? iBtn('checkCircle' in ICON ? 'checkCircle' : 'check', 'Xác nhận và thêm vào danh mục khoảng trống, xung đột', `aiVbOk('${r.id}')`, 'edit') + iBtn('x', 'Bác bỏ đề xuất', `aiNo('vb','${r.id}')`, 'del') : '') },
-      ], xs, 'Không có đề xuất')}</div>`, 'Xác nhận đề xuất đúng sẽ mở biểu mẫu thêm nhanh; lưu sẽ đưa vào danh mục khoảng trống và xung đột pháp lý');
+      ], xs, 'Không có đề xuất')}</div>`, 'Xác nhận đề xuất đúng sẽ mở biểu mẫu thêm nhanh; lưu sẽ đưa vào danh mục khoảng trống và xung đột pháp lý', 'blue');
   } else if (tab === 'tieu-chuan') {
     const xs = aiRows('tc'); const T = TC();
-    body = aiStats([aiStat(T.std.filter(x => x.tt === 'DA_BH').length, 'Tiêu chuẩn, quy chuẩn đã ban hành', 'blue', 'Lấy từ MOD-STD-03'), aiStat(T.stdNv.filter(x => x.tt !== 'HOAN_THANH').length, 'Nhiệm vụ xây dựng đang thực hiện', 'blue'), aiStat(T.stdMiss.filter(x => !x.xong).length, 'Chuẩn còn thiếu (MOD-STD-03)', 'blue'), aiStat(aiCnt('tc'), 'Đề xuất chờ ghi nhận', 'amber')]) +
+    body = aiStats([aiStat(T.std.filter(x => x.tt === 'DA_BH').length, 'Tiêu chuẩn, quy chuẩn đã ban hành', 'violet', 'Lấy từ MOD-STD-03'), aiStat(T.stdNv.filter(x => x.tt !== 'HOAN_THANH').length, 'Nhiệm vụ xây dựng đang thực hiện', 'sky', '', 'layers'), aiStat(T.stdMiss.filter(x => !x.xong).length, 'Chuẩn còn thiếu (MOD-STD-03)', 'rose', '', 'alert'), aiStat(aiCnt('tc'), 'Đề xuất chờ ghi nhận', 'amber', '', 'sparkles')]) +
       aiCard('Đề xuất khoảng trống tiêu chuẩn, quy chuẩn kỹ thuật', 'award', aiChips('tc', AI_ST.tc) + `<div class="tbl-wrap">${table([
         { h: 'STT', w: '50px', f: (r, i) => i + 1 },
         { h: 'Khoảng trống phát hiện', f: r => `<b style="font-weight:600">${esc(r.ten)}</b><div class="muted sm">${esc(r.canCu)}</div>` },
@@ -8076,10 +8182,10 @@ PAGES['bang-dieu-khien-the-che'] = p => {
         { h: 'Độ tin cậy', w: '84px', hc: 1, cls: 'num-c', f: r => aiTin(r.tin) },
         { h: 'Trạng thái', w: '170px', f: r => aiPill('tc', r.tt) + aiWho(r.gn || r.bb) },
         { h: 'Thao tác', hc: 1, cls: 'acts-cell', w: '72px', f: r => iBtn('eye', 'Xem phân tích', `aiView('tc','${r.id}')`, 'view') + (r.tt === 'CHO' ? iBtn('send' in ICON ? 'send' : 'check', 'Ghi nhận và gửi MOD-STD-03', `aiTcOk('${r.id}')`, 'edit') + iBtn('x', 'Bác bỏ đề xuất', `aiNo('tc','${r.id}')`, 'del') : '') },
-      ], xs, 'Không có đề xuất')}</div>`, 'Đề xuất được ghi nhận sẽ gửi lại MOD-STD-03 để đưa vào kế hoạch xây dựng');
+      ], xs, 'Không có đề xuất')}</div>`, 'Đề xuất được ghi nhận sẽ gửi lại MOD-STD-03 để đưa vào kế hoạch xây dựng', 'violet');
   } else {
     const xs = aiRows('dm'); const ed = tcCan('nv', 'Thêm');
-    body = aiStats([aiStat(TC().dm.length, 'Định mức trong danh mục', 'blue'), aiStat(TC().nv.filter(n => n.tt !== 'HOAN_THANH').length, 'Nhiệm vụ xây dựng đang thực hiện', 'blue'), aiStat(aiCnt('dm'), 'Đề xuất chờ xử lý', 'amber'), aiStat(A.dm.filter(x => x.tt === 'CHO' && aiDup(x)).length, 'Nghi trùng nhiệm vụ đã có', 'red')]) +
+    body = aiStats([aiStat(TC().dm.length, 'Định mức trong danh mục', 'teal', '', 'calculator', '#/dinh-muc'), aiStat(TC().nv.filter(n => n.tt !== 'HOAN_THANH').length, 'Nhiệm vụ xây dựng đang thực hiện', 'sky', '', 'layers', '#/nhiem-vu-dinh-muc'), aiStat(aiCnt('dm'), 'Đề xuất chờ xử lý', 'amber', '', 'sparkles'), aiStat(A.dm.filter(x => x.tt === 'CHO' && aiDup(x)).length, 'Nghi trùng nhiệm vụ đã có', 'red', '', 'link')]) +
       aiCard('Đề xuất định mức kinh tế – kỹ thuật còn thiếu', 'calculator', aiChips('dm', AI_ST.dm) + `<div class="tbl-wrap">${table([
         { h: 'STT', w: '50px', f: (r, i) => i + 1 },
         { h: 'Định mức còn thiếu', f: r => `<b style="font-weight:600">${esc(r.ten)}</b><div class="muted sm">${esc(r.canCu)}</div>` },
@@ -8089,10 +8195,9 @@ PAGES['bang-dieu-khien-the-che'] = p => {
         { h: 'Độ tin cậy', w: '84px', hc: 1, cls: 'num-c', f: r => aiTin(r.tin) },
         { h: 'Trạng thái', w: '160px', f: r => aiPill('dm', r.tt) + aiWho(r.xn || r.bb) },
         { h: 'Thao tác', hc: 1, cls: 'acts-cell', w: '72px', f: r => { const d = r.tt === 'CHO' && aiDup(r); return iBtn('eye', 'Xem phân tích', `aiView('dm','${r.id}')`, 'view') + (r.tt === 'CHO' && ed ? (d ? iBtn('link', 'Xác nhận trùng – gắn với ' + d.nv.ma, `aiDmMap('${r.id}')`, 'edit') + iBtn('plus', 'Không trùng – tạo nhiệm vụ xây dựng mới', `aiDmNew('${r.id}')`, 'edit') : iBtn('plus', 'Tạo nhiệm vụ xây dựng định mức', `aiDmNew('${r.id}')`, 'edit')) + iBtn('x', 'Bác bỏ đề xuất', `aiNo('dm','${r.id}')`, 'del') : ''); } },
-      ], xs, 'Không có đề xuất')}</div>`, 'Đề xuất được đối chiếu với danh sách nhiệm vụ xây dựng định mức trước khi tạo nhiệm vụ mới');
+      ], xs, 'Không có đề xuất')}</div>`, 'Đề xuất được đối chiếu với danh sách nhiệm vụ xây dựng định mức trước khi tạo nhiệm vụ mới', 'teal');
   }
-  return crumbBar(null, 'SCR-65', 'UC-TC-004') + `<div class="ph"><div class="ph-row"><div class="ph-l"><span class="ph-ic">${ic('pieChart', 22)}</span><div><h1>Bảng điều khiển theo dõi bức tranh ba tầng công cụ thể chế</h1><div class="sub">Tổng quan ba tầng công cụ thể chế và các đề xuất của công cụ phân tích về khoảng trống, xung đột pháp lý, tiêu chuẩn, quy chuẩn và định mức còn thiếu.</div></div></div><div class="acts"><button class="btn" onclick="aiRun()">${ic('refresh', 15)} Phân tích lại</button></div></div></div>` +
-    strip + src + `<div class="card" style="margin-top:16px"><div class="bd" style="padding-top:4px">${aiTabsHtml(tab)}${body}</div></div>`;
+  return crumbBar(null, 'SCR-65', 'UC-TC-004') + hero + src + aiTabsHtml(tab) + body;
 };
 function aiRun() {
   AI().runs.unshift({ at: nowISO(), ev: 'Phân tích lại toàn bộ dữ liệu theo yêu cầu của ' + me().username, kq: 'Không phát sinh đề xuất mới' });
