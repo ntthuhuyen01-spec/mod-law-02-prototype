@@ -7437,14 +7437,17 @@ function btRunView(id) {
   if (!btRunsSeen().includes(r)) return `<div class="card deny"><div class="bd"><div class="deny-ic">${ic('lock', 30)}</div><div class="deny-code">403</div><p><b>Bạn không có quyền truy cập dữ liệu này</b></p><p class="muted" style="font-size:11px">CM168</p><p><a class="btn" href="#/ba-tang">${ic('arrowLeft', 15)} Về danh sách</a></p></div></div>`;
   const q = U.btQ && U.btQ.id === id ? U.btQ : (U.btQ = { id, q: '', lv: '', fo: false }); const s = btSum(r.cells);
   const rows = r.rows.filter(a => !q.q || vbNorm(btDimName(r.tc, a)).includes(vbNorm(q.q)));
-  const cell = (a, b) => { const x = r.cells.find(y => y.a === a && y.b === b); if (!x) return '–'; if (q.lv && btLevel(x) !== q.lv) return '<span class="muted">·</span>'; const ni = btIssN(x); return `<a onclick="btCell('${r.id}','${a}','${b}')" style="display:block;cursor:pointer"><div>${btPill(x)}</div><div class="muted sm" style="margin-top:4px">VB ${tick(x.t1.length)} · TC/QC ${tick(x.t2.length)} · ĐM ${tick(x.t3.length)}</div>${ni ? `<div class="sm" style="color:var(--danger)">${ni} vấn đề chưa xử lý</div>` : ''}</a>`; };
+  const BTC = { DU: ['#f0fdf4', '#bbf7d0', '#166534'], MOT_PHAN: ['#fffbeb', '#fde68a', '#92400e'], CHUA: ['#fef2f2', '#fecaca', '#991b1b'] };
+  const chip = (l, n, c) => `<span class="bt-chip ${n ? 'on' : ''}" style="--c:${c}" title="${n ? n + ' công cụ còn hiệu lực' : 'Chưa có'}">${l} ${n || '✗'}</span>`;
+  const cell = (a, b) => { const x = r.cells.find(y => y.a === a && y.b === b); if (!x) return '–'; if (q.lv && btLevel(x) !== q.lv) return '<span class="muted">·</span>'; const ni = btIssN(x); const L = btLevel(x); const T = BTC[L] || BTC.CHUA; return `<a class="bt-cell" onclick="btCell('${r.id}','${a}','${b}')" style="background:${T[0]};border-color:${T[1]}"><div class="bt-cl" style="color:${T[2]}">${esc((BT_LV[L] || [L])[0])}</div><div class="bt-chips">${chip('VB', x.t1.length, '#2f54eb')}${chip('TC', x.t2.length, '#7c3aed')}${chip('ĐM', x.t3.length, '#0d9488')}</div>${ni ? `<div class="bt-iss">${ic('alert', 11)} ${ni} vấn đề</div>` : ''}</a>`; };
   const info = `<div class="dl" style="grid-template-columns:180px 1fr 180px 1fr">${[['Mã lần tổng hợp', `<span class="mono">${esc(r.ma)}</span>`], ['Loại kỳ · Kỳ', esc(r.loaiKy + ' · ' + r.ky)], ['Ngày chốt số liệu', fmtD(r.ngay)], ['Tiêu chí tổng hợp × phân nhóm', esc(btCritTxt(r))], ['Điều kiện lọc', esc(btFlTxt(r.f || {}))], ['Cách tổng hợp', esc(r.cach)], ['Người tổng hợp', esc(r.by) + ' · ' + fmtDT(r.at)], ['Ghi chú', esc(r.nd || '–')]].map(([l, v]) => `<div>${l}</div><div>${v}</div>`).join('')}</div>`;
   const tool = `<div class="lc-tool"><div class="qbox"><input id="btq" placeholder="Tìm theo tên ${esc(BT_DIM[r.tc].toLowerCase())}" value="${esc(q.q)}" onkeydown="if(event.key==='Enter'){U.btQ.q=this.value;render()}"><button onclick="U.btQ.q=document.getElementById('btq').value;render()">${ic('search', 15)}</button></div><button class="btn flt ${q.fo ? 'on' : ''}" onclick="U.btQ.fo=!U.btQ.fo;render()">${ic('filter', 15)} Bộ lọc</button></div>` +
     (q.fo ? fpanel(field('btqlv', 'Mức độ đầy đủ', `<select onchange="U.btQ.lv=this.value;render()"><option value="">Tất cả</option>${opts(Object.entries(BT_LV).map(([c, v]) => [c, v[0]]), q.lv)}</select>`), `U.btQ.q='';U.btQ.lv='';render()`) : '');
   return header('Kết quả tổng hợp ' + r.ma, 'SCR-67', 'UC-TC-002, 005', `Kỳ <b>${esc(r.ky)}</b> · ngày chốt ${fmtD(r.ngay)} · ${esc(btCritTxt(r))}`, `${can('BT|Xuất') ? `<button class="btn" onclick="uqPrintPreview('Bức tranh ba tầng ${r.ma}','Bức tranh ba tầng',{cond:'Kỳ: ${esc(r.ky)}; ngày chốt ${fmtD(r.ngay)}'})">In</button><button class="btn" onclick="tcExport('Bức tranh ba tầng ${r.ma}',${r.cells.length})">Kết xuất</button>` : ''}`, { banner: true, back: "go('#/ba-tang')", icon: 'layers' }) +
     `<div class="card" style="margin-bottom:16px"><div class="hd">Thông tin lần tổng hợp</div><div class="bd">${info}</div></div>
-    <div class="hm-stats" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px">${kpi('grid', 'Số ô ' + BT_DIM[r.tc].toLowerCase() + ' × ' + BT_DIM[r.pn].toLowerCase(), s.n, 'blue')}${kpi('checkCircle', 'Đầy đủ', s.DU, 'green', '', Math.round(s.DU * 100 / (s.n || 1)) + '%')}${kpi('layers', 'Một phần', s.MOT_PHAN, 'amber')}${kpi('alert', 'Chưa có', s.CHUA, 'red')}</div>
-    <div class="card"><div class="hd">${ic('grid', 16, 'txt-pri')} Mức độ đầy đủ theo ${esc(BT_DIM[r.tc].toLowerCase())} × ${esc(BT_DIM[r.pn].toLowerCase())} <span class="muted" style="font-weight:400">– bấm ô để xem chi tiết từng tầng, vấn đề chưa xử lý</span></div><div class="bd">${tool}<div class="tbl-wrap">${table([{ h: esc(BT_DIM[r.tc]), w: '170px', f: a => `<b style="font-weight:500">${esc(btDimName(r.tc, a))}</b>` }, ...r.cols.map(b => ({ h: esc(btDimName(r.pn, b)), f: a => cell(a, b) }))], rows, 'Không có dòng phù hợp')}</div><div class="muted" style="font-size:12px;margin-top:6px">✓n: số công cụ còn hiệu lực tại ngày chốt · ✗: chưa có. Đầy đủ: cả ba tầng có công cụ và không còn vấn đề chưa xử lý (khoảng trống, xung đột pháp lý; tiêu chuẩn, quy chuẩn còn thiếu; nghĩa vụ đang treo; khoảng trống thể chế đang theo dõi; định mức đang xây dựng).</div></div></div>`;
+    ${(() => { const C = { DU: '#16a34a', MOT_PHAN: '#f59e0b', CHUA: '#ef4444' }; const n = s.n || 1; const cov = (l, k, c) => { const m = r.cells.filter(x => x[k].length).length; const pc = Math.round(m * 100 / n); return `<div class="bt-cov"><div class="h"><span><i style="background:${c}"></i>${l}</span><b>${m}/${s.n} ô · ${pc}%</b></div><div class="aid-pb"><i style="width:${pc}%;background:${c}"></i></div></div>`; }; const iss = r.cells.filter(x => btIssN(x)).length;
+      return `<div class="aid-row" style="grid-template-columns:400px minmax(0,1fr);margin:-16px 0 16px"><div>${aiCard('Mức độ đầy đủ', 'pieChart', `<div style="display:flex;gap:22px;align-items:center">${aiDonut([[s.DU, C.DU], [s.MOT_PHAN, C.MOT_PHAN], [s.CHUA, C.CHUA]], 140, [s.n, 'tổng số ô'])}<div class="aid-leg"><div><i style="background:${C.DU}"></i>Đầy đủ<b>${s.DU}</b></div><div><i style="background:${C.MOT_PHAN}"></i>Một phần<b>${s.MOT_PHAN}</b></div><div><i style="background:${C.CHUA}"></i>Chưa có<b>${s.CHUA}</b></div><div style="border-top:1px solid #eef0f4;padding-top:10px">Tỷ lệ đầy đủ<b>${Math.round(s.DU * 100 / n)}%</b></div></div></div>`, '', 'green')}</div><div>${aiCard('Độ phủ theo từng tầng công cụ', 'layers', cov('Tầng 1 · Văn bản pháp luật', 't1', '#2f54eb') + cov('Tầng 2 · Tiêu chuẩn, quy chuẩn kỹ thuật', 't2', '#7c3aed') + cov('Tầng 3 · Định mức kinh tế – kỹ thuật', 't3', '#0d9488') + `<div class="bt-cov" style="margin-bottom:0"><div class="h"><span><i style="background:#dc2626"></i>Ô còn vấn đề chưa xử lý</span><b>${iss}/${s.n} ô</b></div></div>`, '', 'blue')}</div></div>`; })()}
+    <div class="card"><div class="hd">${ic('grid', 16, 'txt-pri')} Mức độ đầy đủ theo ${esc(BT_DIM[r.tc].toLowerCase())} × ${esc(BT_DIM[r.pn].toLowerCase())} <span class="muted" style="font-weight:400">– bấm ô để xem chi tiết từng tầng, vấn đề chưa xử lý</span></div><div class="bd">${tool}<div class="tbl-wrap">${table([{ h: esc(BT_DIM[r.tc]), w: '170px', f: a => `<b style="font-weight:500">${esc(btDimName(r.tc, a))}</b>` }, ...r.cols.map(b => ({ h: esc(btDimName(r.pn, b)), f: a => cell(a, b) }))], rows, 'Không có dòng phù hợp')}</div><div class="muted" style="font-size:12px;margin-top:8px">VB, TC, ĐM: số văn bản, tiêu chuẩn – quy chuẩn, định mức còn hiệu lực tại ngày chốt · ✗: chưa có. Đầy đủ: cả ba tầng có công cụ và không còn vấn đề chưa xử lý (khoảng trống, xung đột pháp lý; tiêu chuẩn, quy chuẩn còn thiếu; nghĩa vụ đang treo; khoảng trống thể chế đang theo dõi; định mức đang xây dựng).</div></div></div>`;
 }
 /* Ngăn chi tiết ô: danh sách tại ngày chốt; bộ, ngành, địa phương chỉ thấy dữ liệu do đơn vị ban hành, chủ trì. Mã bản ghi nhóm khác hiển thị dạng chữ */
 function btCell(runId, a, b) {
@@ -8043,92 +8046,95 @@ const aiStat = (n, l, tone, note, icon, href) => `<${href ? `a href="${href}"` :
 const aiStats = xs => `<div class="aid-kpis" style="grid-template-columns:repeat(${xs.length},minmax(0,1fr))">${xs.join('')}</div>`;
 const aiDonut = (parts, size, label) => { const t = parts.reduce((a, x) => a + x[0], 0) || 1; const r = 15.915; let off = 25; return `<svg viewBox="0 0 42 42" width="${size}" height="${size}" class="aid-donut"><circle cx="21" cy="21" r="${r}" fill="none" stroke="#eef1f6" stroke-width="5.2"/>${parts.map(([v, c]) => { const pc = v * 100 / t; const el = `<circle cx="21" cy="21" r="${r}" fill="none" stroke="${c}" stroke-width="5.2" stroke-dasharray="${pc} ${100 - pc}" stroke-dashoffset="${off}" stroke-linecap="butt"/>`; off -= pc; return el; }).join('')}<text x="21" y="21.5" text-anchor="middle" class="aid-dn">${label[0]}</text><text x="21" y="27" text-anchor="middle" class="aid-dl">${label[1]}</text></svg>`; };
 if (!document.getElementById('aidCss')) document.head.insertAdjacentHTML('beforeend', `<style id="aidCss">
-.aid-hero{position:relative;overflow:hidden;border-radius:18px;padding:24px 28px;color:#fff;background:linear-gradient(118deg,#5c0400 0%,#a30700 38%,#c10800 62%,#e8590c 100%);box-shadow:0 14px 34px -12px rgba(163,7,0,.55);display:flex;gap:28px;align-items:center;margin:0 0 18px}
-.aid-hero:before{content:'';position:absolute;width:340px;height:340px;border-radius:50%;right:-90px;top:-170px;background:radial-gradient(circle,rgba(255,214,102,.35),rgba(255,214,102,0) 70%)}
-.aid-hero:after{content:'';position:absolute;width:260px;height:260px;border-radius:50%;left:30%;bottom:-200px;background:rgba(255,255,255,.07)}
-.aid-hero>*{position:relative;z-index:1}
+.aid-hero{position:relative;overflow:hidden;border-radius:14px;padding:20px 24px;background:#fff;border:1px solid #edf0f5;border-left:4px solid #c10800;box-shadow:0 2px 8px -4px rgba(15,23,42,.12);display:flex;gap:24px;align-items:center;margin:0 0 16px}
 .aid-hero .aid-hl{flex:1;min-width:0}
-.aid-hero h1{color:#fff;font-size:22px;line-height:1.3;margin:0 0 6px;font-weight:700}
-.aid-hero .aid-sub{color:rgba(255,255,255,.86);font-size:13.5px;line-height:1.55;max-width:760px}
-.aid-live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(4px);padding:5px 12px;border-radius:999px;font-size:12.5px;margin-bottom:10px}
-.aid-live i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:aidPulse 1.8s infinite}
-@keyframes aidPulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-.aid-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.9)}
+.aid-hero h1{color:#1f2937;font-size:21px;line-height:1.3;margin:0 0 6px;font-weight:700}
+.aid-hero .aid-sub{color:#64748b;font-size:13.5px;line-height:1.55;max-width:780px}
+.aid-live{display:inline-flex;align-items:center;gap:8px;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:10px}
+.aid-live i{width:7px;height:7px;border-radius:50%;background:#22c55e}
+.aid-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:12.5px;color:#475569}
 .aid-meta span{display:inline-flex;align-items:center;gap:6px}
-.aid-hbtn{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#a30700;border:0;border-radius:10px;padding:9px 16px;font-weight:600;font-size:13.5px;cursor:pointer;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);margin-top:14px}
-.aid-hbtn:hover{background:#fff4ec}
-.aid-ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(#4ade80 calc(var(--p)*1%),#fbbf24 0 calc((var(--p) + var(--q))*1%),rgba(255,255,255,.18) 0)}
-.aid-ring>div{width:100px;height:100px;border-radius:50%;background:rgba(92,4,0,.92);display:grid;place-content:center;text-align:center}
-.aid-ring b{font-size:28px;line-height:1;font-weight:800}
-.aid-ring small{font-size:11px;color:rgba(255,255,255,.8);margin-top:4px;line-height:1.3}
+.aid-hbtn{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#c10800;border:1px solid #f3c7c4;border-radius:8px;padding:8px 14px;font-weight:600;font-size:13.5px;cursor:pointer;margin-top:14px}
+.aid-hbtn:hover{background:#fff1f0}
+.aid-ring{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(#16a34a calc(var(--p)*1%),#f59e0b 0 calc((var(--p) + var(--q))*1%),#eef1f6 0)}
+.aid-ring>div{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}
+.aid-ring b{font-size:24px;line-height:1;font-weight:800;color:#1f2937}
+.aid-ring small{font-size:10.5px;color:#64748b;margin-top:4px;line-height:1.3}
 .aid-kpis{display:grid;gap:14px;margin:0 0 16px}
-.aid-kpi{position:relative;overflow:hidden;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #edf0f5;border-radius:14px;padding:16px;box-shadow:0 4px 14px -8px rgba(15,23,42,.18);color:inherit;transition:transform .15s,box-shadow .15s}
-.aid-kpi:before{content:'';position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
-.aid-kpi:after{content:'';position:absolute;width:110px;height:110px;border-radius:50%;right:-40px;bottom:-50px;background:var(--c);opacity:.07}
-a.aid-kpi:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(15,23,42,.3);color:inherit}
-.aid-kic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff));box-shadow:0 6px 14px -6px var(--c)}
+.aid-kpi{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #edf0f5;border-radius:12px;padding:14px 16px;color:inherit;transition:border-color .15s}
+a.aid-kpi:hover{border-color:color-mix(in srgb,var(--c) 45%,#fff);color:inherit}
+.aid-kic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
 .aid-kv{min-width:0}
-.aid-kv b{display:block;font-size:26px;line-height:1.1;font-weight:800;color:var(--c)}
+.aid-kv b{display:block;font-size:24px;line-height:1.1;font-weight:700;color:#1f2937}
 .aid-kv span{display:block;font-size:13px;color:#334155;margin-top:3px;line-height:1.4}
 .aid-kv small{display:block;font-size:11.5px;color:#64748b;margin-top:3px;line-height:1.4}
-.aid-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:#f4f5f8;border-radius:14px;margin:0 0 16px}
-.aid-tabs a{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;color:#475569;font-weight:600;font-size:13.5px}
-.aid-tabs a:hover{background:#fff;color:#a30700}
-.aid-tabs a.on{background:linear-gradient(135deg,#c10800,#e8590c);color:#fff;box-shadow:0 6px 14px -6px rgba(193,8,0,.6)}
-.aid-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#fde68a;color:#92400e;font-size:11.5px;font-weight:700;display:inline-grid;place-items:center}
-.aid-tabs a.on .aid-badge{background:#fff;color:#c10800}
-.aid-card{border-radius:14px;margin-top:16px}
+.aid-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #e5e7eb;margin:0 0 16px}
+.aid-tabs a{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;color:#475569;font-weight:600;font-size:13.5px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.aid-tabs a:hover{color:#c10800}
+.aid-tabs a.on{color:#c10800;border-bottom-color:#c10800}
+.aid-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:700;display:inline-grid;place-items:center}
+.aid-card{border-radius:12px;margin-top:16px}
 .aid-card>.hd{font-weight:700}
-.aid-hic{width:28px;height:28px;border-radius:8px;display:inline-grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff));margin-right:4px}
+.aid-hic{width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);margin-right:4px}
 .aid-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
 .aid-chips button{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;color:#334155;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .aid-chips button span{background:#f1f5f9;border-radius:999px;padding:0 7px;font-size:11.5px;font-weight:700}
-.aid-chips button.on{background:var(--c,#c10800);border-color:var(--c,#c10800);color:#fff}
-.aid-chips button.on span{background:rgba(255,255,255,.25);color:#fff}
+.aid-chips button.on{background:#fff1f0;border-color:#f3c7c4;color:#c10800;font-weight:600}
+.aid-chips button.on span{background:#fde3e1;color:#c10800}
 .aid-row{display:grid;gap:16px;margin-top:16px}
-.aid-tier{border-radius:16px;overflow:hidden;background:#fff;border:1px solid #edf0f5;box-shadow:0 4px 14px -8px rgba(15,23,42,.18);display:flex;flex-direction:column}
-.aid-th{padding:16px 18px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));position:relative;overflow:hidden}
-.aid-th:after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;right:-30px;top:-40px;background:rgba(255,255,255,.14)}
-.aid-th .t{font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.9;display:flex;align-items:center;gap:6px}
-.aid-th .n{font-size:30px;font-weight:800;line-height:1.1;margin-top:8px}
-.aid-th .l{font-size:12.5px;opacity:.9}
-.aid-tb{padding:6px 18px 12px}
+.aid-tier{border-radius:12px;overflow:hidden;background:#fff;border:1px solid #edf0f5;border-top:3px solid var(--c1);display:flex;flex-direction:column}
+.aid-th{padding:14px 18px 10px;border-bottom:1px solid #f1f2f4}
+.aid-th .t{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--c1);font-weight:700;display:flex;align-items:center;gap:6px}
+.aid-th .n{font-size:26px;font-weight:700;line-height:1.1;margin-top:6px;color:#1f2937}
+.aid-th .l{font-size:12.5px;color:#64748b}
+.aid-tb{padding:4px 18px 10px}
 .aid-tb a,.aid-tb div.m{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #e8ebf0;color:#334155;font-size:13px}
 .aid-tb a:last-child,.aid-tb div.m:last-child{border-bottom:0}
-.aid-tb a:hover{color:#a30700}
-.aid-tb .v{margin-left:auto;font-weight:800;font-size:16px;color:var(--c1)}
-.aid-late{font-size:11px;font-weight:700;color:#b91c1c;background:#fee2e2;border-radius:999px;padding:1px 8px;white-space:nowrap}
-.aid-ok{font-size:11px;font-weight:700;color:#15803d;background:#dcfce7;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.aid-tb a:hover{color:#c10800}
+.aid-tb .v{margin-left:auto;font-weight:700;font-size:15px;color:#1f2937}
+.aid-late{font-size:11px;font-weight:600;color:#b91c1c;background:#fef2f2;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.aid-ok{font-size:11px;font-weight:600;color:#15803d;background:#f0fdf4;border-radius:999px;padding:1px 8px;white-space:nowrap}
 .aid-donut .aid-dn{font-size:8px;font-weight:800;fill:#0f172a}
 .aid-donut .aid-dl{font-size:2.6px;fill:#64748b}
 .aid-leg{display:grid;gap:10px;flex:1}
 .aid-leg div{display:flex;align-items:center;gap:10px;font-size:13px;color:#334155}
-.aid-leg i{width:12px;height:12px;border-radius:4px;flex:none}
+.aid-leg i{width:10px;height:10px;border-radius:3px;flex:none}
 .aid-leg b{margin-left:auto;font-size:15px}
-.aid-ai{position:relative;overflow:hidden;border-radius:14px;padding:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 12%,#fff),#fff 70%);border:1px solid color-mix(in srgb,var(--c) 22%,#fff);color:#1e293b;display:block}
-.aid-ai:hover{color:#1e293b;box-shadow:0 10px 22px -12px var(--c)}
+.aid-ai{border-radius:12px;padding:14px 16px;background:#fff;border:1px solid #edf0f5;color:#1e293b;display:block}
+.aid-ai:hover{color:#1e293b;border-color:color-mix(in srgb,var(--c) 40%,#fff)}
 .aid-ai .top{display:flex;align-items:center;gap:10px}
-.aid-ai .top .aid-kic{width:36px;height:36px;border-radius:10px}
-.aid-ai .n{font-size:28px;font-weight:800;color:var(--c);margin-left:auto}
+.aid-ai .top .aid-kic{width:34px;height:34px;border-radius:9px}
+.aid-ai .n{font-size:24px;font-weight:700;color:#1f2937;margin-left:auto}
 .aid-ai .l{font-weight:600;font-size:13.5px;margin-top:10px}
-.aid-pb{height:8px;border-radius:99px;background:#eef1f6;overflow:hidden;margin-top:10px;display:flex}
+.aid-pb{height:6px;border-radius:99px;background:#eef1f6;overflow:hidden;margin-top:10px;display:flex}
 .aid-pb i{display:block;height:100%}
 .aid-ai small{display:block;color:#64748b;font-size:11.5px;margin-top:6px}
-.aid-hm{width:100%;border-collapse:separate;border-spacing:5px}
+.aid-hm{width:100%;border-collapse:separate;border-spacing:4px}
 .aid-hm th{font-size:11.5px;color:#64748b;font-weight:600;text-align:center;padding:2px 4px;line-height:1.3}
 .aid-hm th.rl{text-align:left;font-size:12.5px;color:#334155;line-height:1.35;padding-right:8px}
-.aid-hm td.c{height:48px;border-radius:10px;text-align:center;font-size:11.5px;font-weight:700;color:#fff;cursor:default;transition:transform .12s}
-.aid-hm td.c:hover{transform:scale(1.06)}
+.aid-hm td.c{height:44px;border-radius:8px;text-align:center;font-size:11.5px;font-weight:600;cursor:default}
 .aid-hm td.c .d{display:flex;gap:3px;justify-content:center;margin-top:3px}
-.aid-hm td.c .d i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}
-.aid-hm td.c .d i.y{background:#fff}
+.aid-hm td.c .d i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.2}
+.aid-hm td.c .d i.y{opacity:.85}
 .aid-tl{position:relative;padding-left:22px}
-.aid-tl:before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(#c10800,#e8590c,#fbbf24)}
+.aid-tl:before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:#e5e7eb}
 .aid-tl>div{position:relative;padding:0 0 16px}
-.aid-tl>div:before{content:'';position:absolute;left:-20px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--c,#c10800)}
+.aid-tl>div:before{content:'';position:absolute;left:-19px;top:4px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #c10800}
 .aid-tl .t{font-size:11.5px;color:#64748b}
 .aid-tl .e{font-size:13px;color:#1e293b;font-weight:600;margin-top:2px}
-.aid-tl .k{display:inline-block;font-size:11.5px;color:#9a3412;background:#ffedd5;border-radius:6px;padding:1px 8px;margin-top:4px}
+.aid-tl .k{display:inline-block;font-size:11.5px;color:#475569;background:#f1f5f9;border-radius:6px;padding:1px 8px;margin-top:4px}
+#main .bt-cell{display:block;border:1px solid;border-radius:10px;padding:8px 10px;cursor:pointer;color:inherit;transition:box-shadow .15s,transform .15s}
+#main .bt-cell:hover{box-shadow:0 6px 14px -8px rgba(15,23,42,.3);transform:translateY(-1px)}
+.bt-cl{font-weight:700;font-size:12.5px}
+.bt-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.bt-chip{font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;background:#fff;color:#94a3b8;border:1px solid #e5e7eb;white-space:nowrap}
+.bt-chip.on{color:var(--c);border-color:color-mix(in srgb,var(--c) 30%,#fff);background:color-mix(in srgb,var(--c) 7%,#fff)}
+.bt-iss{font-size:11.5px;color:#b91c1c;margin-top:6px;display:flex;align-items:center;gap:4px;line-height:1.3}
+.bt-cov{margin-bottom:16px}
+.bt-cov .h{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#334155}
+.bt-cov .h span{display:inline-flex;align-items:center;gap:8px}
+.bt-cov .h i{width:10px;height:10px;border-radius:3px}
+.bt-cov .h b{font-size:13px;color:#1f2937}
 @media (max-width:1200px){.aid-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}.aid-row{grid-template-columns:1fr!important}}
 </style>`);
 
@@ -8150,13 +8156,13 @@ PAGES['bang-dieu-khien-the-che'] = p => {
     const tier = (c1, c2, icon, t, n, l, rows) => `<div class="aid-tier" style="--c1:${c1};--c2:${c2}"><div class="aid-th"><div class="t">${ic(icon, 14)} ${t}</div><div class="n">${n}</div><div class="l">${l}</div></div><div class="aid-tb">${rows.join('')}</div></div>`;
     const S = ver.s; const C = { DU: '#16a34a', MOT_PHAN: '#f59e0b', CHUA: '#ef4444' };
     const donut = aiCard('Mức độ đầy đủ ba tầng', 'pieChart', `<div style="display:flex;gap:22px;align-items:center">${aiDonut([[S.DU, C.DU], [S.MOT_PHAN, C.MOT_PHAN], [S.CHUA, C.CHUA]], 150, [S.n, 'tổng số ô'])}<div class="aid-leg"><div><i style="background:${C.DU}"></i>Đầy đủ cả ba tầng<b style="color:${C.DU}">${S.DU}</b></div><div><i style="background:${C.MOT_PHAN}"></i>Có một phần<b style="color:#d97706">${S.MOT_PHAN}</b></div><div><i style="background:${C.CHUA}"></i>Chưa có công cụ<b style="color:${C.CHUA}">${S.CHUA}</b></div><div style="border-top:1px solid #eef0f4;padding-top:10px">Tổng số ô<b>${S.n}</b></div></div></div>`, '', 'green');
-    const tiers = `<div class="aid-row" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0">${tier('#2f54eb', '#6366f1', 'fileText', 'Tầng 1 · Văn bản pháp luật', btSrc(day).t1.length, 'văn bản còn hiệu lực có lĩnh vực', [m('Đề xuất sửa đổi, bổ sung đang thực hiện', dx.length, dx.filter(i => W('dx', i)).length, '#/de-xuat-sua-doi'), m('Khoản ủy quyền chưa có văn bản quy định chi tiết', uq.length, uq.filter(i => uqWarns(i, true).some(w => w.kind === 'qua-han')).length, '#/khoan-uy-quyen'), m('Khoảng trống, xung đột pháp lý đang xử lý', kx.length, kx.filter(i => (kxWarn(i) || {}).kind === 'qua').length, '#/khoang-trong-xung-dot')])}${tier('#7c3aed', '#c026d3', 'award', 'Tầng 2 · Tiêu chuẩn, quy chuẩn', TC().std.filter(x => x.tt === 'DA_BH').length, 'tiêu chuẩn, quy chuẩn đã ban hành', [m('Nhiệm vụ xây dựng tiêu chuẩn, quy chuẩn đang thực hiện', snv.length, snv.filter(stdLate).length, '#/ba-tang/tieu-chuan'), m('Cơ quan chậm xây dựng chuẩn chi tiết', sctCq.length, sctCq.filter(c => sct.some(x => x.ct === c && stdLate(x))).length, '#/ba-tang/tieu-chuan')])}${tier('#0d9488', '#10b981', 'calculator', 'Tầng 3 · Định mức kinh tế – kỹ thuật', TC().dm.filter(x => dmEff(x)).length, 'định mức đang áp dụng', [m('Nhiệm vụ xây dựng định mức đang thực hiện', nv.length, nv.filter(i => W('nv', i)).length, '#/nhiem-vu-dinh-muc'), m('Định mức đang xây dựng', dm.length, dm.filter(x => x.han && x.han < day).length, '#/dinh-muc'), m('Nghĩa vụ tuân thủ định mức đang treo', nt.length, nt.filter(n => W('nt', n)).length, '#/nghia-vu-treo')])}</div>`;
+    const tiers = `<div class="aid-row" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0">${tier('#2f54eb', '#2f54eb', 'fileText', 'Tầng 1 · Văn bản pháp luật', btSrc(day).t1.length, 'văn bản còn hiệu lực có lĩnh vực', [m('Đề xuất sửa đổi, bổ sung đang thực hiện', dx.length, dx.filter(i => W('dx', i)).length, '#/de-xuat-sua-doi'), m('Khoản ủy quyền chưa có văn bản quy định chi tiết', uq.length, uq.filter(i => uqWarns(i, true).some(w => w.kind === 'qua-han')).length, '#/khoan-uy-quyen'), m('Khoảng trống, xung đột pháp lý đang xử lý', kx.length, kx.filter(i => (kxWarn(i) || {}).kind === 'qua').length, '#/khoang-trong-xung-dot')])}${tier('#7c3aed', '#7c3aed', 'award', 'Tầng 2 · Tiêu chuẩn, quy chuẩn', TC().std.filter(x => x.tt === 'DA_BH').length, 'tiêu chuẩn, quy chuẩn đã ban hành', [m('Nhiệm vụ xây dựng tiêu chuẩn, quy chuẩn đang thực hiện', snv.length, snv.filter(stdLate).length, '#/ba-tang/tieu-chuan'), m('Cơ quan chậm xây dựng chuẩn chi tiết', sctCq.length, sctCq.filter(c => sct.some(x => x.ct === c && stdLate(x))).length, '#/ba-tang/tieu-chuan')])}${tier('#0d9488', '#0d9488', 'calculator', 'Tầng 3 · Định mức kinh tế – kỹ thuật', TC().dm.filter(x => dmEff(x)).length, 'định mức đang áp dụng', [m('Nhiệm vụ xây dựng định mức đang thực hiện', nv.length, nv.filter(i => W('nv', i)).length, '#/nhiem-vu-dinh-muc'), m('Định mức đang xây dựng', dm.length, dm.filter(x => x.han && x.han < day).length, '#/dinh-muc'), m('Nghĩa vụ tuân thủ định mức đang treo', nt.length, nt.filter(n => W('nt', n)).length, '#/nghia-vu-treo')])}</div>`;
     const aiT = (t, k, l, tone, icon) => { const all = A[t].length || 1; const done = A[t].filter(x => !['CHO', 'BAC_BO'].includes(x.tt)).length, bb = A[t].filter(x => x.tt === 'BAC_BO').length, cho = aiCnt(t); return `<a class="aid-ai" style="--c:${AI_TONE[tone]}" href="#/bang-dieu-khien-the-che/${k}"><div class="top"><span class="aid-kic">${ic(icon, 18)}</span><span class="n">${cho}</span></div><div class="l">${esc(l)}</div><div class="aid-pb"><i style="width:${done * 100 / all}%;background:#16a34a"></i><i style="width:${bb * 100 / all}%;background:#94a3b8"></i><i style="width:${cho * 100 / all}%;background:${AI_TONE[tone]}"></i></div><small>${cho} chờ xử lý · ${done} đã xử lý · ${bb} bác bỏ</small></a>`; };
     const aiRow = aiCard('Đề xuất của công cụ phân tích chờ cán bộ xử lý', 'sparkles', `<div class="aid-row" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0">${aiT('vb', 'van-ban', 'Khoảng trống, xung đột pháp lý', 'blue', 'fileText')}${aiT('tc', 'tieu-chuan', 'Khoảng trống tiêu chuẩn, quy chuẩn kỹ thuật', 'violet', 'award')}${aiT('dm', 'dinh-muc', 'Định mức kinh tế – kỹ thuật còn thiếu', 'teal', 'calculator')}</div>`, '', 'amber');
-    const LV3 = { DU: ['#16a34a', 'Đầy đủ'], MOT_PHAN: ['#f59e0b', 'Một phần'], CHUA: ['#ef4444', 'Chưa có'] };
+    const LV3 = { DU: ['#16a34a', 'Đầy đủ', '#dcfce7', '#166534'], MOT_PHAN: ['#f59e0b', 'Một phần', '#fef3c7', '#92400e'], CHUA: ['#ef4444', 'Chưa có', '#fee2e2', '#991b1b'] };
     const cellOf = (a, b) => ver.c.cells.find(x => x.a === a && x.b === b);
-    const hm = aiCard('Bản đồ nhiệt lĩnh vực × nhóm dữ liệu', 'grid', `<div class="tbl-wrap" style="border:0"><table class="aid-hm" style="table-layout:fixed"><colgroup><col style="width:120px">${ver.c.cols.map(() => '<col>').join('')}</colgroup><thead><tr><th></th>${ver.c.cols.map(c => `<th>${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(cvn('NHOM_DL', c).replace(/^Dữ liệu /, '')))}</th>`).join('')}</tr></thead><tbody>${ver.c.rows.map(r => `<tr><th class="rl">${esc(cvn('LINH_VUC', r))}</th>${ver.c.cols.map(c => { const x = cellOf(r, c); if (!x) return '<td></td>'; const k = [x.t1, x.t2, x.t3].map(v => v.length > 0); const L = LV3[btLevel(x)] || LV3.CHUA; return `<td class="c" style="background:${L[0]}" title="${esc(cvn('LINH_VUC', r))} · ${esc(cvn('NHOM_DL', c))}: văn bản ${x.t1.length}, tiêu chuẩn ${x.t2.length}, định mức ${x.t3.length} · ${L[1]}">${L[1]}<div class="d">${k.map(y => `<i class="${y ? 'y' : ''}"></i>`).join('')}</div></td>`; }).join('')}</tr>`).join('')}</tbody></table></div><div class="aid-leg" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px">${Object.values(LV3).map(([c, l]) => `<div><i style="background:${c}"></i>${l}</div>`).join('')}<div class="muted sm" style="margin-left:auto">Chấm trắng: văn bản · tiêu chuẩn · định mức</div></div>`, '', 'rose');
-    const tl = aiCard('Nhật ký phân tích', 'history', `<div class="aid-tl">${A.runs.slice(0, 5).map((r, i) => `<div style="--c:${['#c10800', '#e8590c', '#f59e0b', '#7c3aed', '#2f54eb'][i % 5]}"><div class="t">${fmtDT(r.at)}</div><div class="e">${esc(r.ev)}</div><span class="k">${ic('sparkles', 11)} ${esc(r.kq)}</span></div>`).join('')}</div>`, '', 'violet');
+    const hm = aiCard('Bản đồ nhiệt lĩnh vực × nhóm dữ liệu', 'grid', `<div class="tbl-wrap" style="border:0"><table class="aid-hm" style="table-layout:fixed"><colgroup><col style="width:120px">${ver.c.cols.map(() => '<col>').join('')}</colgroup><thead><tr><th></th>${ver.c.cols.map(c => `<th>${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(cvn('NHOM_DL', c).replace(/^Dữ liệu /, '')))}</th>`).join('')}</tr></thead><tbody>${ver.c.rows.map(r => `<tr><th class="rl">${esc(cvn('LINH_VUC', r))}</th>${ver.c.cols.map(c => { const x = cellOf(r, c); if (!x) return '<td></td>'; const k = [x.t1, x.t2, x.t3].map(v => v.length > 0); const L = LV3[btLevel(x)] || LV3.CHUA; return `<td class="c" style="background:${L[2]};color:${L[3]}" title="${esc(cvn('LINH_VUC', r))} · ${esc(cvn('NHOM_DL', c))}: văn bản ${x.t1.length}, tiêu chuẩn ${x.t2.length}, định mức ${x.t3.length} · ${L[1]}">${L[1]}<div class="d">${k.map(y => `<i class="${y ? 'y' : ''}"></i>`).join('')}</div></td>`; }).join('')}</tr>`).join('')}</tbody></table></div><div class="aid-leg" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px">${Object.values(LV3).map(([c, l]) => `<div><i style="background:${c}"></i>${l}</div>`).join('')}<div class="muted sm" style="margin-left:auto">Chấm trắng: văn bản · tiêu chuẩn · định mức</div></div>`, '', 'rose');
+    const tl = aiCard('Nhật ký phân tích', 'history', `<div class="aid-tl">${A.runs.slice(0, 5).map((r, i) => `<div><div class="t">${fmtDT(r.at)}</div><div class="e">${esc(r.ev)}</div><span class="k">${ic('sparkles', 11)} ${esc(r.kq)}</span></div>`).join('')}</div>`, '', 'violet');
     body = tiers + `<div class="aid-row" style="grid-template-columns:380px minmax(0,1fr);margin-top:0"><div>${donut}</div><div>${aiRow}</div></div>` + `<div class="aid-row" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:0"><div>${hm}</div><div>${tl}</div></div>`;
   } else if (tab === 'van-ban') {
     const xs = aiRows('vb'); const ed = kxCan('Thêm');
