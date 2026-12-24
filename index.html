@@ -8023,8 +8023,8 @@ function aiSeed() {
 }
 function AI() { if (!D.ai) D.ai = aiSeed(); return D.ai; }
 const aiF = () => U.aiF || (U.aiF = { vb: 'CHO', tc: 'CHO', dm: 'CHO' });
-const aiDocTxt = (doc, unit) => { const d = vbDoc(doc); if (!d) return '–'; const u = unit && vbU(unit); return `<a href="#/van-ban/xem/${d.id}/thong-tin" onclick="event.stopPropagation()">${esc(d.so)}</a>${u ? ` <span class="muted">· ${esc(uPath(u))}</span>` : ''}`; };
-const aiTin = n => `<span title="Độ tin cậy của công cụ phân tích" style="font-weight:600;color:${n >= 80 ? 'var(--success,#15803d)' : n >= 65 ? '#b45309' : 'var(--muted,#64748b)'}">${n}%</span>`;
+const aiDocTxt = (doc, unit) => { const d = doc && vbDoc(doc); if (!d) return '<span class="muted">Bản đồ thể chế</span>'; const u = unit && vbU(unit); return `<a href="#/van-ban/xem/${d.id}/thong-tin" onclick="event.stopPropagation()">${esc(d.so)}</a>${u ? ` <span class="muted">· ${esc(uPath(u))}</span>` : ''}`; };
+const aiTin = n => n == null ? '<span class="muted">–</span>' : `<span title="Độ tin cậy của công cụ phân tích" style="font-weight:600;color:${n >= 80 ? 'var(--success,#15803d)' : n >= 65 ? '#b45309' : 'var(--muted,#64748b)'}">${n}%</span>`;
 const aiWho = x => x ? `<div class="muted sm">${esc(x.by)} · ${fmtDT(x.at)}</div>` : '';
 /* Đối chiếu với danh sách nhiệm vụ xây dựng định mức: cùng lĩnh vực và trùng nội dung tên (bỏ từ chung, tên lĩnh vực) */
 const AI_STOP = ['định', 'mức', 'xây', 'dựng', 'dữ', 'liệu', 'mẫu', 'và', 'các', 'của', 'cho', 'ngành', 'phục', 'vụ'];
@@ -8112,6 +8112,7 @@ a.aid-kpi:hover{border-color:color-mix(in srgb,var(--c) 45%,#fff);color:inherit}
 .aid-hm{width:100%;border-collapse:separate;border-spacing:4px}
 .aid-hm th{font-size:11.5px;color:#64748b;font-weight:600;text-align:center;padding:2px 4px;line-height:1.3}
 .aid-hm th.rl{text-align:left;font-size:12.5px;color:#334155;line-height:1.35;padding-right:8px}
+.aid-hm td.c:hover{outline:2px solid currentColor;outline-offset:-2px}
 .aid-hm td.c{height:44px;border-radius:8px;text-align:center;font-size:11.5px;font-weight:600;cursor:default}
 .aid-hm td.c .d{display:flex;gap:3px;justify-content:center;margin-top:3px}
 .aid-hm td.c .d i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.2}
@@ -8165,10 +8166,17 @@ a.aid-kpi:hover{border-color:color-mix(in srgb,var(--c) 45%,#fff);color:inherit}
 .hm-nt.un b{font-weight:600;color:#1e293b}
 .hm-nt small{font-size:11.5px;color:#64748b}
 .hm-more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:600}
-.hm-q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hm-q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .hm-q a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #edf0f5;border-radius:10px;color:#1e293b;font-size:13px}
 .hm-q a:hover{border-color:#f3c7c4;color:#c10800}
 .hm-q .aid-kic{width:32px;height:32px;border-radius:8px}
+.mp-src{display:inline-block;font-size:11px;font-weight:600;color:#1e40af;background:#dbeafe;border-radius:5px;padding:0 6px;margin:0 0 3px}
+.mp-t{border:1px solid #edf0f5;border-left:3px solid var(--c);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.mp-th{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.mp-ws{margin-top:10px;background:#f8fafc;border-radius:8px;padding:8px 10px}
+.mp-ws a{display:block;font-size:13px;color:#1e293b;padding:4px 0}
+.mp-ws a small{display:block;color:#64748b;font-size:11.5px}
+.mp-na{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px dashed #cbd5e1;border-radius:10px;padding:12px 14px;margin-top:4px;font-size:13px}
 @media (max-width:1200px){.aid-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}.aid-row{grid-template-columns:1fr!important}}
 </style>`);
 
@@ -8195,7 +8203,7 @@ PAGES['bang-dieu-khien-the-che'] = p => {
     const aiRow = aiCard('Đề xuất của công cụ phân tích chờ cán bộ xử lý', 'sparkles', `<div class="aid-row" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0">${aiT('vb', 'van-ban', 'Khoảng trống, xung đột pháp lý', 'blue', 'fileText')}${aiT('tc', 'tieu-chuan', 'Khoảng trống tiêu chuẩn, quy chuẩn kỹ thuật', 'violet', 'award')}${aiT('dm', 'dinh-muc', 'Định mức kinh tế – kỹ thuật còn thiếu', 'teal', 'calculator')}</div>`, '', 'amber');
     const LV3 = { DU: ['#16a34a', 'Đầy đủ', '#dcfce7', '#166534'], MOT_PHAN: ['#f59e0b', 'Một phần', '#fef3c7', '#92400e'], CHUA: ['#ef4444', 'Chưa có', '#fee2e2', '#991b1b'] };
     const cellOf = (a, b) => ver.c.cells.find(x => x.a === a && x.b === b);
-    const hm = aiCard('Bản đồ nhiệt lĩnh vực × nhóm dữ liệu', 'grid', `<div class="tbl-wrap" style="border:0"><table class="aid-hm" style="table-layout:fixed"><colgroup><col style="width:120px">${ver.c.cols.map(() => '<col>').join('')}</colgroup><thead><tr><th></th>${ver.c.cols.map(c => `<th>${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(cvn('NHOM_DL', c).replace(/^Dữ liệu /, '')))}</th>`).join('')}</tr></thead><tbody>${ver.c.rows.map(r => `<tr><th class="rl">${esc(cvn('LINH_VUC', r))}</th>${ver.c.cols.map(c => { const x = cellOf(r, c); if (!x) return '<td></td>'; const k = [x.t1, x.t2, x.t3].map(v => v.length > 0); const L = LV3[btLevel(x)] || LV3.CHUA; return `<td class="c" style="background:${L[2]};color:${L[3]}" title="${esc(cvn('LINH_VUC', r))} · ${esc(cvn('NHOM_DL', c))}: văn bản ${x.t1.length}, tiêu chuẩn ${x.t2.length}, định mức ${x.t3.length} · ${L[1]}">${L[1]}<div class="d">${k.map(y => `<i class="${y ? 'y' : ''}"></i>`).join('')}</div></td>`; }).join('')}</tr>`).join('')}</tbody></table></div><div class="aid-leg" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px">${Object.values(LV3).map(([c, l]) => `<div><i style="background:${c}"></i>${l}</div>`).join('')}<div class="muted sm" style="margin-left:auto">Chấm trắng: văn bản · tiêu chuẩn · định mức</div></div>`, '', 'rose');
+    const hm = aiCard('Bản đồ thể chế: lĩnh vực × nhóm dữ liệu', 'grid', `<div class="tbl-wrap" style="border:0"><table class="aid-hm" style="table-layout:fixed"><colgroup><col style="width:120px">${ver.c.cols.map(() => '<col>').join('')}</colgroup><thead><tr><th></th>${ver.c.cols.map(c => `<th>${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(cvn('NHOM_DL', c).replace(/^Dữ liệu /, '')))}</th>`).join('')}</tr></thead><tbody>${ver.c.rows.map(r => `<tr><th class="rl">${esc(cvn('LINH_VUC', r))}</th>${ver.c.cols.map(c => { const x = cellOf(r, c); if (!x) return '<td></td>'; const k = [x.t1, x.t2, x.t3].map(v => v.length > 0); const M = MAP_ST[mapState(x)]; const L = [M[3], M[0], M[1], M[2]]; return `<td class="c" onclick="aiMapCell('${r}','${c}')" style="cursor:pointer;background:${L[2]};color:${L[3]}" title="${esc(cvn('LINH_VUC', r))} · ${esc(cvn('NHOM_DL', c))}: văn bản ${x.t1.length}, tiêu chuẩn ${x.t2.length}, định mức ${x.t3.length} · ${L[1]}">${L[1]}<div class="d">${k.map(y => `<i class="${y ? 'y' : ''}"></i>`).join('')}</div></td>`; }).join('')}</tr>`).join('')}</tbody></table></div><div class="aid-leg" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px">${Object.values(MAP_ST).map(([l, , , c]) => `<div><i style="background:${c}"></i>${l}</div>`).join('')}<div class="muted sm" style="margin-left:auto">Chấm: văn bản · tiêu chuẩn · định mức</div></div>`, 'Bấm ô để xem tầng còn thiếu và đề xuất xây dựng công cụ', 'rose');
     const tl = aiCard('Nhật ký phân tích', 'history', `<div class="aid-tl">${A.runs.slice(0, 5).map((r, i) => `<div><div class="t">${fmtDT(r.at)}</div><div class="e">${esc(r.ev)}</div><span class="k">${ic('sparkles', 11)} ${esc(r.kq)}</span></div>`).join('')}</div>`, '', 'violet');
     body = tiers + `<div class="aid-row" style="grid-template-columns:380px minmax(0,1fr);margin-top:0"><div>${donut}</div><div>${aiRow}</div></div>` + `<div class="aid-row" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:0"><div>${hm}</div><div>${tl}</div></div>`;
   } else if (tab === 'van-ban') {
@@ -8216,7 +8224,7 @@ PAGES['bang-dieu-khien-the-che'] = p => {
     body = aiStats([aiStat(T.std.filter(x => x.tt === 'DA_BH').length, 'Tiêu chuẩn, quy chuẩn đã ban hành', 'violet', 'Lấy từ MOD-STD-03'), aiStat(T.stdNv.filter(x => x.tt !== 'HOAN_THANH').length, 'Nhiệm vụ xây dựng đang thực hiện', 'sky', '', 'layers'), aiStat(T.stdMiss.filter(x => !x.xong).length, 'Chuẩn còn thiếu (MOD-STD-03)', 'rose', '', 'alert'), aiStat(aiCnt('tc'), 'Đề xuất chờ ghi nhận', 'amber', '', 'sparkles')]) +
       aiCard('Đề xuất khoảng trống tiêu chuẩn, quy chuẩn kỹ thuật', 'award', aiChips('tc', AI_ST.tc) + `<div class="tbl-wrap">${table([
         { h: 'STT', w: '50px', f: (r, i) => i + 1 },
-        { h: 'Khoảng trống phát hiện', f: r => `<b style="font-weight:600">${esc(r.ten)}</b><div class="muted sm">${esc(r.canCu)}</div>` },
+        { h: 'Khoảng trống phát hiện', f: r => `${r.src === 'MAP' ? '<span class="mp-src">Từ bản đồ thể chế</span>' : ''}<b style="font-weight:600">${esc(r.ten)}</b><div class="muted sm">${esc(r.canCu)}</div>` },
         { h: 'Lĩnh vực · Nhóm dữ liệu', w: '150px', f: r => `${esc(cvn('LINH_VUC', r.lv))}<div class="muted sm">${r.nhom.map(x => esc(cvn('NHOM_DL', x))).join(', ')}</div>` },
         { h: 'Căn cứ', f: r => aiDocTxt(r.doc, r.unit) },
         { h: 'Độ tin cậy', w: '84px', hc: 1, cls: 'num-c', f: r => aiTin(r.tin) },
@@ -8228,7 +8236,7 @@ PAGES['bang-dieu-khien-the-che'] = p => {
     body = aiStats([aiStat(TC().dm.length, 'Định mức trong danh mục', 'teal', '', 'calculator', '#/dinh-muc'), aiStat(TC().nv.filter(n => n.tt !== 'HOAN_THANH').length, 'Nhiệm vụ xây dựng đang thực hiện', 'sky', '', 'layers', '#/nhiem-vu-dinh-muc'), aiStat(aiCnt('dm'), 'Đề xuất chờ xử lý', 'amber', '', 'sparkles'), aiStat(A.dm.filter(x => x.tt === 'CHO' && aiDup(x)).length, 'Nghi trùng nhiệm vụ đã có', 'red', '', 'link')]) +
       aiCard('Đề xuất định mức kinh tế – kỹ thuật còn thiếu', 'calculator', aiChips('dm', AI_ST.dm) + `<div class="tbl-wrap">${table([
         { h: 'STT', w: '50px', f: (r, i) => i + 1 },
-        { h: 'Định mức còn thiếu', f: r => `<b style="font-weight:600">${esc(r.ten)}</b><div class="muted sm">${esc(r.canCu)}</div>` },
+        { h: 'Định mức còn thiếu', f: r => `${r.src === 'MAP' ? '<span class="mp-src">Từ bản đồ thể chế</span>' : ''}<b style="font-weight:600">${esc(r.ten)}</b><div class="muted sm">${esc(r.canCu)}</div>` },
         { h: 'Lĩnh vực · Nhóm dữ liệu', w: '150px', f: r => `${esc(cvn('LINH_VUC', r.lv))}<div class="muted sm">${esc(cvn('NHOM_DL', r.nhom))}</div>` },
         { h: 'Căn cứ', f: r => aiDocTxt(r.doc, r.unit) },
         { h: 'Đối chiếu nhiệm vụ xây dựng định mức', f: r => { if (r.tt === 'DA_GAN' || r.tt === 'DA_TAO') { const n = tcIt('nv', r.nv); return n ? `<a href="#/nhiem-vu-dinh-muc/xem/${n.id}" onclick="event.stopPropagation()">${esc(n.ma)}</a> <span class="muted sm">${esc(n.ten)}</span>` : '–'; } const d = aiDup(r); return d ? `<span class="pill p-danger" style="white-space:nowrap">${ic('alert', 11)} Nghi trùng ${Math.round(d.s * 100)}%</span><div class="sm" style="margin-top:4px"><a href="#/nhiem-vu-dinh-muc/xem/${d.nv.id}" onclick="event.stopPropagation()">${esc(d.nv.ma)}</a> <span class="muted">${esc(d.nv.ten)}</span></div>` : '<span class="muted">Không có nhiệm vụ tương ứng</span>'; } },
@@ -8367,11 +8375,92 @@ function homePage() {
   const ntCard = aiCard('Thông báo mới', 'bell', notis.length ? notis.slice(0, 4).map(n => `<a class="hm-nt ${n.read ? '' : 'un'}" href="${n.href || '#/thong-bao'}"><i></i><span><b>${esc(n.text)}</b><small>${fmtDT(n.at)}</small></span></a>`).join('') + `<a class="hm-more" href="#/thong-bao">Xem tất cả thông báo ${ic('arrowRight', 14)}</a>` : '<div class="muted">Chưa có thông báo.</div>', unread ? `${unread} chưa đọc` : '', 'green');
   const quick = ALL_LEAVES().filter(l => permOk(l.node.perm)).slice(0, 8);
   const qCard = quick.length ? aiCard('Truy cập nhanh', 'grid', `<div class="hm-q">${quick.map(l => `<a href="#/${l.node.r}"><span class="aid-kic" style="--c:#c10800">${ic(l.node.i, 17)}</span><span>${esc(l.node.t)}</span></a>`).join('')}</div>`, '', 'red') : '';
-  return hero + (st.length ? aiStats(st) : '') +
-    `<div class="aid-row" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin-top:0"><div>${todoCard}${dlCard}</div><div>${ba}${ntCard}</div></div>` +
-    `<div class="aid-row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);margin-top:0"><div>${vbCard}</div><div>${qCard}</div></div>`;
+  return hero + qCard.replace('class="card aid-card"', 'class="card aid-card" style="margin-top:0;--c:#c10800"') +
+    `<div class="aid-row" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin-top:0"><div>${todoCard}${dlCard}</div><div>${ba}${ntCard}${vbCard}</div></div>`;
 }
 Object.defineProperty(PAGES, 'trang-chu', { get: () => homePage, set() {}, configurable: true });
+
+/* =====================================================================
+   Bản đồ thể chế (24/12/2026): bấm ô lĩnh vực × nhóm dữ liệu → xem tầng thiếu, công cụ, việc đang làm →
+   đề xuất xây dựng công cụ theo tầng (khoảng trống thể chế loại VBPL / gửi MOD-STD-03 / nhiệm vụ xây dựng định mức).
+   Trạng thái ô: Đầy đủ · Một phần · Chưa có · Đang xây dựng (mọi tầng thiếu đã có việc đang làm) · Không áp dụng.
+   ===================================================================== */
+function MAPD() { if (!D.aiMap) D.aiMap = { na: {} }; return D.aiMap; }
+const mapLvN = (a, b) => `${cvn('NHOM_DL', b).toLowerCase()} lĩnh vực ${cvn('LINH_VUC', a).toLowerCase()}`;
+function mapWork(a, b) {
+  const kt = TC().kt.filter(k => k.lv === a && k.nhom === b && !['DA_XL', 'TU_CHOI'].includes(k.tt));
+  const w = { t1: [], t2: [], t3: [] };
+  kt.forEach(k => w[{ VBPL: 't1', TC_QC: 't2', DINH_MUC: 't3' }[k.loai] || 't1'].push({ ma: k.ma, t: k.nd, g: 'Khoảng trống thể chế', st: TE.kt.st[k.tt][0], href: `#/khoang-trong-the-che/xem/${k.id}` }));
+  TC().stdNv.filter(x => x.lv === a && (x.nhom || []).includes(b) && x.tt !== 'HOAN_THANH').forEach(x => w.t2.push({ ma: x.ma, t: x.ten, g: 'Nhiệm vụ xây dựng tiêu chuẩn (MOD-STD-03)', st: x.gd || 'Đang thực hiện', href: '#/ba-tang/tieu-chuan' }));
+  AI().tc.filter(x => x.tt === 'DA_GUI' && x.lv === a && (x.nhom || []).includes(b)).forEach(x => w.t2.push({ ma: 'Đề xuất', t: x.ten, g: 'Đã gửi MOD-STD-03', st: 'Chờ MOD-STD-03 tiếp nhận', href: '#/bang-dieu-khien-the-che/tieu-chuan' }));
+  tcMine('nv').filter(n => (n.linhVuc || []).includes(a) && (n.nhomDl || []).includes(b) && n.tt !== 'HOAN_THANH' && !(n.kl && n.kl.loai === 'KHONG')).forEach(n => w.t3.push({ ma: n.ma, t: n.ten, g: 'Nhiệm vụ xây dựng định mức', st: TE.nv.st[n.tt][0], href: `#/nhiem-vu-dinh-muc/xem/${n.id}` }));
+  return w;
+}
+function mapState(x) {
+  const k = x.a + '|' + x.b; if (MAPD().na[k]) return 'NA';
+  const L = btLevel(x); if (L === 'DU') return 'DU';
+  const w = mapWork(x.a, x.b); const miss = ['t1', 't2', 't3'].filter(t => !x[t].length);
+  return miss.length && miss.every(t => w[t].length) ? 'DANG_XD' : L;
+}
+const MAP_ST = { DU: ['Đầy đủ', '#dcfce7', '#166534', '#16a34a'], MOT_PHAN: ['Một phần', '#fef3c7', '#92400e', '#f59e0b'], CHUA: ['Chưa có', '#fee2e2', '#991b1b', '#ef4444'], DANG_XD: ['Đang xây dựng', '#dbeafe', '#1e40af', '#3b82f6'], NA: ['Không áp dụng', '#f1f5f9', '#64748b', '#94a3b8'] };
+const MAP_T = [['t1', 'Tầng 1 · Văn bản pháp luật', '#2f54eb', 'fileText'], ['t2', 'Tầng 2 · Tiêu chuẩn, quy chuẩn kỹ thuật', '#7c3aed', 'award'], ['t3', 'Tầng 3 · Định mức kinh tế – kỹ thuật', '#0d9488', 'calculator']];
+function aiMapCell(a, b) {
+  const c = btCalc(todayISO(), 'LV', 'NH', {}); const x = c.cells.find(y => y.a === a && y.b === b); if (!x) return;
+  const st = mapState(x); const S = MAP_ST[st]; const w = mapWork(a, b); const na = MAPD().na[a + '|' + b]; const ed = can('BT|Xem');
+  const act = { t1: can('KT|Thêm') ? `<button class="btn sm pri" onclick="aiMapVb('${a}','${b}')">${ic('plus', 14)} Đề xuất khoảng trống thể chế</button>` : '', t2: `<button class="btn sm pri" onclick="aiMapTc('${a}','${b}')">${ic('plus', 14)} Ghi nhận, gửi MOD-STD-03</button>`, t3: can('NV|Thêm') ? `<button class="btn sm pri" onclick="aiMapDm('${a}','${b}')">${ic('plus', 14)} Đề xuất nhiệm vụ xây dựng định mức</button>` : '' };
+  const tier = ([k, l, col, icon]) => { const n = x[k].length; const ws = w[k]; return `<div class="mp-t" style="--c:${col}"><div class="mp-th"><span class="aid-hic" style="--c:${col}">${ic(icon, 14)}</span><b>${l}</b><span class="${n ? 'aid-ok' : 'aid-late'}" style="margin-left:auto">${n ? n + ' công cụ còn hiệu lực' : 'Chưa có'}</span></div>${ws.length ? `<div class="mp-ws"><div class="muted sm" style="margin-bottom:4px">Đang xây dựng</div>${ws.map(v => `<a href="${v.href}" onclick="closeDrawer()"><span class="mono">${esc(v.ma)}</span> ${esc(v.t)}<small>${esc(v.g)} · ${esc(v.st)}</small></a>`).join('')}</div>` : ''}${!n && !na ? `<div style="margin-top:8px">${ws.length ? `<span class="muted sm">Đã có việc đang làm, không đề xuất thêm để tránh trùng.</span>` : act[k] || '<span class="muted sm">Bạn không có quyền tạo đề xuất cho tầng này.</span>'}</div>` : ''}</div>`; };
+  const iss = btIssN(x);
+  showDrawer(`<b>${esc(cvn('LINH_VUC', a))} · ${esc(cvn('NHOM_DL', b))}</b><div class="muted sm">Bản đồ thể chế · số liệu tại ${fmtD(todayISO())}</div>`,
+    `<span class="pill" style="background:${S[1]};color:${S[2]};border:0">${S[0]}</span> <span class="muted sm">Văn bản ${x.t1.length} · Tiêu chuẩn, quy chuẩn ${x.t2.length} · Định mức ${x.t3.length}${iss ? ` · ${iss} vấn đề chưa xử lý` : ''}</span>`,
+    MAP_T.map(tier).join('') +
+    `<div class="mp-na">${na ? `<div><b>Đã đánh dấu Không áp dụng</b><div class="muted sm">${esc(na.ly)} · ${esc(na.by)} · ${fmtDT(na.at)}</div></div><button class="btn sm" onclick="aiMapNa('${a}','${b}',false)">Bỏ đánh dấu</button>` : `<div><b>Ô này không cần đủ ba tầng công cụ?</b><div class="muted sm">Đánh dấu Không áp dụng để bản đồ không báo thiếu và không sinh đề xuất.</div></div>${ed ? `<button class="btn sm" onclick="aiMapNa('${a}','${b}',true)">Đánh dấu Không áp dụng</button>` : ''}`}</div>`);
+}
+function aiMapNa(a, b, on) {
+  const k = a + '|' + b;
+  if (!on) { delete MAPD().na[k]; A_log('Bỏ đánh dấu Không áp dụng trên bản đồ thể chế', cvn('LINH_VUC', a) + ' · ' + cvn('NHOM_DL', b)); save(); toast('success', 'Đã bỏ đánh dấu', 'Ô được tính lại theo mức độ đầy đủ.'); render(); aiMapCell(a, b); return; }
+  mf('Đánh dấu Không áp dụng', [{ k: 'ly', l: 'Lý do', t: 'area', req: true, full: true, ph: 'Ví dụ: nhóm dữ liệu này không phát sinh trong lĩnh vực' }], d => {
+    MAPD().na[k] = { by: me().username, at: nowISO(), ly: d.ly }; A_log('Đánh dấu Không áp dụng trên bản đồ thể chế', cvn('LINH_VUC', a) + ' · ' + cvn('NHOM_DL', b));
+    save(); toast('success', 'Đã đánh dấu Không áp dụng', esc(cvn('LINH_VUC', a) + ' · ' + cvn('NHOM_DL', b))); render(); setTimeout(() => aiMapCell(a, b), 0);
+  }, { ok: 'Đánh dấu', info: 'Ô Không áp dụng hiển thị màu xám trên bản đồ và không tính là thiếu công cụ.' });
+}
+function aiMapVb(a, b) {
+  closeDrawer();
+  mf('Đề xuất khoảng trống thể chế – thiếu văn bản pháp luật', [
+    { k: 'o', l: 'Ô trên bản đồ', t: 'ro', full: true, def: `<b>${esc(cvn('LINH_VUC', a))} · ${esc(cvn('NHOM_DL', b))}</b> · loại công cụ thiếu: Văn bản pháp luật` },
+    { k: 'nd', l: 'Nội dung khoảng trống', t: 'area', req: true, full: true, def: `Chưa có văn bản pháp luật điều chỉnh ${mapLvN(a, b)}.` },
+    { k: 'ct', l: 'Cơ quan chủ trì', t: 'unit', req: true },
+    { k: 'han', l: 'Thời hạn dự kiến', t: 'date', req: true },
+    { k: 'ph', l: 'Cơ quan phối hợp', t: 'units', def: [] },
+    { k: 'ghiChu', l: 'Ghi chú', t: 'area', full: true, def: 'Đề xuất từ bản đồ thể chế.' },
+  ], d => {
+    if (d.han < todayISO()) return [['han', 'Thời hạn dự kiến không được trước ngày hiện tại']];
+    if ((d.ph || []).includes(d.ct)) return [['ph', 'Cơ quan phối hợp không trùng cơ quan chủ trì']];
+    const run = TC().runs.filter(r => r.tc === 'LV' && r.pn === 'NH').sort((p, q) => q.ngay.localeCompare(p.ngay))[0];
+    const at = nowISO(); const it = { id: tcId('kt'), ma: tcMa('kt'), cb: '', ghiChu: d.ghiChu || '', cc: '', run: run ? run.id : '', o: a + '|' + b, loai: 'VBPL', lv: a, nhom: b, nd: d.nd, ct: d.ct, ph: d.ph || [], han: d.han, tt: 'MOI', src: 'MAP', created: at, createdBy: me().username, updated: at, updatedBy: me().username };
+    TC().kt.push(it); tcAct('kt', it, 'tt', { from: '', to: 'MOI', nd: 'Đề xuất từ bản đồ thể chế' }); tcLog('kt', it, 'Thêm mới', [['Loại công cụ thiếu', '–', KT_CC.VBPL], ['Nguồn', '–', 'Bản đồ thể chế']]);
+    save(); toast('success', 'Đã tạo khoảng trống thể chế', `Đã tạo <a href="#/khoang-trong-the-che/xem/${it.id}">${esc(it.ma)}</a> ở trạng thái Mới xác định trong Danh mục khoảng trống thể chế.`, 'CM161'); render();
+  }, { ok: 'Lưu đề xuất', size: 'lg', info: 'Khoảng trống thể chế được tạo ở trạng thái Mới xác định, sau đó trình phê duyệt, phát hành và giao nhiệm vụ xây dựng văn bản theo quy trình của menu Khoảng trống thể chế.' });
+}
+function aiMapTc(a, b) {
+  closeDrawer();
+  mf('Ghi nhận thiếu tiêu chuẩn, quy chuẩn và gửi MOD-STD-03', [
+    { k: 'o', l: 'Ô trên bản đồ', t: 'ro', full: true, def: `<b>${esc(cvn('LINH_VUC', a))} · ${esc(cvn('NHOM_DL', b))}</b>` },
+    { k: 'ten', l: 'Tiêu chuẩn, quy chuẩn cần xây dựng', t: 'text', req: true, def: `Tiêu chuẩn kỹ thuật về ${mapLvN(a, b)}` },
+    { k: 'nd', l: 'Nội dung ghi nhận', t: 'area', req: true, full: true, def: 'Đề nghị bổ sung vào kế hoạch xây dựng tiêu chuẩn, quy chuẩn kỹ thuật.' },
+    { k: 'ct', l: 'Cơ quan đề xuất chủ trì xây dựng', t: 'unit', req: true },
+    { k: 'mu', l: 'Mức ưu tiên', t: 'sel', req: true, opts: () => [['Cao', 'Cao'], ['Trung bình', 'Trung bình'], ['Thấp', 'Thấp']], def: 'Trung bình' },
+  ], d => {
+    const at = nowISO(); AI().tc.unshift({ id: 'atm' + Date.now(), ten: d.ten, lv: a, nhom: [b], doc: '', unit: '', tin: null, ngay: at, canCu: `Bản đồ thể chế: ô ${cvn('LINH_VUC', a)} · ${cvn('NHOM_DL', b)} chưa có tiêu chuẩn, quy chuẩn kỹ thuật.`, tt: 'DA_GUI', src: 'MAP', gn: { by: me().username, at, nd: d.nd, ct: d.ct, mu: d.mu } });
+    A_log('Gửi đề xuất thiếu tiêu chuẩn, quy chuẩn từ bản đồ thể chế sang MOD-STD-03', d.ten);
+    save(); toast('success', 'Đã gửi MOD-STD-03', 'Đề xuất đã được ghi nhận và gửi sang phân hệ quản lý tiêu chuẩn, quy chuẩn kỹ thuật (MOD-STD-03).'); render();
+  }, { ok: 'Ghi nhận và gửi', size: 'lg', info: 'Hệ thống gửi đề xuất sang MOD-STD-03 qua kết nối tích hợp; ô được tính Đang xây dựng ở tầng tiêu chuẩn.' });
+}
+function aiMapDm(a, b) {
+  closeDrawer();
+  const r = { id: 'adm' + Date.now(), ten: `Định mức cho ${mapLvN(a, b)}`, lv: a, nhom: b, doc: '', unit: '', tin: null, ngay: nowISO(), canCu: `Bản đồ thể chế: ô ${cvn('LINH_VUC', a)} · ${cvn('NHOM_DL', b)} chưa có định mức kinh tế – kỹ thuật.`, tt: 'CHO', src: 'MAP' };
+  AI().dm.unshift(r); save();
+  if (aiDup(r)) aiDmMap(r.id); else aiDmNew(r.id);
+}
 
 </script>
 <script>
