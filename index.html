@@ -8215,7 +8215,6 @@ PAGES['bang-dieu-khien-the-che'] = p => {
         { h: 'Nội dung phát hiện', f: r => `<b style="font-weight:600">${esc(r.ten)}</b><div class="muted sm" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(r.mota)}</div>` },
         { h: 'Điều khoản liên quan', f: r => r.dks.map(x => `<div>${aiDocTxt(x.doc, x.unit)}</div>`).join('') },
         { h: 'Phát hiện từ', w: '150px', f: r => `${esc(r.nguon)}<div class="muted sm">${fmtDT(r.ngay)}</div>` },
-        { h: 'Độ tin cậy', w: '84px', hc: 1, cls: 'num-c', f: r => aiTin(r.tin) },
         { h: 'Trạng thái', w: '150px', f: r => aiPill('vb', r.tt) + (r.tt === 'DA_XN' && r.kx ? `<div class="sm" style="margin-top:4px">→ <a href="#/khoang-trong-xung-dot/xem/${r.kx}" onclick="event.stopPropagation()">${esc((KX().items.find(k => k.id === r.kx) || {}).ma || '')}</a></div>` : '') + aiWho(r.xn || r.bb) },
         { h: 'Thao tác', hc: 1, cls: 'acts-cell', w: '72px', f: r => iBtn('eye', 'Xem phân tích', `aiView('vb','${r.id}')`, 'view') + (r.tt === 'CHO' && ed ? iBtn('checkCircle' in ICON ? 'checkCircle' : 'check', 'Xác nhận và thêm vào danh mục khoảng trống, xung đột', `aiVbOk('${r.id}')`, 'edit') + iBtn('x', 'Bác bỏ đề xuất', `aiNo('vb','${r.id}')`, 'del') : '') },
       ], xs, 'Không có đề xuất')}</div>`, 'Xác nhận đề xuất đúng sẽ mở biểu mẫu thêm nhanh; lưu sẽ đưa vào danh mục khoảng trống và xung đột pháp lý', 'blue');
@@ -8227,7 +8226,6 @@ PAGES['bang-dieu-khien-the-che'] = p => {
         { h: 'Khoảng trống phát hiện', f: r => `${r.src === 'MAP' ? '<span class="mp-src">Từ bản đồ thể chế</span>' : ''}<b style="font-weight:600">${esc(r.ten)}</b><div class="muted sm">${esc(r.canCu)}</div>` },
         { h: 'Lĩnh vực · Nhóm dữ liệu', w: '150px', f: r => `${esc(cvn('LINH_VUC', r.lv))}<div class="muted sm">${r.nhom.map(x => esc(cvn('NHOM_DL', x))).join(', ')}</div>` },
         { h: 'Căn cứ', f: r => aiDocTxt(r.doc, r.unit) },
-        { h: 'Độ tin cậy', w: '84px', hc: 1, cls: 'num-c', f: r => aiTin(r.tin) },
         { h: 'Trạng thái', w: '170px', f: r => aiPill('tc', r.tt) + aiWho(r.gn || r.bb) },
         { h: 'Thao tác', hc: 1, cls: 'acts-cell', w: '72px', f: r => iBtn('eye', 'Xem phân tích', `aiView('tc','${r.id}')`, 'view') + (r.tt === 'CHO' ? iBtn('send' in ICON ? 'send' : 'check', 'Ghi nhận và gửi MOD-STD-03', `aiTcOk('${r.id}')`, 'edit') + iBtn('x', 'Bác bỏ đề xuất', `aiNo('tc','${r.id}')`, 'del') : '') },
       ], xs, 'Không có đề xuất')}</div>`, 'Đề xuất được ghi nhận sẽ gửi lại MOD-STD-03 để đưa vào kế hoạch xây dựng', 'violet');
@@ -8239,8 +8237,7 @@ PAGES['bang-dieu-khien-the-che'] = p => {
         { h: 'Định mức còn thiếu', f: r => `${r.src === 'MAP' ? '<span class="mp-src">Từ bản đồ thể chế</span>' : ''}<b style="font-weight:600">${esc(r.ten)}</b><div class="muted sm">${esc(r.canCu)}</div>` },
         { h: 'Lĩnh vực · Nhóm dữ liệu', w: '150px', f: r => `${esc(cvn('LINH_VUC', r.lv))}<div class="muted sm">${esc(cvn('NHOM_DL', r.nhom))}</div>` },
         { h: 'Căn cứ', f: r => aiDocTxt(r.doc, r.unit) },
-        { h: 'Đối chiếu nhiệm vụ xây dựng định mức', f: r => { if (r.tt === 'DA_GAN' || r.tt === 'DA_TAO') { const n = tcIt('nv', r.nv); return n ? `<a href="#/nhiem-vu-dinh-muc/xem/${n.id}" onclick="event.stopPropagation()">${esc(n.ma)}</a> <span class="muted sm">${esc(n.ten)}</span>` : '–'; } const d = aiDup(r); return d ? `<span class="pill p-danger" style="white-space:nowrap">${ic('alert', 11)} Nghi trùng ${Math.round(d.s * 100)}%</span><div class="sm" style="margin-top:4px"><a href="#/nhiem-vu-dinh-muc/xem/${d.nv.id}" onclick="event.stopPropagation()">${esc(d.nv.ma)}</a> <span class="muted">${esc(d.nv.ten)}</span></div>` : '<span class="muted">Không có nhiệm vụ tương ứng</span>'; } },
-        { h: 'Độ tin cậy', w: '84px', hc: 1, cls: 'num-c', f: r => aiTin(r.tin) },
+        { h: 'Đối chiếu nhiệm vụ xây dựng định mức', f: r => { if (r.tt === 'DA_GAN' || r.tt === 'DA_TAO') { const n = tcIt('nv', r.nv); return n ? `<a href="#/nhiem-vu-dinh-muc/xem/${n.id}" onclick="event.stopPropagation()">${esc(n.ma)}</a> <span class="muted sm">${esc(n.ten)}</span>` : '–'; } const d = aiDup(r); return d ? `<span class="pill p-danger" style="white-space:nowrap">${ic('alert', 11)} Nghi trùng</span><div class="sm" style="margin-top:4px"><a href="#/nhiem-vu-dinh-muc/xem/${d.nv.id}" onclick="event.stopPropagation()">${esc(d.nv.ma)}</a> <span class="muted">${esc(d.nv.ten)}</span></div>` : '<span class="muted">Không có nhiệm vụ tương ứng</span>'; } },
         { h: 'Trạng thái', w: '160px', f: r => aiPill('dm', r.tt) + aiWho(r.xn || r.bb) },
         { h: 'Thao tác', hc: 1, cls: 'acts-cell', w: '72px', f: r => { const d = r.tt === 'CHO' && aiDup(r); return iBtn('eye', 'Xem phân tích', `aiView('dm','${r.id}')`, 'view') + (r.tt === 'CHO' && ed ? (d ? iBtn('link', 'Xác nhận trùng – gắn với ' + d.nv.ma, `aiDmMap('${r.id}')`, 'edit') + iBtn('plus', 'Không trùng – tạo nhiệm vụ xây dựng mới', `aiDmNew('${r.id}')`, 'edit') : iBtn('plus', 'Tạo nhiệm vụ xây dựng định mức', `aiDmNew('${r.id}')`, 'edit')) + iBtn('x', 'Bác bỏ đề xuất', `aiNo('dm','${r.id}')`, 'del') : ''); } },
       ], xs, 'Không có đề xuất')}</div>`, 'Đề xuất được đối chiếu với danh sách nhiệm vụ xây dựng định mức trước khi tạo nhiệm vụ mới', 'teal');
@@ -8258,7 +8255,7 @@ function aiView(t, id) {
   const ex = dks.map(x => { const u = x.unit && vbU(x.unit); const d = vbDoc(x.doc); return `<div class="card" style="margin-top:10px;box-shadow:none"><div class="bd"><div><b>${d ? esc(d.so) : ''}</b>${u ? ' · ' + esc(uPath(u)) : ''}${x.vt ? ' ' + pill(VT_NAME[x.vt], x.vt === 'DL' ? 'info' : 'neutral') : ''}</div><div class="muted" style="margin-top:6px">${esc((u && (u.nd || u.title)) || (d && d.ten) || '')}</div></div></div>`; }).join('');
   showModal('Kết quả phân tích của công cụ', kv([
     ['Nội dung phát hiện', `<b>${esc(r.ten)}</b>`], ...(t === 'vb' ? [['Loại', kxPillC('LOAI_KX', r.loai, 1)], ['Mô tả', esc(r.mota)]] : [['Lĩnh vực', esc(cvn('LINH_VUC', r.lv))]]),
-    ['Căn cứ phân tích', esc(r.canCu)], ['Độ tin cậy', aiTin(r.tin)], ['Thời điểm phát hiện', fmtDT(r.ngay)], ['Trạng thái', aiPill(t, r.tt)], ...(r.bb ? [['Lý do bác bỏ', esc(r.bb.ly)]] : []), ...(r.gn ? [['Nội dung ghi nhận', esc(r.gn.nd)]] : []),
+    ['Căn cứ phân tích', esc(r.canCu)], ['Thời điểm phát hiện', fmtDT(r.ngay)], ['Trạng thái', aiPill(t, r.tt)], ...(r.bb ? [['Lý do bác bỏ', esc(r.bb.ly)]] : []), ...(r.gn ? [['Nội dung ghi nhận', esc(r.gn.nd)]] : []),
   ]) + `<div class="dinfo-h">Đoạn nội dung được bóc tách</div>${ex}`, `<button class="btn" onclick="closeModal()">Đóng</button>`, 'lg');
 }
 function aiNo(t, id) {
@@ -8279,7 +8276,7 @@ function aiVbOk(id) {
     { k: 'nhom', l: 'Nhóm nội dung QLNN', t: 'sel', req: true, opts: cvOpts('NHOM_ND_QLNN'), def: r.nhom },
     { k: 'linhVuc', l: 'Lĩnh vực', t: 'multi', opts: cvOpts('LINH_VUC'), def: r.lv.filter(v => catVals('LINH_VUC').some(c => c.code === v)) },
     { k: 'ph', l: 'Cơ quan phối hợp', t: 'units', def: [] },
-    { k: 'ghiChu', l: 'Ghi chú', t: 'area', full: true, def: 'Tạo từ đề xuất của công cụ phân tích (độ tin cậy ' + r.tin + '%).' },
+    { k: 'ghiChu', l: 'Ghi chú', t: 'area', full: true, def: r.src === 'MAP' ? 'Tạo từ đề xuất trên bản đồ thể chế.' : 'Tạo từ đề xuất của công cụ phân tích.' },
   ], d => {
     if (d.loai === 'XUNG_DOT' && !(r.dks.some(x => x.vt === 'DL') && r.dks.some(x => x.vt === 'CN'))) return [['loai', 'Xung đột pháp lý cần ít nhất một điều khoản pháp luật về dữ liệu và một điều khoản pháp luật chuyên ngành']];
     const at = nowD().toISOString(); const p = 'KX-' + TODAY.getFullYear() + '-'; const n = KX().items.filter(x => x.ma.startsWith(p)).reduce((a, x) => Math.max(a, +x.ma.slice(p.length) || 0), 0) + 1;
@@ -8324,7 +8321,7 @@ function aiDmNew(id) {
     { k: 'ct', l: 'Cơ quan chủ trì', t: 'unit', req: true },
     { k: 'ph', l: 'Cơ quan phối hợp', t: 'units', def: [] },
     { k: 'han', l: 'Thời hạn ban hành', t: 'date', req: true },
-    { k: 'ghiChu', l: 'Ghi chú', t: 'area', full: true, def: 'Tạo từ đề xuất của công cụ phân tích (độ tin cậy ' + r.tin + '%).' },
+    { k: 'ghiChu', l: 'Ghi chú', t: 'area', full: true, def: r.src === 'MAP' ? 'Tạo từ đề xuất trên bản đồ thể chế.' : 'Tạo từ đề xuất của công cụ phân tích.' },
   ], d => {
     if (d.han && d.han < todayISO()) return [['han', 'Thời hạn ban hành phải từ ngày hiện tại trở đi']];
     const at = nowISO(); const it = { id: tcId('nv'), ma: tcMa('nv'), ghiChu: d.ghiChu || '', ccNguon: 'DM', ccSo: '', ccNgay: '', ccCq: '', ccTep: '', ten: d.ten, phamVi: d.phamVi, nhomDl: d.nhomDl, linhVuc: d.linhVuc, canCu: d.canCu, ct: d.ct, ph: d.ph || [], han: d.han, dmCan: [{ ten: r.ten.replace(/ \(mẫu\)$/, ''), linhVuc: r.lv, nhomDl: r.nhom, ghiChu: '' }], tt: 'MOI', created: at, createdBy: me().username, updated: at, updatedBy: me().username };
