@@ -8135,6 +8135,40 @@ a.aid-kpi:hover{border-color:color-mix(in srgb,var(--c) 45%,#fff);color:inherit}
 .bt-cov .h span{display:inline-flex;align-items:center;gap:8px}
 .bt-cov .h i{width:10px;height:10px;border-radius:3px}
 .bt-cov .h b{font-size:13px;color:#1f2937}
+#main .hm-av{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff1f0;color:#c10800;font-weight:700;font-size:19px;border:1px solid #fde3e1}
+.hm-role{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600}
+.hm-date{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:12px;background:#f8fafc;border:1px solid #edf0f5}
+.hm-date b{font-size:32px;font-weight:800;color:#c10800;line-height:1}
+.hm-date span{font-size:12.5px;color:#475569;line-height:1.4}
+.hm-todo a{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid #f1f2f4;color:#1e293b}
+.hm-todo a:last-child{border-bottom:0}
+.hm-todo a:hover{background:#fafafa;color:#c10800}
+.hm-todo .aid-kic{width:34px;height:34px;border-radius:9px}
+.hm-todo .l{flex:1;font-size:13.5px}
+.hm-todo b{font-size:18px;color:var(--c);min-width:28px;text-align:right}
+.hm-todo svg:last-child{color:#94a3b8}
+.hm-dl{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed #e8ebf0;color:#1e293b}
+.hm-dl:last-of-type{border-bottom:0}
+.hm-dl:hover{color:#c10800}
+.hm-day{flex:none;width:58px;text-align:center;border-radius:10px;padding:6px 0;background:#fffbeb;color:#b45309}
+.hm-day.late{background:#fef2f2;color:#b91c1c}
+.hm-day.blue{background:#eff6ff;color:#1d4ed8}
+.hm-day b{display:block;font-size:18px;line-height:1.1}
+.hm-day small{font-size:10.5px}
+.hm-dt{min-width:0;display:flex;flex-direction:column}
+.hm-dt b{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-dt small{font-size:11.5px;color:#64748b;margin-top:2px}
+.hm-nt{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #e8ebf0;color:#334155}
+.hm-nt i{flex:none;width:8px;height:8px;border-radius:50%;background:#e2e8f0;margin-top:6px}
+.hm-nt.un i{background:#16a34a}
+.hm-nt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;font-size:13px;line-height:1.45}
+.hm-nt.un b{font-weight:600;color:#1e293b}
+.hm-nt small{font-size:11.5px;color:#64748b}
+.hm-more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:600}
+.hm-q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hm-q a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #edf0f5;border-radius:10px;color:#1e293b;font-size:13px}
+.hm-q a:hover{border-color:#f3c7c4;color:#c10800}
+.hm-q .aid-kic{width:32px;height:32px;border-radius:8px}
 @media (max-width:1200px){.aid-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}.aid-row{grid-template-columns:1fr!important}}
 </style>`);
 
@@ -8291,6 +8325,53 @@ function aiDmNew(id) {
     save(); toast('success', 'Đã tạo nhiệm vụ', `Đã tạo nhiệm vụ <a href="#/nhiem-vu-dinh-muc/xem/${it.id}">${esc(it.ma)}</a> trong Danh sách nhiệm vụ xây dựng định mức.`, 'CM161'); render();
   }, { ok: 'Lưu và tạo nhiệm vụ', size: 'lg', info: 'Thông tin đã được công cụ phân tích điền sẵn. Lưu sẽ tạo nhiệm vụ ở trạng thái Tạo mới trong menu Danh sách nhiệm vụ xây dựng định mức.' });
 }
+
+/* =====================================================================
+   Trang chủ (24/12/2026): lời chào · việc cần làm · số liệu nền tảng · mức độ đầy đủ ba tầng ·
+   hạn sắp tới · văn bản sắp có hiệu lực · thông báo · truy cập nhanh. Mỗi khối theo quyền xem.
+   ===================================================================== */
+function homePage() {
+  const m = me(); const vr = validRoles(m); const day = todayISO();
+  const last = D.accessLogs.filter(l => l.user === m.username && /^Đăng nhập/.test(l.act) && l.ok)[1];
+  const DOW = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  const notis = myNotis(); const unread = notis.filter(n => !n.read).length;
+  const TK = [['dx', 'DX'], ['nv', 'NV'], ['kt', 'KT'], ['nt', 'NT']].filter(([, g]) => can(g + '|Xem'));
+  /* hạn sắp tới, quá hạn */
+  const dl = [];
+  TK.forEach(([k]) => tcMine(k).forEach(it => tcWarns(k, it).filter(w => ['qua-han', 'sap-han'].includes(w.kind)).forEach(w => dl.push({ k: w.kind, n: w.n, date: w.date, t: strip(it[TE[k].title] || ''), ma: it.ma, g: TE[k].name, href: `#/${TE[k].r}/xem/${it.id}` }))));
+  if (can('UQ|Xem')) uqMine().filter(i => i.theoDoi && i.tt !== 'DA_CO').forEach(it => uqWarns(it).filter(w => ['qua-han', 'sap-han'].includes(w.kind)).forEach(w => dl.push({ k: w.kind, n: w.n, date: w.date, t: it.nd, ma: it.ma, g: 'khoản được ủy quyền', href: `#/khoan-uy-quyen/xem/${it.id}` })));
+  const late = dl.filter(x => x.k === 'qua-han'), soon = dl.filter(x => x.k === 'sap-han').sort((a, b) => a.n - b.n);
+  /* việc cần làm */
+  const todo = [];
+  if (can('BT|Xem')) { const n = aiCnt('vb') + aiCnt('tc') + aiCnt('dm'); if (n) todo.push(['sparkles', 'amber', n, 'Đề xuất của công cụ phân tích chờ xác nhận', '#/bang-dieu-khien-the-che']); }
+  if (can('KX|Xem')) { const xs = kxMine(); const a = xs.filter(i => ['MOI', 'DA_DC'].includes(i.tt)).length, b = xs.filter(i => i.tt === 'DA_KL').length; if (a) todo.push(['fileSearch', 'blue', a, 'Khoảng trống, xung đột pháp lý chưa có kết luận', '#/khoang-trong-xung-dot']); if (b) todo.push(['users', 'blue', b, 'Khoảng trống, xung đột pháp lý chờ phân công xử lý', '#/khoang-trong-xung-dot/xu-ly']); }
+  if (late.length) todo.push(['alert', 'red', late.length, 'Việc đã quá hạn (đề xuất, nhiệm vụ, khoảng trống, ủy quyền)', '#home-dl']);
+  if (soon.length) todo.push(['clock', 'amber', soon.length, 'Việc sắp đến hạn trong 30 ngày', '#home-dl']);
+  if (unread) todo.push(['bell', 'green', unread, 'Thông báo chưa đọc', '#/thong-bao']);
+  /* số liệu nền tảng */
+  const st = [];
+  if (can('VB|Xem')) st.push(aiStat(VB().docs.filter(d => d.hl === 'CON_HL').length, 'Văn bản còn hiệu lực', 'blue', `Tổng ${VB().docs.length} văn bản pháp luật về dữ liệu`, 'fileText', '#/van-ban'));
+  if (can('UQ|Xem')) { const xs = uqMine().filter(i => i.theoDoi); st.push(aiStat(xs.filter(i => i.tt !== 'DA_CO').length, 'Khoản ủy quyền chưa có văn bản quy định chi tiết', 'violet', `${xs.length} khoản đang theo dõi`, 'checkCircle', '#/khoan-uy-quyen')); }
+  if (can('KX|Xem')) { const xs = kxMine(); st.push(aiStat(xs.filter(i => !['DA_XL', 'KHONG_XL'].includes(i.tt)).length, 'Khoảng trống, xung đột pháp lý đang xử lý', 'rose', `${xs.length} bản ghi`, 'layers', '#/khoang-trong-xung-dot')); }
+  if (can('NV|Xem')) st.push(aiStat(tcMine('nv').filter(i => i.tt !== 'HOAN_THANH').length, 'Nhiệm vụ xây dựng định mức đang thực hiện', 'teal', `${TC().dm.length} định mức trong danh mục`, 'calculator', '#/nhiem-vu-dinh-muc'));
+  st.push(aiStat(TC().std.filter(x => x.tt === 'DA_BH').length, 'Tiêu chuẩn, quy chuẩn kỹ thuật đã ban hành', 'sky', 'Lấy từ MOD-STD-03', 'award', '#/ba-tang/tieu-chuan'));
+  const hero = `<div class="aid-hero" style="align-items:center"><span class="hm-av">${esc(initials(m))}</span><div class="aid-hl"><div class="muted" style="font-size:13px">Xin chào,</div><h1 style="margin:2px 0 6px">${esc(fullName(m))}</h1><div class="aid-meta" style="margin-top:0">${vr.map(r => `<span class="hm-role">${esc(r.name)}</span>`).join('')}<span>${ic('building', 14)} ${esc(unitName(m.unit))}</span>${last ? `<span>${ic('clock', 14)} Lần đăng nhập trước: ${fmtDT(last.at)}</span>` : ''}</div></div><div class="hm-date"><b>${TODAY.getDate()}</b><span>${DOW[TODAY.getDay()]}<br>tháng ${TODAY.getMonth() + 1}/${TODAY.getFullYear()}</span></div></div>`;
+  const todoCard = aiCard('Việc cần làm của tôi', 'checkCircle', todo.length ? `<div class="hm-todo">${todo.map(([i, tone, n, l, h]) => `<a href="${h}" ${h === '#home-dl' ? `onclick="event.preventDefault();document.getElementById('home-dl').scrollIntoView({behavior:'smooth'})"` : ''} style="--c:${AI_TONE[tone]}"><span class="aid-kic">${ic(i, 17)}</span><span class="l">${esc(l)}</span><b>${n}</b>${ic('arrowRight', 15)}</a>`).join('')}</div>` : `<div class="muted" style="padding:12px 0">Không có việc cần xử lý. </div>`, `${todo.reduce((a, x) => a + x[2], 0)} việc`, 'red');
+  let ba = '';
+  if (can('BT|Xem')) { const c = btCalc(day, 'LV', 'NH', {}); const S = btSum(c.cells); const n = S.n || 1; const cov = (l, k, col) => { const x = c.cells.filter(y => y[k].length).length; const pc = Math.round(x * 100 / n); return `<div class="bt-cov" style="margin-bottom:12px"><div class="h"><span><i style="background:${col}"></i>${l}</span><b>${pc}%</b></div><div class="aid-pb"><i style="width:${pc}%;background:${col}"></i></div></div>`; };
+    ba = aiCard('Bức tranh ba tầng công cụ thể chế', 'pieChart', `<div style="display:flex;gap:18px;align-items:center;margin-bottom:14px">${aiDonut([[S.DU, '#16a34a'], [S.MOT_PHAN, '#f59e0b'], [S.CHUA, '#ef4444']], 108, [S.n, 'tổng số ô']) }<div class="aid-leg"><div><i style="background:#16a34a"></i>Đầy đủ<b>${S.DU}</b></div><div><i style="background:#f59e0b"></i>Một phần<b>${S.MOT_PHAN}</b></div><div><i style="background:#ef4444"></i>Chưa có<b>${S.CHUA}</b></div></div></div>${cov('Văn bản pháp luật', 't1', '#2f54eb')}${cov('Tiêu chuẩn, quy chuẩn', 't2', '#7c3aed')}${cov('Định mức kinh tế – kỹ thuật', 't3', '#0d9488')}<a class="hm-more" href="#/bang-dieu-khien-the-che">Mở bảng điều khiển ${ic('arrowRight', 14)}</a>`, '', 'green'); }
+  const dlRow = x => `<a class="hm-dl" href="${x.href}"><span class="hm-day ${x.k === 'qua-han' ? 'late' : ''}"><b>${x.k === 'qua-han' ? Math.abs(x.n) : x.n}</b><small>${x.k === 'qua-han' ? 'ngày trễ' : 'ngày nữa'}</small></span><span class="hm-dt"><b>${esc(x.t)}</b><small>${esc(x.ma)} · ${esc(x.g.charAt(0).toUpperCase() + x.g.slice(1))} · hạn ${fmtD(x.date)}</small></span></a>`;
+  const dlCard = `<div id="home-dl">${aiCard('Hạn xử lý', 'calendar', dl.length ? late.concat(soon).slice(0, 7).map(dlRow).join('') + (dl.length > 7 ? `<div class="muted sm" style="margin-top:8px">Còn ${dl.length - 7} việc khác</div>` : '') : '<div class="muted">Không có việc quá hạn hoặc sắp đến hạn.</div>', `<span class="aid-late">${late.length} quá hạn</span> <span class="aid-ok" style="background:#fffbeb;color:#b45309">${soon.length} sắp đến hạn</span>`, 'amber')}</div>`;
+  const hl = can('VB|Xem') ? VB().docs.filter(d => d.ngayHL && d.ngayHL > day).sort((a, b) => a.ngayHL.localeCompare(b.ngayHL)).slice(0, 5) : [];
+  const vbCard = can('VB|Xem') ? aiCard('Văn bản sắp có hiệu lực', 'fileText', hl.length ? hl.map(d => { const n = Math.round((new Date(d.ngayHL) - new Date(day)) / 864e5); return `<a class="hm-dl" href="#/van-ban/xem/${d.id}/thong-tin"><span class="hm-day blue"><b>${n}</b><small>ngày nữa</small></span><span class="hm-dt"><b>${esc(d.ten)}</b><small>${esc(d.so)} · có hiệu lực ${fmtD(d.ngayHL)}</small></span></a>`; }).join('') : '<div class="muted">Không có văn bản sắp có hiệu lực.</div>', '', 'blue') : '';
+  const ntCard = aiCard('Thông báo mới', 'bell', notis.length ? notis.slice(0, 4).map(n => `<a class="hm-nt ${n.read ? '' : 'un'}" href="${n.href || '#/thong-bao'}"><i></i><span><b>${esc(n.text)}</b><small>${fmtDT(n.at)}</small></span></a>`).join('') + `<a class="hm-more" href="#/thong-bao">Xem tất cả thông báo ${ic('arrowRight', 14)}</a>` : '<div class="muted">Chưa có thông báo.</div>', unread ? `${unread} chưa đọc` : '', 'green');
+  const quick = ALL_LEAVES().filter(l => permOk(l.node.perm)).slice(0, 8);
+  const qCard = quick.length ? aiCard('Truy cập nhanh', 'grid', `<div class="hm-q">${quick.map(l => `<a href="#/${l.node.r}"><span class="aid-kic" style="--c:#c10800">${ic(l.node.i, 17)}</span><span>${esc(l.node.t)}</span></a>`).join('')}</div>`, '', 'red') : '';
+  return hero + (st.length ? aiStats(st) : '') +
+    `<div class="aid-row" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin-top:0"><div>${todoCard}${dlCard}</div><div>${ba}${ntCard}</div></div>` +
+    `<div class="aid-row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);margin-top:0"><div>${vbCard}</div><div>${qCard}</div></div>`;
+}
+Object.defineProperty(PAGES, 'trang-chu', { get: () => homePage, set() {}, configurable: true });
 
 </script>
 <script>
